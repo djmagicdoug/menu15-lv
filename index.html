@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu15 Las Vegas: real menus from local kitchens</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Real menus from the kitchens around you. Happy hours, perks and nearby spots across Las Vegas.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menu15 Las Vegas">
+<meta property="og:title" content="Menu15 Las Vegas">
+<meta property="og:description" content="Real menus from the kitchens around you. Happy hours, perks and nearby spots across Las Vegas.">
+<meta property="og:image" content="/img/og-menu15.jpg">
+<meta name="theme-color" content="#176B87">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#16233a;--muted:#5a6475;--line:#e6e8ee;--bg:#f7f9fb;--navy:#17365d;--gold:#e0a526;--green:#24703f;--H:Montserrat,system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.45 Lato,system-ui,sans-serif;padding-bottom:90px}
+  button{font:inherit}
+  a{color:inherit}
+  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  button:focus-visible,a:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
+  .pv{background:#fff3d6;border-bottom:1px solid #ead9a6;font-size:14px;padding:8px 16px;color:#5a4300}
+  .pv b{font-family:var(--H)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header{padding:22px 0 6px}
+  h1{margin:0;font-family:var(--H);font-weight:800;font-size:30px;color:var(--navy);letter-spacing:-.6px}
+  header p{margin:4px 0 0;color:var(--muted)}
+  .grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .grid li{display:flex}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+  .card{display:flex;flex-direction:column;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(22,35,58,.06),0 6px 18px rgba(22,35,58,.07)}
+  .ph{position:relative;display:block;aspect-ratio:4/3;background:linear-gradient(135deg,#9fb3cf,#17365d)}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph .ini{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--H);font-weight:800;font-size:30px}
+  .bd{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+  .nm{font-family:var(--H);font-weight:800;font-size:16px;line-height:1.2}
+  .mt{font-size:13.5px;color:var(--muted)}
+  .op{font-size:12.5px;font-weight:700;margin-top:3px}
+  .op.on{color:var(--green)}.op.off{color:#a2361a}
+  .mapbtn{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--H);font-weight:700;font-size:15px;padding:13px 20px;box-shadow:0 8px 24px rgba(10,22,40,.35);cursor:pointer}
+
+  /* Listing pop-up */
+  dialog{border:0;padding:0;color:var(--ink)}
+  .lst{width:min(520px,calc(100% - 20px));max-height:calc(100% - 20px);border-radius:12px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto}
+  .lst::backdrop,.mapdlg::backdrop{background:rgba(10,22,40,.55)}
+  .lst .ph{aspect-ratio:16/9}
+  .lb{padding:16px 18px 18px}
+  .lb h2{margin:0;font-family:var(--H);font-weight:800;font-size:24px}
+  .lb .mt{font-size:15px;margin-top:2px}
+  .row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+  .row h3{margin:0 0 3px;font-family:var(--H);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .row p{margin:0}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:4px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:var(--H);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+  .acts .main{background:var(--navy);color:#fff}
+  .acts .wide{grid-column:1/-1}
+  .x{position:absolute;right:10px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
+
+  /* Menu15 listing (matches the GoodBarber listing order) */
+  .m15{--teal:#176B87;--coral:#C25440;--soft:#E9EFF2;--rule:#D5DFE5;--txt:#1E2930;--sub:#566570;color:var(--txt);background:#F7F9FA}
+  .m15 .lb{padding:16px 16px 20px}
+  .m15 .kick{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+  .m15 h2{font-size:24px}
+  .m15 .hrs{margin:10px 0 12px;background:var(--soft);border:1px solid var(--rule);border-radius:8px}
+  .m15 .hrs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700;font-size:15px}
+  .m15 .hrs summary::-webkit-details-marker{display:none}
+  .m15 .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .m15 .dot.on{background:#2f8a4e}.m15 .dot.off{background:#b23a17}
+  .m15 .hrs summary .chev{margin-left:auto;transition:transform .2s}
+  .m15 .hrs[open] summary .chev{transform:rotate(180deg)}
+  .m15 .week{margin:0;padding:0 12px 10px;list-style:none;font-size:14px}
+  .m15 .week li{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--rule)}
+  .m15 .week li.today{font-weight:700;color:var(--teal)}
+  .m15 .happy{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+  .m15 .happy strong{color:var(--teal)}
+  .m15 .perk{background:#fff4e5;border:1px dashed #e0a526;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+  .m15 .perk strong{color:#8a5a00}
+  .m15 .mhead{margin:4px 0 12px;text-align:center;font:800 15px/1.3 var(--H);letter-spacing:4px;text-transform:uppercase;color:var(--teal)}
+  .m15 .tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:thin}
+  .m15 .tab{flex:0 0 auto;border:1px solid var(--rule);background:var(--soft);color:var(--txt);padding:10px 13px;border-radius:8px;font:700 14px var(--H);white-space:nowrap;cursor:pointer}
+  .m15 .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .m15 .item{padding:13px 0;border-bottom:1px solid var(--rule)}
+  .m15 .item:last-child{border-bottom:0}
+  .m15 .ih{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .m15 .in{font-weight:700;font-size:17px}
+  .m15 .ip{font-weight:700;color:var(--teal);white-space:nowrap;font-size:17px}
+  .m15 .id{font-size:15px;color:var(--sub);margin-top:3px}
+  .m15 .labels{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .m15 .label{font-size:12px;font-weight:600;border:1px solid var(--rule);border-radius:6px;background:var(--soft);padding:3px 8px}
+  .m15 .note{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;color:var(--sub);font-size:12px;line-height:1.55}
+  .m15 .note strong{display:block;letter-spacing:.5px;margin-bottom:6px}
+  .m15 .divider{display:flex;align-items:center;gap:8px;margin:18px 0 14px}
+  .m15 .divider span{flex:1;height:3px;background:var(--teal)}
+  .m15 .divider i{width:12px;height:12px;border-radius:50%;background:var(--teal)}
+  .m15 .cross{font-size:14px;color:var(--sub);margin-bottom:8px}
+  .m15 .about{font-size:15px;line-height:1.6;margin:0 0 16px}
+  .m15 .b2{display:flex;gap:8px;margin-bottom:8px}
+  .m15 .b2 a,.m15 .bw{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:48px;padding:12px 8px;border-radius:8px;text-decoration:none;text-align:center;font:700 14px var(--H);border:1px solid var(--teal);cursor:pointer}
+  .m15 .solid{background:var(--coral);border-color:var(--coral)!important;color:#fff}
+  .m15 .out{background:#F7F9FA;color:var(--teal)}
+  .m15 .plans{background:var(--soft);color:var(--txt);border-color:var(--rule)!important;margin-bottom:8px;width:100%}
+  .m15 .onmap{background:#fff;color:var(--teal);width:100%;margin-bottom:8px}
+  .m15 .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .m15 .rev{text-align:center;margin:6px 0 16px}
+  .m15 .rev a{color:var(--teal);font-weight:700;font-size:14px;text-decoration:none}
+  .m15 .blk{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
+  .m15 .bt{font-size:11px;font-weight:800;letter-spacing:1.1px;color:var(--sub);text-transform:uppercase;margin-bottom:6px}
+  .m15 .chips{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0;padding:0;list-style:none}
+
+  /* Map sheet */
+  .mapdlg{width:100%;max-width:none;height:100%;max-height:none;margin:0;background:#fff}
+  .mapdlg[open]{display:flex;flex-direction:column}
+  .mtop{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+  .mtop h2{margin:0 auto 0 4px;font-family:var(--H);font-weight:800;font-size:18px;color:var(--navy)}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 13px;font-family:var(--H);font-weight:700;font-size:14px;cursor:pointer}
+  .pill.dark{background:var(--navy);color:#fff}
+  #map{flex:1;min-height:0}
+  .count{position:absolute;left:12px;top:70px;z-index:500;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  /* photo markers */
+  .bub{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--navy),0 4px 10px rgba(0,0,0,.35);background:var(--navy) center/cover no-repeat;display:grid;place-items:center;color:#fff;font-family:var(--H);font-weight:800;font-size:14px;transition:transform .15s ease}
+  .bub.sel{transform:scale(1.35);box-shadow:0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.4)}
+  .bub-l{position:absolute;left:50%;top:58px;transform:translateX(-50%);white-space:nowrap;background:var(--navy);color:#fff;font-family:var(--H);font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .leaflet-div-icon{background:none;border:0}
+  .leaflet-container .marker-cluster-small,.leaflet-container .marker-cluster-medium,.leaflet-container .marker-cluster-large{background:rgba(23,54,93,.25)}
+  .leaflet-container .marker-cluster-small div,.leaflet-container .marker-cluster-medium div,.leaflet-container .marker-cluster-large div{background:var(--navy);color:#fff;font-family:var(--H);font-weight:800}
+  .me{width:18px;height:18px;border-radius:50%;background:#2f6fd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,214,.25)}
+  /* bottom mini card */
+  .mini{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:600;display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:480px;margin:0 auto}
+  .mini .t{width:68px;height:68px;flex:none;border-radius:8px;background:linear-gradient(135deg,#9fb3cf,#17365d) center/cover no-repeat}
+  .mini .i{flex:1;min-width:0}
+  .mini .nm{font-size:16px}
+  .mini .go{display:flex;flex-direction:column;gap:6px}
+  .mini .go a,.mini .go button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:var(--H);font-weight:700;font-size:13px;padding:7px 10px;border-radius:4px;text-decoration:none;text-align:center;cursor:pointer}
+  .mini .go button,.mini .go .see{background:var(--navy);color:#fff}
+  .mwrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+
+  /* ===== Home ===== */
+  :root{--teal:#176B87;--coral:#C25440;--F:Fraunces,Georgia,serif}
+  body{padding-bottom:100px}
+  .top{position:absolute;left:0;right:0;top:0;z-index:5}
+  .top .wrap{display:flex;align-items:center;gap:18px;height:68px}
+  .brand{font-family:var(--F);font-weight:600;font-size:26px;color:#fff;text-decoration:none;letter-spacing:-.3px}
+  .brand i{font-style:normal;color:#f0a58f}
+  .nav{margin-left:auto;display:flex;gap:22px;align-items:center}
+  .nav a{color:#fff;text-decoration:none;font-size:13px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700}
+  .nav .cta{background:#fff;color:var(--ink);padding:10px 14px;border-radius:4px;letter-spacing:1px}
+  @media(max-width:760px){.nav a:not(.cta){display:none}.nav .cta{font-size:12px;padding:8px 10px}}
+  .hero{position:relative;min-height:540px;display:flex;align-items:flex-end;color:#fff;background:#2a2420 center/cover no-repeat;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.55) 0%,rgba(20,16,12,.35) 40%,rgba(20,16,12,.85) 100%)}
+  .hero .wrap{width:100%;padding-top:110px;padding-bottom:44px}
+  .kick2{font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#f3e7dc;margin:0 0 14px}
+  .hero h1{font-family:var(--F);font-weight:500;color:#fff;font-size:clamp(42px,6.4vw,78px);line-height:1;letter-spacing:-1.5px;margin:0;max-width:820px}
+  .hero .lede{margin:18px 0 0;font-size:18px;color:#efe6dd;max-width:560px}
+  .find{display:grid;grid-template-columns:1.3fr 1fr auto auto;gap:0;margin-top:28px;max-width:860px;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+  .find label{display:block;position:relative}
+  .find input,.find select{width:100%;height:58px;border:0;padding:0 16px;font:16px Lato,system-ui,sans-serif;color:var(--ink);background:#fff}
+  .find select{border-left:1px solid var(--line);appearance:none;cursor:pointer}
+  .find .near{border:0;border-left:1px solid var(--line);background:#fff;color:var(--teal);width:58px;display:grid;place-items:center;cursor:pointer}
+  .find .go{border:0;background:var(--coral);color:#fff;font:700 15px var(--H);padding:0 26px;cursor:pointer}
+  @media(max-width:700px){.hero{min-height:560px}.find{grid-template-columns:1fr auto}.find .sel{grid-column:1/2}.find select{border-left:0;border-top:1px solid var(--line)}.find .near{grid-row:1;grid-column:2}.find .go{grid-column:2;grid-row:2;padding:0 16px}}
+  .sec{padding-top:40px}
+  .sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .sh h2{margin:0;font-family:var(--F);font-weight:500;font-size:clamp(26px,3vw,34px);letter-spacing:-.5px;color:var(--ink)}
+  .sh p{margin:3px 0 0;color:var(--muted)}
+  .sh button{border:0;background:none;color:var(--teal);font:700 14px var(--H);cursor:pointer;white-space:nowrap}
+  /* cuisines */
+  .cats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(132px,1fr);gap:12px;overflow-x:auto;padding:2px 2px 10px;list-style:none;margin:0}
+  .cat{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 10px 16px;cursor:pointer;color:var(--ink)}
+  .cat[aria-pressed="true"]{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset}
+  .cat svg{color:var(--teal)}
+  .cat b{font-family:var(--H);font-size:15px}
+  .cat .n{position:absolute;right:8px;top:8px;min-width:24px;height:24px;border-radius:12px;background:#eef1f4;color:var(--muted);font-size:12px;font-weight:700;display:grid;place-items:center}
+  /* restaurant cards */
+  .rgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .rgrid li{display:flex}
+  @media(max-width:1000px){.rgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:700px){.rgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+  .rc{display:flex;flex-direction:column;width:100%;border:0;background:none;padding:0;text-align:left;cursor:pointer;color:var(--ink);text-decoration:none;box-shadow:none}
+  .rc .img{position:relative;display:block;aspect-ratio:4/3.3;border-radius:10px;overflow:hidden;background:linear-gradient(135deg,#c9b8a6,#5a4636)}
+  .rc .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s ease}
+  .rc:hover .img img{transform:scale(1.04)}
+  .rc .img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.75) 100%)}
+  .rc .badge{position:absolute;left:10px;top:10px;z-index:1;background:#111;color:#fff;font:800 10.5px var(--H);letter-spacing:.08em;text-transform:uppercase;padding:5px 8px;border-radius:3px}
+  .rc .ov{position:absolute;left:12px;right:12px;bottom:10px;z-index:1;color:#fff}
+  .rc .ov b{display:block;font-family:var(--H);font-weight:800;font-size:17px;line-height:1.15}
+  .rc .ov span{display:block;font-size:13px;color:#e9e3dc;margin-top:2px}
+  .rc .ini2{position:absolute;inset:0;display:grid;place-items:center;font:800 34px var(--H);color:rgba(255,255,255,.85)}
+  .rc .foot{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 2px 0}
+  .chip{font-size:12px;font-weight:700;border:1.5px solid currentColor;border-radius:4px;padding:3px 7px;white-space:nowrap}
+  .chip.on{color:#24703f}.chip.off{color:#8a3a26}
+  .rc .hh{font-size:12px;font-weight:700;color:var(--teal);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  @media(max-width:700px){.rc .ov b{font-size:15px}.rc .ov span{font-size:12px}.rc .foot{flex-wrap:wrap}}
+  .empty{background:#fff;border:1px dashed #cdd3de;border-radius:10px;padding:28px;text-align:center;color:var(--muted)}
+  .ft{margin-top:60px;background:#1f1a16;color:#d9cfc5;padding:34px 0}
+  .ft .brand{font-size:22px}
+
+  /* Logo header (solid) */
+  .top{position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:30}
+  .top .wrap{height:68px}
+  .brand img{display:block;height:48px;width:auto}
+  .nav a{color:#1E2930}
+  .nav .cta{background:var(--coral);color:#fff}
+  .hero .wrap{padding-top:70px}
+  .ft{background:#fff;color:var(--muted);border-top:1px solid var(--line);text-align:center}
+  .ft img{height:auto;max-width:260px;width:100%}
+</style>
+</head>
+<body data-tab="menus">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/menu15-logo-mark.png" alt="Menu15 home" width="133" height="48"></a>
+  <nav class="nav" aria-label="Main"><a href="#restaurants">Menus</a><a href="#happy">Happy hours</a><a href="/nearby">Nearby</a><a href="/plans">Make Plans</a><a href="#" data-map>Map</a><a class="cta" href="#">List your restaurant</a></nav>
+</div></header>
+<section class="hero" style="background-image:url('https://images.sixcrd.com/images/bbq-pulled-pork.jpg')" aria-labelledby="h1">
+  <div class="wrap">
+    <p class="kick2">Las Vegas <span aria-hidden="true">&middot;</span> Neighborhood menus</p>
+    <h1 id="h1">Real menus from the kitchens around you.</h1>
+    <p class="lede">See the full menu, today's hours, and happy hour before you go. Locally owned spots, no sign-up.</p>
+    <form class="find" id="find" role="search" aria-label="Find a restaurant">
+      <label><span class="sr">What are you craving?</span><input id="q" type="search" placeholder="Tacos, pasta, brunch..." autocomplete="off"></label>
+      <label class="sel"><span class="sr">Neighborhood</span><select id="area"><option value="">All neighborhoods</option></select></label>
+      <button type="button" class="near" id="near" aria-label="Sort by closest to me"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></button>
+      <button type="submit" class="go">Search</button>
+    </form>
+  </div>
+</section>
+<main class="wrap" id="main">
+  <section class="sec" aria-labelledby="c-h">
+    <div class="sh"><div><h2 id="c-h">Browse by cuisine</h2></div></div>
+    <ul class="cats" id="cats"></ul>
+  </section>
+  <section class="sec" id="restaurants" aria-labelledby="r-h">
+    <div class="sh"><div><h2 id="r-h">All menus</h2><p id="rcount" aria-live="polite"></p></div><button type="button" id="clear" hidden>Clear filters</button></div>
+    <ul class="rgrid" id="grid"></ul>
+  </section>
+  <section class="sec" id="happy" aria-labelledby="hh-h">
+    <div class="sh"><div><h2 id="hh-h">Happy hour today</h2><p>Spots with a happy hour on today's schedule.</p></div></div>
+    <ul class="rgrid" id="hgrid"></ul>
+  </section>
+</main>
+<footer class="ft"><div class="wrap"><img src="/img/menu15-logo.png" alt="Menu15, Discover Local" width="260" height="112"><p>Demo listings shown while Menu15 Las Vegas gets set up. <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
+<button type="button" class="mapbtn" id="openmap"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>View map</button>
+
+<dialog class="lst" id="lst" aria-labelledby="lst-name"></dialog>
+
+<dialog class="mapdlg" id="mapdlg" aria-labelledby="map-h">
+  <div class="mtop">
+    <button type="button" class="pill" id="closemap"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
+    <h2 id="map-h">Map</h2>
+    <button type="button" class="pill dark" id="nearme"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Near me</button>
+  </div>
+  <div class="mwrap">
+    <div id="map" role="application" aria-label="Map of restaurants. Use the list for the same information."></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="mini" class="mini" hidden></div>
+  </div>
+</dialog>
+
+<script src="/data/restaurants.js"></script>
+<script>
+(function () {
+  var R = (window.MENU15_RESTAURANTS || []).slice();
+  var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function initials(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
+  function vegas() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { day: p.weekday.toLowerCase().slice(0, 3), min: (+p.hour % 24) * 60 + (+p.minute) };
+  }
+  function openNow(r) {
+    var v = vegas(), h = r.hours && r.hours[v.day];
+    if (!h) return false;
+    var a = h.split('-'), s = a[0].split(':'), e = a[1].split(':');
+    var st = +s[0] * 60 + +s[1], en = +e[0] * 60 + +e[1];
+    if (en <= st) en += 1440;
+    return (v.min >= st && v.min < en) || (v.min + 1440 >= st && v.min + 1440 < en);
+  }
+  function photo(r, cls) {
+    return '<span class="' + cls + '" aria-hidden="true">' + (r.photo ? '<img src="' + esc(r.photo) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
+      '<span class="ini"' + (r.photo ? ' style="z-index:-1"' : '') + '>' + esc(initials(r.name)) + '</span></span>';
+  }
+  function dir(r) { return 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng; }
+
+  /* Home: cuisines, happy hour, all restaurants */
+  var CATMAP = {"Italian": "Italian", "Pizza": "Pizza", "Mexican": "Mexican", "Cafe": "Coffee", "Coffee": "Coffee", "American": "American", "Bakery": "Bakery", "Juice and Bowls": "Healthy", "Chinese": "Asian"};
+  var CICON = {"Italian": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3 20h18L12 2z\"/><circle cx=\"11\" cy=\"12\" r=\"1.3\"/><circle cx=\"14\" cy=\"16\" r=\"1.3\"/><circle cx=\"9.5\" cy=\"16.5\" r=\"1.1\"/></svg>", "Mexican": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 17a9 9 0 0 1 18 0z\"/><path d=\"M7 13c1-1 2 0 3-1M13 12c1 1 2 0 3 1\"/></svg>", "Coffee": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 9h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z\"/><path d=\"M16 11h2a2 2 0 0 1 0 4h-2\"/><path d=\"M8 3v3M12 3v3\"/></svg>", "American": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 11a8 6 0 0 1 16 0z\"/><path d=\"M3 14h18\"/><path d=\"M4 17h16a2 2 0 0 1-2 3H6a2 2 0 0 1-2-3z\"/></svg>", "Bakery": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M6 12h12l-1.5 8h-9z\"/><path d=\"M5 12a3 3 0 0 1 3-4 4 4 0 0 1 8 0 3 3 0 0 1 3 4\"/></svg>", "Pizza": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 3 20h18L12 2z\"/><path d=\"M6 14h12\"/></svg>", "Healthy": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M9 9c0-3 3-5 6-5-1 3-3 5-6 5z\"/></svg>", "Asian": "<svg aria-hidden=\"true\" focusable=\"false\" width=\"40\" height=\"40\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12h16a8 8 0 0 1-16 0z\"/><path d=\"M14 3l-2 9M18 4l-4 8\"/></svg>"};
+  var state = { q: '', area: '', cat: '', near: null };
+  function catOf(r) { return CATMAP[r.cuisine] || r.cuisine; }
+  function hhToday(r) {
+    if (!r.happy) return '';
+    var d = vegas().day, m = r.happy.toLowerCase();
+    var wk = ['mon', 'tue', 'wed', 'thu', 'fri'], all = /every day|daily/.test(m);
+    var monFri = /mon(day)? to fri(day)?|mon\w*\s*(–|-)\s*fri/.test(m), sunThu = /sun(day)? to thu(rsday)?/.test(m);
+    var on = all || (monFri && wk.indexOf(d) > -1) || (sunThu && ['sun', 'mon', 'tue', 'wed', 'thu'].indexOf(d) > -1);
+    if (!on) return '';
+    var t = r.happy.replace(/^[^,]*,\s*/, '');
+    return t;
+  }
+  function rcard(r, i) {
+    var on = openNow(r), hh = hhToday(r);
+    return '<li><a class="card rc" href="/r/' + encodeURIComponent(r.id) + '"><span class="img">' +
+      (r.photo ? '<img src="' + esc(r.photo) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="ini2" aria-hidden="true">' + esc(initials(r.name)) + '</span>') +
+      '<span class="badge">' + esc(r.cuisine) + '</span><span class="ov"><b>' + esc(r.name) + '</b><span>' + esc(r.cross || r.area) + '</span></span></span>' +
+      '<span class="foot"><span class="chip ' + (on ? 'on' : 'off') + '">' + (on ? 'Open now' : 'Closed now') + '</span>' +
+      (hh ? '<span class="hh">Happy hour ' + esc(hh) + '</span>' : (r.tier ? '<span class="hh" aria-label="Price ' + esc(r.tier) + '">' + esc(r.tier) + '</span>' : '')) + '</span>' +
+      (r.distance != null ? '<span class="sr">, ' + r.distance.toFixed(1) + ' miles away</span>' : '') + '<span class="sr">. View menu</span></a></li>';
+  }
+  function miles(a, b) { var R0 = 3958.8, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t;
+    var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * R0 * Math.asin(Math.sqrt(x)); }
+  var grid = document.getElementById('grid'), hgrid = document.getElementById('hgrid'), cats = document.getElementById('cats'), areaSel = document.getElementById('area');
+  Object.keys(R.reduce(function (o, r) { o[r.area] = 1; return o; }, {})).sort().forEach(function (a) { var o = document.createElement('option'); o.value = a; o.textContent = a; areaSel.appendChild(o); });
+  function renderCats() {
+    var counts = {}; R.forEach(function (r) { var c = catOf(r); counts[c] = (counts[c] || 0) + 1; });
+    cats.innerHTML = Object.keys(CICON).filter(function (k) { return counts[k]; }).map(function (k) {
+      return '<li><button type="button" class="cat" data-cat="' + k + '" aria-pressed="' + (state.cat === k) + '">' + CICON[k] + '<b>' + k + '</b><span class="n" aria-label="' + counts[k] + ' restaurants">' + counts[k] + '</span></button></li>';
+    }).join('');
+  }
+  function matches(r) {
+    if (state.cat && catOf(r) !== state.cat) return false;
+    if (state.area && r.area !== state.area) return false;
+    if (!state.q) return true;
+    var t = [r.name, r.cuisine, catOf(r), r.area, r.cross, r.about, (r.menu || []).map(function (s) { return s.items.map(function (it) { return it[0]; }).join(' '); }).join(' ')].join(' ').toLowerCase();
+    return state.q.split(/\s+/).every(function (w) { return t.indexOf(w) > -1; });
+  }
+  function renderAll() {
+    var idx = R.map(function (r, i) { return i; }).filter(function (i) { return matches(R[i]); });
+    if (state.near) { R.forEach(function (r) { r.distance = miles(state.near, r); }); idx.sort(function (a, b) { return R[a].distance - R[b].distance; }); }
+    grid.innerHTML = idx.length ? idx.map(function (i) { return rcard(R[i], i); }).join('') : '<li class="empty" style="grid-column:1/-1">Nothing matches yet. Try another cuisine or neighborhood.</li>';
+    var hh = R.map(function (r, i) { return i; }).filter(function (i) { return hhToday(R[i]); });
+    hgrid.innerHTML = hh.length ? hh.map(function (i) { return rcard(R[i], i); }).join('') : '<li class="empty" style="grid-column:1/-1">No happy hours on today\u2019s schedule.</li>';
+    document.getElementById('rcount').textContent = idx.length + (idx.length === 1 ? ' restaurant' : ' restaurants') + (state.near ? ', closest first' : '');
+    document.getElementById('clear').hidden = !(state.q || state.area || state.cat || state.near);
+    renderCats();
+  }
+  document.getElementById('find').addEventListener('submit', function (e) { e.preventDefault(); state.q = document.getElementById('q').value.trim().toLowerCase(); state.area = areaSel.value; renderAll(); document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' }); });
+  document.getElementById('q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); renderAll(); });
+  areaSel.addEventListener('change', function () { state.area = areaSel.value; renderAll(); });
+  cats.addEventListener('click', function (e) { var c = e.target.closest('.cat'); if (!c) return; state.cat = state.cat === c.dataset.cat ? '' : c.dataset.cat; renderAll(); document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' }); });
+  document.getElementById('clear').addEventListener('click', function () { state = { q: '', area: '', cat: '', near: null }; document.getElementById('q').value = ''; areaSel.value = ''; R.forEach(function (r) { delete r.distance; }); renderAll(); });
+  document.getElementById('near').addEventListener('click', function () {
+    if (!navigator.geolocation) return;
+    navigator.geolocation.getCurrentPosition(function (p) { state.near = { lat: p.coords.latitude, lng: p.coords.longitude }; renderAll(); document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' }); }, function () {});
+  });
+  document.querySelector('[data-map]').addEventListener('click', function (e) { e.preventDefault(); openMap(); });
+  renderAll();
+  var mq = new URLSearchParams(location.search).get('map');
+  if (mq) { var mi = R.map(function (x) { return x.id; }).indexOf(mq); setTimeout(function () { if (mi > -1) openMap(mi); else openMap(); }, 0); }
+  document.addEventListener('click', function (e) { var t = e.target.closest('.m15tabs [data-map]'); if (t) { e.preventDefault(); openMap(); } });
+
+  /* Listing pop-up */
+  var lst = document.getElementById('lst'), opener = null;
+  var DAYN = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+  function t12(hm) { var a = hm.split(':'), h = +a[0] % 24, m = a[1]; return (h % 12 || 12) + (m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM'); }
+  function range(h) { if (!h) return 'Closed'; var a = h.split('-'); return t12(a[0]) + ' to ' + t12(a[1]); }
+  function statusLine(r) {
+    var v = vegas(), h = r.hours && r.hours[v.day], on = openNow(r);
+    if (on && h) return { on: true, text: 'Open now, until ' + t12(h.split('-')[1]) };
+    return { on: false, text: 'Closed now' + (h ? ', today ' + range(h) : '') };
+  }
+  function hoursBlock(r) {
+    var st = statusLine(r), today = vegas().day;
+    return '<details class="hrs"><summary><span class="dot ' + (st.on ? 'on' : 'off') + '" aria-hidden="true"></span>' + esc(st.text) +
+      '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg><span class="sr">. Show all hours</span></summary>' +
+      '<ul class="week">' + ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) {
+        return '<li' + (d === today ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(r.hours && r.hours[d])) + '</span></li>';
+      }).join('') + '</ul></details>';
+  }
+  function menuBlock(r) {
+    if (!r.menu || !r.menu.length) return '';
+    var tabs = r.menu.map(function (sec, n) {
+      return '<button type="button" class="tab" role="tab" id="mt-' + n + '" aria-controls="mp-' + n + '" aria-selected="' + (n === 0) + '" tabindex="' + (n ? -1 : 0) + '">' + esc(sec.title) + '</button>';
+    }).join('');
+    var panels = r.menu.map(function (sec, n) {
+      return '<div class="panel" role="tabpanel" id="mp-' + n + '" aria-labelledby="mt-' + n + '"' + (n ? ' hidden' : '') + '>' + sec.items.map(function (it) {
+        return '<div class="item"><div class="ih"><span class="in">' + esc(it[0]) + '</span><span class="ip">$' + esc(it[1]) + '</span></div>' +
+          (it[2] ? '<div class="id">' + esc(it[2]) + '</div>' : '') +
+          (it.length > 3 ? '<div class="labels" aria-label="Dietary information">' + it.slice(3).map(function (l) { return '<span class="label">' + esc(l) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+    return '<section aria-label="Restaurant menu"><h3 class="mhead">Full Menu</h3><div class="tabs" role="tablist" aria-label="Menu sections">' + tabs + '</div>' + panels +
+      '<div class="note"><strong>MENU INFORMATION AND ALLERGEN NOTICE</strong>Menu items, prices and availability are provided by the restaurant and may change without notice. Dietary labels are a guide, not a guarantee; food is prepared in kitchens that may also handle nuts, shellfish, gluten, dairy and other allergens. If you have a food allergy or dietary need, please tell your server before ordering.</div></section>';
+  }
+  function openListing(i, from) {
+    var r = R[i]; opener = from || document.activeElement;
+    var btns = (r.buttons || []).slice(0, 2).map(function (b, n) {
+      return '<a class="' + (n ? 'out' : 'solid') + '" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.label) + '<span class="sr"> (opens in a new tab)</span></a>';
+    }).join('');
+    var plans = 'https://lv.menucrd.com/make-plans?venue=' + encodeURIComponent(r.name) + (r.cross ? '&cross=' + encodeURIComponent(r.cross) : '');
+    lst.className = 'lst m15';
+    lst.innerHTML = '<button type="button" class="x" data-close aria-label="Close listing"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
+      photo(r, 'ph') +
+      '<div class="lb"><div class="kick">' + esc(r.area) + ' <span aria-hidden="true">&bull;</span> ' + esc(r.cuisine) + '</div>' +
+      '<h2 id="lst-name">' + esc(r.name) + '</h2>' +
+      hoursBlock(r) +
+      (r.happy ? '<div class="happy"><strong><span aria-hidden="true">&#127865;</span> Happy Hour:</strong> ' + esc(r.happy) + '</div>' : '') +
+      (r.perk ? '<div class="perk"><strong>Menu15 perk:</strong> ' + esc(r.perk) + '</div>' : '') +
+      menuBlock(r) +
+      (r.menu ? '<div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>' : '') +
+      (r.cross ? '<div class="cross">' + esc(r.cross) + '</div>' : '<div class="cross">' + esc(r.address) + '</div>') +
+      (r.about ? '<p class="about">' + esc(r.about) + '</p>' : '') +
+      (btns ? '<div class="b2">' + btns + '</div>' : '') +
+      '<a class="bw plans" href="' + esc(plans) + '">Make Plans</a>' +
+      '<button type="button" class="bw onmap" data-onmap="' + i + '"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>View on map</button>' +
+      '<div class="quick b2"><a class="out" href="tel:' + esc(r.phone) + '" aria-label="Call ' + esc(r.name) + '">Call</a><a class="out" href="' + esc(dir(r)) + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a></div>' +
+      (r.reviews ? '<p class="rev"><a href="' + esc(r.reviews) + '" target="_blank" rel="noopener noreferrer">Read reviews on Google <span aria-hidden="true">&rarr;</span><span class="sr"> (opens in a new tab)</span></a></p>' : '') +
+      (r.services && r.services.length ? '<div class="blk"><div class="bt">Service Options</div><ul class="chips">' + r.services.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (r.amenities && r.amenities.length ? '<div class="blk"><div class="bt">Amenities</div><ul class="chips">' + r.amenities.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '</div>';
+    lst.showModal();
+    lst.querySelector('.x').focus();
+  }
+  /* menu tabs: click and arrow keys */
+  lst.addEventListener('click', function (e) {
+    var t = e.target.closest('.tab'); if (!t) return;
+    showTab(t);
+  });
+  lst.addEventListener('keydown', function (e) {
+    var t = e.target.closest('.tab'); if (!t || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    var all = [].slice.call(lst.querySelectorAll('.tab')), k = all.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1);
+    var nx = all[(k + all.length) % all.length]; showTab(nx); nx.focus(); e.preventDefault();
+  });
+  function showTab(t) {
+    lst.querySelectorAll('.tab').forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
+  }
+  lst.addEventListener('click', function (e) {
+    if (e.target === lst || e.target.closest('[data-close]')) { lst.close(); return; }
+    var m = e.target.closest('[data-onmap]');
+    if (m) { var i = +m.getAttribute('data-onmap'); lst.close(); openMap(i); }
+  });
+  lst.addEventListener('close', function () { lst.innerHTML = ''; if (opener && opener.isConnected && !mapdlg.open) opener.focus(); });
+
+  /* Map (loads Leaflet on first open) */
+  var mapdlg = document.getElementById('mapdlg'), mini = document.getElementById('mini'), countEl = document.getElementById('count');
+  var map = null, cluster = null, markers = [], selected = -1, meMarker = null, mapOpener = null;
+  function loadCss(h) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); }
+  function loadJs(s) { return new Promise(function (ok, no) { var t = document.createElement('script'); t.src = s; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
+  var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+  var libs = null;
+  function ensureLibs() {
+    if (libs) return libs;
+    loadCss(CDN + 'leaflet/1.9.4/leaflet.min.css');
+    loadCss(CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.css');
+    loadCss(CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.Default.css');
+    libs = loadJs(CDN + 'leaflet/1.9.4/leaflet.min.js').then(function () { return loadJs(CDN + 'leaflet.markercluster/1.5.3/leaflet.markercluster.js'); });
+    return libs;
+  }
+  function icon(r, sel) {
+    var st = r.photo ? ' style="background-image:url(\'' + esc(r.photo) + '\')"' : '';
+    return L.divIcon({ className: '', iconSize: [46, 46], iconAnchor: [23, 23],
+      html: '<div style="position:relative"><div class="bub' + (sel ? ' sel' : '') + '"' + st + '>' + (r.photo ? '' : esc(initials(r.name))) + '</div>' + (sel ? '<span class="bub-l">' + esc(r.name) + '</span>' : '') + '</div>' });
+  }
+  function build() {
+    map = L.map('map', { zoomControl: true, attributionControl: true }).setView([36.12, -115.17], 11);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50 });
+    R.forEach(function (r, i) {
+      var m = L.marker([r.lat, r.lng], { icon: icon(r, false), title: r.name + ', ' + r.cuisine, alt: r.name, keyboard: true, riseOnHover: true });
+      m.on('click', function () { select(i, false); });
+      markers.push(m); cluster.addLayer(m);
+    });
+    map.addLayer(cluster);
+    map.on('moveend', updateCount);
+    map.on('click', function () { select(-1); });
+  }
+  function updateCount() {
+    var b = map.getBounds(), n = R.filter(function (r) { return b.contains([r.lat, r.lng]); }).length;
+    countEl.textContent = n + (n === 1 ? ' restaurant' : ' restaurants') + ' in view';
+  }
+  function select(i, fly) {
+    if (selected > -1) markers[selected].setIcon(icon(R[selected], false)).setZIndexOffset(0);
+    selected = i;
+    if (i < 0) { mini.hidden = true; return; }
+    var r = R[i], on = openNow(r);
+    markers[i].setIcon(icon(r, true)).setZIndexOffset(1000);
+    if (fly) map.setView([r.lat, r.lng], 14, { animate: false });
+    mini.innerHTML = '<span class="t" aria-hidden="true"' + (r.photo ? ' style="background-image:url(\'' + esc(r.photo) + '\')"' : '') + '></span>' +
+      '<span class="i"><span class="nm" style="display:block">' + esc(r.name) + '</span><span class="mt" style="display:block">' + esc(r.cuisine) + ', ' + esc(r.area) + '</span>' +
+      '<span class="op ' + (on ? 'on' : 'off') + '" style="display:block">' + (on ? 'Open now' : 'Closed now') + '</span></span>' +
+      '<span class="go"><a class="see" href="/r/' + encodeURIComponent(r.id) + '">See menu</a><a href="' + esc(dir(r)) + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a></span>';
+    mini.hidden = false;
+  }
+  mini.addEventListener('click', function (e) { var s = e.target.closest('[data-see]'); if (s) openListing(+s.getAttribute('data-see'), s); });
+  function openMap(focusIdx) {
+    mapOpener = document.activeElement;
+    mapdlg.showModal();
+    countEl.textContent = 'Loading map';
+    ensureLibs().then(function () {
+      if (!map) build();
+      map.invalidateSize();
+      if (typeof focusIdx === 'number') select(focusIdx, true);
+      else { select(-1); map.fitBounds(L.latLngBounds(R.map(function (r) { return [r.lat, r.lng]; })), { padding: [40, 40] }); }
+      updateCount();
+    }).catch(function () { countEl.textContent = 'The map could not load. Check your connection and try again.'; });
+  }
+  document.getElementById('openmap').addEventListener('click', function () { openMap(); });
+  document.getElementById('closemap').addEventListener('click', function () { mapdlg.close(); });
+  mapdlg.addEventListener('close', function () { if (mapOpener && mapOpener.isConnected) mapOpener.focus(); });
+  document.getElementById('nearme').addEventListener('click', function () {
+    if (!navigator.geolocation) { countEl.textContent = 'Location is not available in this browser.'; return; }
+    countEl.textContent = 'Finding you';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var ll = [pos.coords.latitude, pos.coords.longitude];
+      if (meMarker) meMarker.setLatLng(ll); else meMarker = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: 'You are here', keyboard: false }).addTo(map);
+      map.setView(ll, 13);
+    }, function () { countEl.textContent = 'Location is off. Showing all restaurants.'; }, { enableHighAccuracy: true, timeout: 8000 });
+  });
+})();
+</script>
+<script src="/m15-shell.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>

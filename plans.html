@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make Plans | Menu15 Las Vegas</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Pick a spot, then share it with the group.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menu15 Las Vegas">
+<meta property="og:title" content="Make Plans | Menu15 Las Vegas">
+<meta property="og:description" content="Pick a spot, then share it with the group.">
+<meta property="og:image" content="/img/og-menu15.jpg">
+<meta name="theme-color" content="#176B87">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>html,body{margin:0;padding:0;height:100%;width:100%;}.gb-microapp-root{width:100%;max-width:none!important;margin-left:0;margin-right:0;box-sizing:border-box;}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap">
+
+<style>
+.gb-microapp-root {
+  --primary: #C25440;
+  --primary-deep: #176B87;
+  --secondary: #1E2930;
+  --ink: #1E2930;
+  --body: #3A4750;
+  --muted: #566570;
+  --page: #F7F9FA;
+  --surface: #FFFFFF;
+  --line: #D5DFE5;
+  --soft: #E9EFF2;
+  --field-border: #7D8D97;
+  --head: "Montserrat", Arial, Helvetica, sans-serif;
+  --text: "Lato", Arial, Helvetica, sans-serif;
+  width: 100%;
+  min-height: 100%;
+  box-sizing: border-box;
+  background: var(--page);
+  color: var(--body);
+  font-family: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.gb-microapp-root *,
+.gb-microapp-root *::before,
+.gb-microapp-root *::after { box-sizing: border-box; }
+.gb-microapp-root .content-wrapper { width: 100%; max-width: 760px; margin: 0 auto; padding: 24px 16px calc(40px + env(safe-area-inset-bottom)); }
+.gb-microapp-root .intro { margin: 0 0 24px; }
+.gb-microapp-root .eyebrow { margin: 0 0 8px; color: var(--primary-deep); font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: .08em; line-height: 1.3; text-transform: uppercase; }
+.gb-microapp-root h1, .gb-microapp-root h2 { color: var(--secondary); font-family: var(--head); font-weight: 800; }
+.gb-microapp-root h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; }
+.gb-microapp-root h2 { margin: 0 0 16px; font-size: 21px; line-height: 1.25; font-weight: 700; }
+.gb-microapp-root p { margin: 0 0 16px; }
+.gb-microapp-root .intro-copy, .gb-microapp-root .section-copy { color: var(--body); }
+.gb-microapp-root .intro-copy { margin: 0; font-size: 16px; }
+.gb-microapp-root .card { margin: 0 0 20px; padding: 20px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 2px 8px rgba(30, 41, 48, .06); }
+.gb-microapp-root .field { min-width: 0; }
+.gb-microapp-root label, .gb-microapp-root legend, .gb-microapp-root .group-label { display: block; margin: 0 0 7px; color: var(--ink); font-family: var(--text); font-size: 15px; font-weight: 700; line-height: 1.35; }
+.gb-microapp-root input[type="text"], .gb-microapp-root input[type="date"], .gb-microapp-root input[type="time"], .gb-microapp-root textarea { display: block; width: 100%; min-height: 48px; padding: 11px 12px; border: 1px solid var(--field-border); border-radius: 8px; background: #fff; color: var(--ink); font-family: var(--text); font-size: 16px; line-height: 1.4; }
+.gb-microapp-root input::placeholder, .gb-microapp-root textarea::placeholder { color: #6B7A84; opacity: 1; }
+.gb-microapp-root input:focus, .gb-microapp-root textarea:focus { border-color: var(--primary-deep); }
+.gb-microapp-root .date-time-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 16px; }
+.gb-microapp-root .reservation-group { min-width: 0; margin: 20px 0 16px; padding: 0; border: 0; }
+.gb-microapp-root .reservation-group legend { margin-bottom: 8px; }
+.gb-microapp-root .reservation-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.gb-microapp-root .reservation-option { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin: 0; padding: 7px 12px; border: 1px solid var(--field-border); border-radius: 8px; background: #fff; color: var(--ink); font-weight: 500; cursor: pointer; transition: background-color .18s ease, border-color .18s ease; }
+.gb-microapp-root .reservation-option:has(input[type="radio"]:checked) { border-color: var(--primary-deep); background: var(--soft); }
+.gb-microapp-root input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--primary-deep); }
+.gb-microapp-root .reservation-name-field { margin-top: 8px; }
+.gb-microapp-root .form-row { display: flex; flex-direction: column; align-items: stretch; gap: 12px; }
+.gb-microapp-root button, .gb-microapp-root .ride-link, .gb-microapp-root .btn-link { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 10px 16px; border: 1px solid var(--primary); border-radius: 8px; background: var(--primary); color: #fff; font-family: var(--head); font-size: 15px; font-weight: 700; line-height: 1.3; text-align: center; text-decoration: none; cursor: pointer; transition: transform .15s ease, background-color .18s ease, border-color .18s ease, color .18s ease; }
+.gb-microapp-root button:active, .gb-microapp-root .ride-link:active, .gb-microapp-root .btn-link:active { transform: scale(.98); }
+.gb-microapp-root button.secondary, .gb-microapp-root .ride-link, .gb-microapp-root .btn-link { border-color: var(--primary-deep); background: transparent; color: var(--primary-deep); }
+.gb-microapp-root button.secondary { background: var(--soft); }
+.gb-microapp-root button[data-clear] { background: transparent; }
+.gb-microapp-root :is(button, a, input, textarea):focus-visible { outline: 3px solid var(--primary-deep); outline-offset: 3px; }
+.gb-microapp-root .ride-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.gb-microapp-root .ride-link { flex: 1 1 120px; }
+
+/* Destination card */
+.gb-microapp-root .start-card { border-color: #A9CBD8; background: #fff; }
+.gb-microapp-root .start-label { margin: 0 0 4px; color: var(--primary-deep); font-family: var(--head); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.gb-microapp-root .start-name { margin: 0; color: var(--ink); font-family: var(--head); font-weight: 800; font-size: 22px; line-height: 1.25; }
+.gb-microapp-root .start-cross { margin: 4px 0 0; color: var(--body); }
+.gb-microapp-root .start-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.gb-microapp-root .conflict { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line); }
+.gb-microapp-root .conflict p { margin: 0 0 10px; color: var(--ink); }
+
+.gb-microapp-root .occasion-field { margin: 0 0 18px; }
+
+.gb-microapp-root .people-list, .gb-microapp-root .checklist { margin: 14px 0 12px; padding: 0; list-style: none; }
+.gb-microapp-root .people-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.gb-microapp-root .people-list li:last-child, .gb-microapp-root .checklist li:last-child { border-bottom: 0; }
+.gb-microapp-root .empty-list { padding: 8px 0; color: var(--muted); }
+.gb-microapp-root .people-list button, .gb-microapp-root .checklist button { flex: 0 0 auto; min-height: 44px; padding: 8px 12px; }
+.gb-microapp-root .checklist li { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 4px 0; border-bottom: 1px solid var(--line); }
+.gb-microapp-root .check-label { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; color: var(--body); font-family: var(--text); font-size: 16px; font-weight: 400; cursor: pointer; overflow-wrap: anywhere; }
+.gb-microapp-root input[type="checkbox"] { flex: 0 0 auto; width: 24px; height: 24px; margin: 0; accent-color: var(--primary-deep); }
+.gb-microapp-root .status, .gb-microapp-root .loading-note, .gb-microapp-root .storage-warning { min-height: 24px; margin: 12px 0 0; color: var(--muted); }
+.gb-microapp-root .loading-note { margin: 0 0 16px; }
+.gb-microapp-root .storage-warning { padding: 12px; border: 1px solid #A9CBD8; border-radius: 8px; background: var(--soft); color: var(--ink); }
+.gb-microapp-root .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.gb-microapp-root .copybox { margin-top: 16px; }
+.gb-microapp-root .copybox[hidden], .gb-microapp-root [hidden] { display: none !important; }
+.gb-microapp-root textarea { min-height: 160px; resize: vertical; white-space: pre-wrap; }
+.gb-microapp-root #mno-notes, .gb-microapp-root #mno-ideas { min-height: 112px; resize: vertical; }
+.gb-microapp-root .notes-helper { margin: 0 0 8px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.gb-microapp-root .fine-print { margin: 20px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.gb-microapp-root .cancel-clear { margin-left: 0; }
+@media (min-width: 768px) {
+  .gb-microapp-root .content-wrapper { padding: 32px 24px 48px; }
+  .gb-microapp-root h1 { font-size: 36px; }
+  .gb-microapp-root .date-time-grid { grid-template-columns: 1fr 1fr; }
+  .gb-microapp-root .form-row { flex-direction: row; align-items: end; }
+  .gb-microapp-root .form-row .field { flex: 1; }
+  .gb-microapp-root .form-row button { flex: 0 0 auto; min-width: 132px; }
+}
+@media (min-width: 1024px) {
+  .gb-microapp-root .content-wrapper { padding-top: 40px; }
+  .gb-microapp-root .card { padding: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gb-microapp-root *, .gb-microapp-root *::before, .gb-microapp-root *::after { scroll-behavior: auto !important; transition: none !important; }
+}
+</style>
+</head>
+<body data-tab="plans">
+<style>
+.m15top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #D5DFE5}
+.m15top .w{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:18px;height:64px}
+.m15top img{display:block;height:46px;width:auto}
+.m15top nav{margin-left:auto;display:flex;gap:20px}
+.m15top nav a{color:#1E2930;text-decoration:none;font:700 13px Montserrat,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
+.m15top nav a[aria-current="page"]{color:#176B87}
+@media(max-width:720px){.m15top nav{display:none}}
+.phero{position:relative;min-height:300px;display:flex;align-items:flex-end;color:#fff;background:#3a2f28 center/cover no-repeat;isolation:isolate;font-family:Lato,system-ui,sans-serif}
+.phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.4) 0%,rgba(20,16,12,.3) 40%,rgba(20,16,12,.85) 100%)}
+.phero .pw{width:100%;max-width:760px;margin:0 auto;padding:70px 16px 30px}
+.pkick{margin:0 0 10px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#f3e7dc}
+.phero h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-1.2px;color:#fff}
+.plede{margin:12px 0 0;font-size:17px;color:#efe6dd}
+@media(max-width:720px){.phero{min-height:240px}}
+</style>
+<header class="m15top"><div class="w"><a href="/"><img src="/img/menu15-logo-mark.png" alt="Menu15 home" width="128" height="46"></a>
+<nav aria-label="Main"><a href="/">Menus</a><a href="/nearby">Nearby</a><a href="/plans" aria-current="page">Make Plans</a><a href="/?map=all">Map</a></nav></div></header>
+<section class="phero" style="background-image:url('/img/plans-hero.jpg')" aria-labelledby="planner-heading">
+  <div class="pw">
+    <p class="pkick">Breakfast, lunch, dinner or drinks</p>
+    <h1 id="planner-heading">Make Plans</h1>
+    <p class="plede">Pick a spot, then share it with the group.</p>
+  </div>
+</section>
+<div class="gb-microapp-root">
+  <main class="content-wrapper">
+
+    <p class="loading-note" data-loading role="status" aria-live="polite">Loading your plans…</p>
+
+    <!-- Destination: shown only when a restaurant page sent its details -->
+    <section class="card start-card" data-start-card aria-labelledby="start-name" hidden>
+      <p class="start-label">Destination</p>
+      <p class="start-name" id="start-name" data-start-name></p>
+      <p class="start-cross" data-start-cross hidden></p>
+      <div class="start-actions">
+        <a class="btn-link" data-start-link href="#" hidden>View menu</a>
+      </div>
+      <div class="conflict" data-conflict hidden>
+        <p data-conflict-text></p>
+        <div class="start-actions">
+          <button type="button" data-conflict-new></button>
+          <button type="button" class="secondary" data-conflict-keep>Keep my current plans</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="start-heading">
+      <h2 id="start-heading">Getting started</h2>
+
+      <div class="field occasion-field">
+        <label for="mno-occasion">What's the occasion?</label>
+        <input id="mno-occasion" type="text" maxlength="60" autocomplete="off" placeholder="Dinner, drinks, a birthday…">
+      </div>
+
+      <div class="field">
+        <label for="mno-ideas">Your ideas</label>
+        <p class="notes-helper" id="mno-ideas-helper">Jot down who you might invite, what time works, or anything else. You can change it all later. These notes stay on this device.</p>
+        <textarea id="mno-ideas" rows="4" placeholder="Ask Maria and Jay, maybe 7ish, try the patio…" aria-describedby="mno-ideas-helper"></textarea>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="where-heading">
+      <h2 id="where-heading">Where and when</h2>
+      <div class="field">
+        <label for="mno-place">Place or event</label>
+        <input id="mno-place" type="text" autocomplete="off" placeholder="Add a place or event">
+      </div>
+      <div class="date-time-grid">
+        <div class="field">
+          <label for="mno-date">Date</label>
+          <input id="mno-date" type="date">
+        </div>
+        <div class="field">
+          <label for="mno-time">Meet time</label>
+          <input id="mno-time" type="time">
+        </div>
+      </div>
+      <fieldset class="reservation-group">
+        <legend>Do we have a reservation?</legend>
+        <div class="reservation-options">
+          <label class="reservation-option" for="mno-reservation-yes"><input id="mno-reservation-yes" type="radio" name="mno-reservation" value="Yes"><span>Yes</span></label>
+          <label class="reservation-option" for="mno-reservation-no"><input id="mno-reservation-no" type="radio" name="mno-reservation" value="No"><span>No</span></label>
+          <label class="reservation-option" for="mno-reservation-na"><input id="mno-reservation-na" type="radio" name="mno-reservation" value="N/A"><span>N/A</span></label>
+        </div>
+      </fieldset>
+      <div class="field reservation-name-field" data-reservation-name-wrap hidden>
+        <label for="mno-reservation-name">Reservation under name</label>
+        <input id="mno-reservation-name" type="text" placeholder="Who made the reservation?" autocomplete="off">
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="crew-heading">
+      <h2 id="crew-heading">Who's going</h2>
+      <form data-crew-form>
+        <div class="form-row">
+          <div class="field">
+            <label for="mno-name">Name</label>
+            <input id="mno-name" type="text" maxlength="80" autocomplete="off" placeholder="Add someone to the plan">
+          </div>
+          <button type="submit">Add person</button>
+        </div>
+      </form>
+      <ul class="people-list" data-crew-list aria-label="People going"></ul>
+      <p class="status" data-crew-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="getting-there-heading">
+      <h2 id="getting-there-heading">Getting there and home</h2>
+      <p class="section-copy">Need a ride? Open your preferred ride service.</p>
+      <div class="ride-links">
+        <a class="ride-link" href="https://m.uber.com/" target="_blank" rel="noopener noreferrer">Uber</a>
+        <a class="ride-link" href="https://www.lyft.com/" target="_blank" rel="noopener noreferrer">Lyft</a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="checklist-heading">
+      <h2 id="checklist-heading">Before you leave</h2>
+      <p class="notes-helper" id="mno-checklist-helper">A quick check before you head out. This list stays on your phone and isn't shared.</p>
+      <ul class="checklist" data-checks aria-label="Checklist" aria-describedby="mno-checklist-helper"></ul>
+      <form data-check-form>
+        <div class="form-row">
+          <div class="field">
+            <label for="mno-new-check">Add a checklist item</label>
+            <input id="mno-new-check" type="text" maxlength="100" autocomplete="off" placeholder="Anything else to remember?">
+          </div>
+          <button type="submit">Add item</button>
+        </div>
+      </form>
+      <p class="status" data-check-status role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card" aria-labelledby="notes-heading">
+      <h2 id="notes-heading">Shared notes</h2>
+      <div class="field">
+        <label for="mno-notes">Notes for the group</label>
+        <p class="notes-helper" id="mno-notes-helper">Included when you share your plans. Keep personal details out.</p>
+        <textarea id="mno-notes" rows="4" placeholder="Parking details, dress code, special plans, or anything else to remember…" aria-describedby="mno-notes-helper"></textarea>
+      </div>
+    </section>
+
+    <section class="card share-card" aria-labelledby="share-heading">
+      <h2 id="share-heading">Share or start over</h2>
+      <p class="section-copy">Share the plans and your notes with the group. Your ideas and checklist stay on this device.</p>
+      <div class="actions">
+        <button type="button" data-share>Share plans</button>
+        <a class="btn-link" data-calendar href="#" target="_blank" rel="noopener noreferrer" hidden>Add to calendar</a>
+        <button type="button" class="secondary" data-clear>Clear plans</button>
+        <button type="button" class="secondary cancel-clear" data-cancel-clear hidden>Cancel</button>
+      </div>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+      <p class="storage-warning" data-storage-warning role="status" aria-live="polite" hidden>Device storage is unavailable. Copy or share your plans before leaving.</p>
+      <div class="copybox" data-copy-wrap hidden>
+        <label for="mno-copy">Plan text to copy</label>
+        <textarea id="mno-copy" rows="8" readonly></textarea>
+      </div>
+      <p class="fine-print">Your plans are saved on this device when storage is available. Clearing app data may remove them. Shared text may be visible to its recipients.</p>
+    </section>
+  </main>
+</div>
+
+<script>
+var MNO_WEB_STORE = {
+  getItem: function (k, cb) { var v = null; try { v = window.localStorage.getItem(k); } catch (e) { v = null; } cb(v); },
+  setItem: function (k, v) { window.localStorage.setItem(k, v); }
+};
+var MNO_STORAGE_KEY = "make_plans_v1";
+var MNO_DEFAULT_ITEMS = ["Keys: car, house, fob", "Wallet, ID, cards, cash", "Phone charged, bring a charger", "Lip balm, mints, hand lotion"];
+var mnoPlan = null;
+var mnoEventsBound = false;
+var mnoInteractionRevision = 0;
+var mnoLoadStartedRevision = 0;
+var mnoClearTimer = null;
+var mnoShareText = "";
+var mnoIncoming = null;
+var mnoIncomingHandled = false;
+
+function mnoFreshPlan() {
+  var checks = [];
+  for (var i = 0; i < MNO_DEFAULT_ITEMS.length; i += 1) checks.push({ name: MNO_DEFAULT_ITEMS[i], done: false, custom: false });
+  return { place: "", date: "", time: "", reservationChoice: "", reservationName: "", notes: "", crew: [], checks: checks,
+           occasion: "", ideas: "", venueName: "", venueCross: "", venueLink: "" };
+}
+
+function mnoElement(selector) { return document.querySelector(".gb-microapp-root " + selector); }
+
+function mnoSetStorageUnavailable() { var w = mnoElement("[data-storage-warning]"); if (w) w.hidden = false; }
+function mnoSetStorageAvailable() { var w = mnoElement("[data-storage-warning]"); if (w) w.hidden = true; }
+
+function mnoSavePlan() {
+  try {
+    MNO_WEB_STORE.setItem(MNO_STORAGE_KEY, JSON.stringify(mnoPlan));
+    mnoSetStorageAvailable();
+    return true;
+  } catch (error) { mnoSetStorageUnavailable(); return false; }
+}
+
+function mnoStr(value, max) { return typeof value === "string" ? value.slice(0, max) : ""; }
+function mnoSafeLink(value) { return (typeof value === "string" && value.indexOf("https://") === 0) ? value.slice(0, 500) : ""; }
+
+function mnoValidatePlan(saved) {
+  if (!saved || typeof saved !== "object" || Array.isArray(saved)) return null;
+  var plan = mnoFreshPlan();
+  plan.place = mnoStr(saved.place, 200);
+  plan.date = /^\d{4}-\d{2}-\d{2}$/.test(saved.date || "") ? saved.date : "";
+  plan.time = /^\d{2}:\d{2}$/.test(saved.time || "") ? saved.time : "";
+  plan.reservationChoice = ["", "Yes", "No", "N/A"].indexOf(saved.reservationChoice) !== -1 ? saved.reservationChoice : "";
+  plan.reservationName = mnoStr(saved.reservationName, 80);
+  plan.notes = mnoStr(saved.notes, 2000);
+  plan.ideas = mnoStr(saved.ideas, 2000);
+  plan.occasion = mnoStr(saved.occasion, 60);
+  plan.venueName = mnoStr(saved.venueName, 80);
+  plan.venueCross = mnoStr(saved.venueCross, 80);
+  plan.venueLink = mnoSafeLink(saved.venueLink);
+  if (Array.isArray(saved.crew)) {
+    var seen = [];
+    for (var i = 0; i < saved.crew.length; i += 1) {
+      if (typeof saved.crew[i] !== "string") continue;
+      var person = saved.crew[i].trim().slice(0, 80);
+      if (!person || seen.indexOf(person.toLowerCase()) !== -1) continue;
+      seen.push(person.toLowerCase());
+      plan.crew.push(person);
+    }
+  }
+  if (Array.isArray(saved.checks)) {
+    for (var d = 0; d < plan.checks.length; d += 1) {
+      for (var s = 0; s < saved.checks.length; s += 1) {
+        var c = saved.checks[s];
+        if (c && c.name === plan.checks[d].name && typeof c.done === "boolean") plan.checks[d].done = c.done;
+      }
+    }
+    for (var j = 0; j < saved.checks.length; j += 1) {
+      var item = saved.checks[j];
+      if (!item || typeof item.name !== "string" || item.custom !== true) continue;
+      var nm = item.name.trim().slice(0, 100);
+      if (!nm || MNO_DEFAULT_ITEMS.indexOf(nm) !== -1) continue;
+      plan.checks.push({ name: nm, done: item.done === true, custom: true });
+    }
+  }
+  return plan;
+}
+
+/* ---------- Incoming restaurant details ---------- */
+function mnoParamsFrom(query) {
+  if (!query) return null;
+  try {
+    var params = new URLSearchParams(query.charAt(0) === "?" || query.charAt(0) === "#" ? query.slice(1) : query);
+    var venue = (params.get("venue") || "").trim();
+    if (!venue) return null;
+    return { name: venue.slice(0, 80), cross: (params.get("cross") || "").trim().slice(0, 80), link: mnoSafeLink(params.get("link") || "") };
+  } catch (e) { return null; }
+}
+
+function mnoTitleFromSlug(slug) {
+  return slug.split("-").filter(function (w) { return w; }).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+}
+
+function mnoReadIncoming() {
+  var sources = [window.location.search, window.location.hash];
+  try { sources.push(window.parent.location.search, window.parent.location.hash); } catch (e) {}
+  try { sources.push(window.top.location.search, window.top.location.hash); } catch (e) {}
+  for (var i = 0; i < sources.length; i += 1) {
+    var found = mnoParamsFrom(sources[i]);
+    if (found) return found;
+  }
+  // Last resort: the restaurant page we came from
+  try {
+    var ref = document.referrer ? new URL(document.referrer) : null;
+    if (ref && /(menu15|menucrd)\.com$/.test(ref.hostname) && ref.pathname.indexOf("/i/") !== -1) {
+      var parts = ref.pathname.split("/").filter(function (p) { return p; });
+      var slug = parts[parts.length - 1] || "";
+      if (slug && !/^\d+$/.test(slug)) return { name: mnoTitleFromSlug(decodeURIComponent(slug)).slice(0, 80), cross: "", link: ref.href.slice(0, 500) };
+    }
+  } catch (e) {}
+  return null;
+}
+
+function mnoApplyVenue(venue) {
+  mnoPlan.place = venue.name;
+  mnoPlan.venueName = venue.name;
+  mnoPlan.venueCross = venue.cross;
+  mnoPlan.venueLink = venue.link;
+}
+
+function mnoRenderStartCard() {
+  var card = mnoElement("[data-start-card]");
+  if (!mnoIncoming) { card.hidden = true; return; }
+  card.hidden = false;
+  mnoElement("[data-start-name]").textContent = mnoIncoming.name;
+  var cross = mnoElement("[data-start-cross]");
+  cross.textContent = mnoIncoming.cross;
+  cross.hidden = !mnoIncoming.cross;
+  var link = mnoElement("[data-start-link]");
+  if (mnoIncoming.link) { link.href = mnoIncoming.link; link.hidden = false; } else { link.hidden = true; }
+}
+
+function mnoHandleIncoming() {
+  if (!mnoIncoming || mnoIncomingHandled) return;
+  mnoIncomingHandled = true;
+  var current = mnoPlan.place.trim();
+  if (!current || current.toLowerCase() === mnoIncoming.name.toLowerCase()) {
+    mnoApplyVenue(mnoIncoming);
+    mnoSavePlan();
+    mnoRenderPlan();
+    return;
+  }
+  mnoElement("[data-conflict-text]").textContent = "You already have plans for " + current + ".";
+  mnoElement("[data-conflict-new]").textContent = "Start new plans for " + mnoIncoming.name;
+  mnoElement("[data-conflict]").hidden = false;
+}
+
+function mnoHandleConflictNew() {
+  var keptChecks = mnoPlan.checks;
+  mnoPlan = mnoFreshPlan();
+  mnoPlan.checks = keptChecks.map(function (c) { return { name: c.name, done: false, custom: c.custom }; });
+  mnoApplyVenue(mnoIncoming);
+  mnoInteractionRevision += 1;
+  mnoSavePlan();
+  mnoRenderPlan();
+  mnoElement("[data-conflict]").hidden = true;
+  mnoElement("[data-status]").textContent = "";
+  mnoElement("#mno-ideas").focus();
+}
+
+function mnoHandleConflictKeep() {
+  mnoElement("[data-conflict]").hidden = true;
+  mnoElement("#mno-place").focus();
+}
+
+/* ---------- Rendering ---------- */
+function mnoRenderFields() {
+  mnoElement("#mno-place").value = mnoPlan.place;
+  mnoElement("#mno-date").value = mnoPlan.date;
+  mnoElement("#mno-time").value = mnoPlan.time;
+  mnoElement("#mno-reservation-name").value = mnoPlan.reservationName;
+  mnoElement("#mno-notes").value = mnoPlan.notes;
+  mnoElement("#mno-ideas").value = mnoPlan.ideas;
+  var radios = document.querySelectorAll(".gb-microapp-root input[name='mno-reservation']");
+  for (var i = 0; i < radios.length; i += 1) radios[i].checked = radios[i].value === mnoPlan.reservationChoice;
+  mnoElement("[data-reservation-name-wrap]").hidden = mnoPlan.reservationChoice !== "Yes";
+  mnoElement("#mno-occasion").value = mnoPlan.occasion;
+}
+
+function mnoRenderCrew() {
+  var list = mnoElement("[data-crew-list]");
+  list.replaceChildren();
+  if (!mnoPlan.crew.length) {
+    var empty = document.createElement("li");
+    empty.className = "empty-list";
+    empty.textContent = "No one added yet.";
+    list.appendChild(empty);
+    return;
+  }
+  for (var i = 0; i < mnoPlan.crew.length; i += 1) {
+    var item = document.createElement("li");
+    var text = document.createElement("span");
+    text.textContent = mnoPlan.crew[i];
+    var remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "secondary";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", "Remove " + mnoPlan.crew[i]);
+    remove.setAttribute("data-remove-person", String(i));
+    item.append(text, remove);
+    list.appendChild(item);
+  }
+}
+
+function mnoRenderChecks() {
+  var list = mnoElement("[data-checks]");
+  list.replaceChildren();
+  for (var i = 0; i < mnoPlan.checks.length; i += 1) {
+    var check = mnoPlan.checks[i];
+    var item = document.createElement("li");
+    var label = document.createElement("label");
+    label.className = "check-label";
+    var checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.checked = check.done;
+    checkbox.setAttribute("data-check-index", String(i));
+    var name = document.createElement("span");
+    name.textContent = check.name;
+    label.append(checkbox, name);
+    item.appendChild(label);
+    if (check.custom) {
+      var remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "secondary";
+      remove.textContent = "Remove";
+      remove.setAttribute("aria-label", "Remove checklist item " + check.name);
+      remove.setAttribute("data-remove-check", String(i));
+      item.appendChild(remove);
+    }
+    list.appendChild(item);
+  }
+}
+
+function mnoRenderPlan() {
+  mnoRenderFields();
+  mnoRenderCrew();
+  mnoRenderChecks();
+  mnoRenderStartCard();
+  mnoUpdateCalendar();
+}
+
+/* ---------- Formatting ---------- */
+function mnoDateParts(dateStr) { var p = dateStr.split("-"); return { y: +p[0], m: +p[1], d: +p[2] }; }
+function mnoPrettyDate(dateStr) {
+  if (!dateStr) return "";
+  var p = mnoDateParts(dateStr);
+  try { return new Date(p.y, p.m - 1, p.d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }); }
+  catch (e) { return dateStr; }
+}
+function mnoPrettyTime(timeStr) {
+  if (!timeStr) return "";
+  var h = +timeStr.slice(0, 2), m = timeStr.slice(3, 5);
+  var ap = h >= 12 ? "PM" : "AM";
+  return (h % 12 || 12) + ":" + m + " " + ap;
+}
+function mnoPad(n) { return (n < 10 ? "0" : "") + n; }
+function mnoStamp(dt) { return dt.getFullYear() + mnoPad(dt.getMonth() + 1) + mnoPad(dt.getDate()) + "T" + mnoPad(dt.getHours()) + mnoPad(dt.getMinutes()) + "00"; }
+function mnoDay(dt) { return dt.getFullYear() + mnoPad(dt.getMonth() + 1) + mnoPad(dt.getDate()); }
+
+function mnoVenueMatches() { return mnoPlan.venueName && mnoPlan.place.trim().toLowerCase() === mnoPlan.venueName.toLowerCase(); }
+
+function mnoBuildSummary() {
+  var lines = [];
+  lines.push(mnoPlan.occasion.trim() ? "Plans: " + mnoPlan.occasion.trim() : "Plans");
+  lines.push(mnoPlan.place.trim() ? mnoPlan.place.trim() : "Place: Not set");
+  if (mnoVenueMatches() && mnoPlan.venueCross) lines.push(mnoPlan.venueCross);
+  if (mnoPlan.date) lines.push("Date: " + mnoPrettyDate(mnoPlan.date));
+  if (mnoPlan.time) lines.push("Meet time: " + mnoPrettyTime(mnoPlan.time));
+  if (mnoPlan.reservationChoice) lines.push("Reservation: " + mnoPlan.reservationChoice);
+  if (mnoPlan.reservationChoice === "Yes" && mnoPlan.reservationName.trim()) lines.push("Reservation under: " + mnoPlan.reservationName.trim());
+  if (mnoPlan.crew.length) lines.push("Going: " + mnoPlan.crew.join(", "));
+  if (mnoPlan.notes.trim()) lines.push("Notes:", mnoPlan.notes.trim());
+  if (mnoVenueMatches() && mnoPlan.venueLink) lines.push("See the menu: " + mnoPlan.venueLink);
+  lines.push("", "Planned with Menu15");
+  return lines.join("\n");
+}
+
+function mnoUpdateCalendar() {
+  var link = mnoElement("[data-calendar]");
+  if (!mnoPlan.date) { link.hidden = true; return; }
+  var p = mnoDateParts(mnoPlan.date);
+  var dates;
+  if (mnoPlan.time) {
+    var start = new Date(p.y, p.m - 1, p.d, +mnoPlan.time.slice(0, 2), +mnoPlan.time.slice(3, 5));
+    var end = new Date(start.getTime() + 2 * 60 * 60 * 1000);
+    dates = mnoStamp(start) + "/" + mnoStamp(end);
+  } else {
+    var day = new Date(p.y, p.m - 1, p.d);
+    var next = new Date(p.y, p.m - 1, p.d + 1);
+    dates = mnoDay(day) + "/" + mnoDay(next);
+  }
+  var place = mnoPlan.place.trim();
+  var title = (mnoPlan.occasion.trim() || "Plans") + (place ? " at " + place : "");
+  var details = [];
+  if (mnoPlan.notes.trim()) details.push(mnoPlan.notes.trim());
+  if (mnoVenueMatches() && mnoPlan.venueLink) details.push("See the menu: " + mnoPlan.venueLink);
+  var location = place + (mnoVenueMatches() && mnoPlan.venueCross ? ", " + mnoPlan.venueCross : "");
+  link.href = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent(title)
+    + "&dates=" + dates
+    + "&ctz=America%2FLos_Angeles"
+    + (details.length ? "&details=" + encodeURIComponent(details.join("\n\n")) : "")
+    + (location ? "&location=" + encodeURIComponent(location) : "");
+  link.hidden = false;
+}
+
+/* ---------- Handlers ---------- */
+function mnoTouched() { mnoInteractionRevision += 1; mnoSavePlan(); mnoUpdateCalendar(); }
+
+function mnoHandlePlaceInput() { mnoPlan.place = mnoElement("#mno-place").value; mnoTouched(); }
+function mnoHandleDateInput() { mnoPlan.date = mnoElement("#mno-date").value; mnoTouched(); }
+function mnoHandleTimeInput() { mnoPlan.time = mnoElement("#mno-time").value; mnoTouched(); }
+function mnoHandleReservationChange(event) {
+  mnoPlan.reservationChoice = event.target.value;
+  mnoElement("[data-reservation-name-wrap]").hidden = mnoPlan.reservationChoice !== "Yes";
+  mnoTouched();
+}
+function mnoHandleReservationNameInput() { mnoPlan.reservationName = mnoElement("#mno-reservation-name").value; mnoTouched(); }
+function mnoHandleNotesInput() { mnoPlan.notes = mnoElement("#mno-notes").value; mnoTouched(); }
+function mnoHandleIdeasInput() { mnoPlan.ideas = mnoElement("#mno-ideas").value; mnoTouched(); }
+
+function mnoHandleOccasionInput() { mnoPlan.occasion = mnoElement("#mno-occasion").value; mnoTouched(); }
+
+function mnoHandleCrewSubmit(event) {
+  event.preventDefault();
+  var input = mnoElement("#mno-name");
+  var name = input.value.trim().slice(0, 80);
+  if (!name) { input.focus(); return; }
+  for (var i = 0; i < mnoPlan.crew.length; i += 1) {
+    if (mnoPlan.crew[i].toLowerCase() === name.toLowerCase()) { mnoElement("[data-crew-status]").textContent = "That name is already listed."; return; }
+  }
+  mnoPlan.crew.push(name);
+  input.value = "";
+  mnoRenderCrew();
+  mnoTouched();
+  mnoElement("[data-crew-status]").textContent = name + " added.";
+  input.focus();
+}
+
+function mnoHandleCrewClick(event) {
+  var button = event.target.closest("[data-remove-person]");
+  if (!button) return;
+  var index = Number(button.getAttribute("data-remove-person"));
+  if (!Number.isInteger(index) || index < 0 || index >= mnoPlan.crew.length) return;
+  var name = mnoPlan.crew.splice(index, 1)[0];
+  mnoRenderCrew();
+  mnoTouched();
+  mnoElement("[data-crew-status]").textContent = name + " removed.";
+  mnoElement("#mno-name").focus();
+}
+
+function mnoHandleCheckSubmit(event) {
+  event.preventDefault();
+  var input = mnoElement("#mno-new-check");
+  var name = input.value.trim().slice(0, 100);
+  if (!name) { input.focus(); return; }
+  for (var i = 0; i < mnoPlan.checks.length; i += 1) {
+    if (mnoPlan.checks[i].name.toLowerCase() === name.toLowerCase()) { mnoElement("[data-check-status]").textContent = "That item is already listed."; return; }
+  }
+  mnoPlan.checks.push({ name: name, done: false, custom: true });
+  input.value = "";
+  mnoRenderChecks();
+  mnoTouched();
+  mnoElement("[data-check-status]").textContent = name + " added.";
+  input.focus();
+}
+
+function mnoHandleCheckChange(event) {
+  var checkbox = event.target.closest("[data-check-index]");
+  if (!checkbox) return;
+  var index = Number(checkbox.getAttribute("data-check-index"));
+  if (!Number.isInteger(index) || index < 0 || index >= mnoPlan.checks.length) return;
+  mnoPlan.checks[index].done = checkbox.checked;
+  mnoTouched();
+}
+
+function mnoHandleCheckClick(event) {
+  var button = event.target.closest("[data-remove-check]");
+  if (!button) return;
+  var index = Number(button.getAttribute("data-remove-check"));
+  if (!Number.isInteger(index) || index < 0 || index >= mnoPlan.checks.length || !mnoPlan.checks[index].custom) return;
+  var name = mnoPlan.checks[index].name;
+  mnoPlan.checks.splice(index, 1);
+  mnoRenderChecks();
+  mnoTouched();
+  mnoElement("[data-check-status]").textContent = name + " removed.";
+  mnoElement("#mno-new-check").focus();
+}
+
+/* ---------- Share ---------- */
+function mnoShowManualCopy() {
+  var wrap = mnoElement("[data-copy-wrap]");
+  var textarea = mnoElement("#mno-copy");
+  wrap.hidden = false;
+  textarea.value = mnoShareText;
+  textarea.focus();
+  textarea.select();
+  mnoElement("[data-status]").textContent = "Select and copy the plan text below.";
+}
+function mnoTryClipboard() {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(mnoShareText).then(function () {
+        mnoElement("[data-status]").textContent = "Plans copied. Paste them into a message.";
+      }).catch(mnoShowManualCopy);
+      return;
+    }
+  } catch (error) {}
+  mnoShowManualCopy();
+}
+function mnoHandleShare() {
+  mnoShareText = mnoBuildSummary();
+  mnoElement("[data-status]").textContent = "";
+  mnoElement("[data-copy-wrap]").hidden = true;
+  try {
+    if (navigator.share && typeof navigator.share === "function") {
+      navigator.share({ title: "Make Plans", text: mnoShareText }).then(function () {
+        mnoElement("[data-status]").textContent = "Plans shared.";
+      }).catch(function (error) {
+        if (error && error.name === "AbortError") return;
+        mnoTryClipboard();
+      });
+      return;
+    }
+  } catch (error) {}
+  mnoTryClipboard();
+}
+
+/* ---------- Clear ---------- */
+function mnoReturnClearToNormal() {
+  mnoElement("[data-clear]").textContent = "Clear plans";
+  mnoElement("[data-cancel-clear]").hidden = true;
+  if (mnoClearTimer !== null) { window.clearTimeout(mnoClearTimer); mnoClearTimer = null; }
+}
+function mnoArmClear() {
+  mnoElement("[data-clear]").textContent = "Tap again to clear";
+  mnoElement("[data-cancel-clear]").hidden = false;
+  if (mnoClearTimer !== null) window.clearTimeout(mnoClearTimer);
+  mnoClearTimer = window.setTimeout(mnoReturnClearToNormal, 5000);
+}
+function mnoHandleClear() {
+  var clearButton = mnoElement("[data-clear]");
+  if (clearButton.textContent !== "Tap again to clear") { mnoArmClear(); return; }
+  mnoReturnClearToNormal();
+  mnoPlan = mnoFreshPlan();
+  mnoInteractionRevision += 1;
+  mnoElement("[data-conflict]").hidden = true;
+  mnoRenderPlan();
+  mnoElement("[data-copy-wrap]").hidden = true;
+  mnoElement("#mno-copy").value = "";
+  mnoElement("[data-crew-status]").textContent = "";
+  mnoElement("[data-check-status]").textContent = "";
+  mnoSavePlan();
+  mnoElement("[data-status]").textContent = "Plans cleared.";
+  clearButton.focus();
+}
+function mnoHandleCancelClear() { mnoReturnClearToNormal(); mnoElement("[data-clear]").focus(); }
+
+/* ---------- Wiring ---------- */
+function mnoBindEvents() {
+  if (mnoEventsBound) return;
+  mnoEventsBound = true;
+  mnoElement("#mno-place").addEventListener("input", mnoHandlePlaceInput);
+  mnoElement("#mno-date").addEventListener("input", mnoHandleDateInput);
+  mnoElement("#mno-time").addEventListener("input", mnoHandleTimeInput);
+  var radios = document.querySelectorAll(".gb-microapp-root input[name='mno-reservation']");
+  for (var i = 0; i < radios.length; i += 1) radios[i].addEventListener("change", mnoHandleReservationChange);
+  mnoElement("#mno-reservation-name").addEventListener("input", mnoHandleReservationNameInput);
+  mnoElement("#mno-notes").addEventListener("input", mnoHandleNotesInput);
+  mnoElement("#mno-ideas").addEventListener("input", mnoHandleIdeasInput);
+  mnoElement("#mno-occasion").addEventListener("input", mnoHandleOccasionInput);
+  mnoElement("[data-crew-form]").addEventListener("submit", mnoHandleCrewSubmit);
+  mnoElement("[data-crew-list]").addEventListener("click", mnoHandleCrewClick);
+  mnoElement("[data-check-form]").addEventListener("submit", mnoHandleCheckSubmit);
+  mnoElement("[data-checks]").addEventListener("change", mnoHandleCheckChange);
+  mnoElement("[data-checks]").addEventListener("click", mnoHandleCheckClick);
+  mnoElement("[data-share]").addEventListener("click", mnoHandleShare);
+  mnoElement("[data-clear]").addEventListener("click", mnoHandleClear);
+  mnoElement("[data-cancel-clear]").addEventListener("click", mnoHandleCancelClear);
+  mnoElement("[data-conflict-new]").addEventListener("click", mnoHandleConflictNew);
+  mnoElement("[data-conflict-keep]").addEventListener("click", mnoHandleConflictKeep);
+}
+
+function mnoHandleLoaded(savedValue) {
+  var loading = mnoElement("[data-loading]");
+  if (loading) loading.hidden = true;
+  if (mnoInteractionRevision === mnoLoadStartedRevision) {
+    if (savedValue === null || savedValue === undefined || savedValue === "") {
+      mnoPlan = mnoFreshPlan();
+    } else {
+      try {
+        var parsed = typeof savedValue === "string" ? JSON.parse(savedValue) : savedValue;
+        mnoPlan = mnoValidatePlan(parsed) || mnoFreshPlan();
+      } catch (error) { mnoPlan = mnoFreshPlan(); }
+    }
+  }
+  mnoRenderPlan();
+  mnoHandleIncoming();
+}
+
+function mnoHandleAppearance() {
+  mnoBindEvents();
+  var incoming = mnoReadIncoming();
+  if (incoming && (!mnoIncoming || incoming.name !== mnoIncoming.name || incoming.link !== mnoIncoming.link)) {
+    mnoIncoming = incoming;
+    mnoIncomingHandled = false;
+  }
+  mnoRenderPlan();
+  var loading = mnoElement("[data-loading]");
+  if (loading) loading.hidden = false;
+  mnoLoadStartedRevision = mnoInteractionRevision;
+  try {
+    MNO_WEB_STORE.getItem(MNO_STORAGE_KEY, mnoHandleLoaded);
+  } catch (error) {
+    mnoSetStorageUnavailable();
+    mnoHandleLoaded(null);
+  }
+}
+
+mnoPlan = mnoFreshPlan();
+mnoHandleAppearance();
+
+</script>
+<script src="/m15-shell.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>

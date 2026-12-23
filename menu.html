@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu | Menu15 Las Vegas</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Full menu, happy hour and details.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menu15 Las Vegas">
+<meta property="og:title" content="Menu | Menu15 Las Vegas">
+<meta property="og:description" content="Full menu, happy hour and details.">
+<meta property="og:image" content="/img/og-menu15.jpg">
+<meta name="theme-color" content="#176B87">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1E2930;--sub:#566570;--line:#D5DFE5;--soft:#E9EFF2;--bg:#F7F9FA;--teal:#176B87;--coral:#C25440;--H:Montserrat,system-ui,sans-serif;--F:Fraunces,Georgia,serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif}
+  button{font:inherit}
+  a{color:inherit}
+  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+
+  /* header over hero */
+  .top{position:absolute;left:0;right:0;top:0;z-index:5}
+  .top .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .brand{font-family:var(--F);font-weight:600;font-size:24px;color:#fff;text-decoration:none}
+  .brand i{font-style:normal;color:#f0a58f}
+  .back{margin-left:auto;color:#fff;text-decoration:none;font:700 13px var(--H);letter-spacing:1.2px;text-transform:uppercase}
+
+  /* hero */
+  .hero{position:relative;min-height:380px;display:flex;align-items:flex-end;color:#fff;background:#3a2f28 center/cover no-repeat;isolation:isolate}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.45) 0%,rgba(20,16,12,.25) 35%,rgba(20,16,12,.85) 100%)}
+  .hero .wrap{width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-top:90px;padding-bottom:28px;flex-wrap:wrap}
+  .kick{font:800 12px var(--H);letter-spacing:2px;text-transform:uppercase;color:#f3e7dc;margin:0 0 8px}
+  .hero h1{margin:0;font-family:var(--F);font-weight:500;font-size:clamp(36px,5.5vw,60px);line-height:1;letter-spacing:-1px}
+  .where{margin:10px 0 0;color:#efe6dd;font-size:16px}
+  .where a{color:#fff;font-weight:700}
+  .hbtns{display:flex;gap:8px}
+  .hbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border:0;border-radius:6px;padding:10px 14px;font:700 14px var(--H);text-decoration:none;cursor:pointer}
+  .ini{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;font:800 90px var(--H);color:rgba(255,255,255,.25)}
+
+  /* layout */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"menu s1" "menu s2";grid-template-rows:auto 1fr;gap:0 32px;padding-top:24px;padding-bottom:60px}
+  .menu{grid-area:menu;min-width:0}
+  .s1{grid-area:s1}
+  .s2{grid-area:s2}
+  .perk-bot{display:none}
+  @media(max-width:920px){.layout{grid-template-columns:1fr;grid-template-areas:"s1" "menu" "s2";grid-template-rows:auto;padding-top:16px}
+    .perk-top{display:none}.perk-bot{display:block;margin-top:20px}
+    .s2{padding-top:24px}
+    .hero{min-height:300px}.hero .wrap{padding-top:76px;padding-bottom:20px}
+    .s1{display:grid;grid-template-columns:1fr;gap:0}
+    .hh{padding:9px 12px}}
+
+  /* status + happy hour (side top) */
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+  .hrs{background:var(--soft);border:1px solid var(--line);border-radius:10px;margin-bottom:12px}
+  .hrs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:12px 14px;font-weight:700}
+  .hrs summary::-webkit-details-marker{display:none}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .dot.on{background:#2f8a4e}.dot.off{background:#b23a17}
+  .chev{margin-left:auto;transition:transform .2s}
+  .hrs[open] .chev{transform:rotate(180deg)}
+  .week{margin:0;padding:0 14px 12px;list-style:none;font-size:14px}
+  .week li{display:flex;justify-content:space-between;padding:4px 0;border-top:1px solid var(--line)}
+  .week li.today{font-weight:700;color:var(--teal)}
+  .hh{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+  .hh b{display:block;font-family:var(--H);color:var(--teal);font-size:14px}
+  .hh .today{display:inline-block;margin-left:6px;font:800 10.5px var(--H);letter-spacing:.06em;text-transform:uppercase;background:#e3f2ea;color:#24703f;padding:2px 6px;border-radius:3px;vertical-align:1px}
+  .perk{background:#fff4e5;border:1px dashed #e0a526;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-bottom:12px}
+  .perk b{color:#8a5a00}
+
+  /* menu */
+  .mtitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
+  .mtitle h2{margin:0;font-family:var(--F);font-weight:500;font-size:clamp(28px,3.4vw,38px);letter-spacing:-.5px}
+  .mtitle span{color:var(--sub);font-size:14px}
+  .jump{position:sticky;top:0;z-index:4;display:flex;gap:7px;overflow-x:auto;padding:10px 0;margin:0 0 6px;background:var(--bg);scrollbar-width:none}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:999px;font:700 14px var(--H);text-decoration:none;white-space:nowrap}
+  .jump a[aria-current="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .msec{scroll-margin-top:64px;margin-top:18px}
+  .msec h3{margin:0 0 4px;font:800 14px var(--H);letter-spacing:3px;text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
+  .msec h3::after{content:"";flex:1;height:2px;background:var(--line)}
+  .items{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+  @media(max-width:700px){.items{grid-template-columns:1fr}}
+  .item{padding:13px 0;border-bottom:1px solid var(--line)}
+  .ih{display:flex;align-items:baseline;gap:8px}
+  .in{font-weight:700;font-size:17px}
+  .lead{flex:1;border-bottom:1.5px dotted #b9c4cc;transform:translateY(-4px);min-width:16px}
+  .ip{font-weight:700;color:var(--teal);font-size:17px;white-space:nowrap}
+  .id{font-size:15px;color:var(--sub);margin-top:2px}
+  .labels{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+  .label{font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:2px 7px}
+  .note{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--sub);line-height:1.55}
+  .note b{display:block;letter-spacing:.5px;margin-bottom:4px}
+  .nomenu{background:#fff;border:1px dashed #c6d0d8;border-radius:10px;padding:26px;text-align:center;color:var(--sub)}
+
+  /* side bottom: actions + contact */
+  .btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:11px 8px;border-radius:8px;text-decoration:none;text-align:center;font:700 14px var(--H);border:1.5px solid var(--teal);background:#fff;color:var(--teal);cursor:pointer}
+  .btn.solid{background:var(--coral);border-color:var(--coral);color:#fff}
+  .btn.wide{width:100%;margin-bottom:8px}
+  .btn.plans{background:var(--soft);border-color:var(--line);color:var(--ink)}
+  .contact{list-style:none;margin:0;padding:0}
+  .contact li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);font-size:15px}
+  .contact li:first-child{border-top:0;padding-top:0}
+  .contact svg{flex:none;color:var(--teal);margin-top:2px}
+  .contact a{color:var(--teal);font-weight:700;text-decoration:none}
+  .about{font-size:15.5px;line-height:1.6;margin:0}
+  .bt{font:800 11px var(--H);letter-spacing:1.1px;color:var(--sub);text-transform:uppercase;margin:0 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:14.5px}
+  .rev{display:block;text-align:center;color:var(--teal);font:700 14px var(--H);text-decoration:none;margin:6px 0 12px}
+  .ft{background:#1f1a16;color:#d9cfc5;padding:28px 0}
+
+  /* Logo header (solid) */
+  .top{position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:30}
+  .top .wrap{height:64px}
+  .brand img{display:block;height:46px;width:auto}
+  .back{color:var(--teal)}
+  .hero .wrap{padding-top:60px}
+  .jump{top:64px}
+  .msec{scroll-margin-top:128px}
+  .ft{background:#fff;color:var(--sub);border-top:1px solid var(--line);text-align:center}
+  .ft img{height:auto;max-width:260px;width:100%}
+
+  .nbl{list-style:none;margin:0;padding:0}
+  .nbl li+li{border-top:1px solid var(--line)}
+  .nbl a{display:flex;gap:10px;align-items:center;padding:8px 0;text-decoration:none;color:var(--ink)}
+  .nbt{flex:none;width:44px;height:44px;border-radius:8px;background:var(--soft) center/cover no-repeat}
+  .nbx b{display:block;font:800 14.5px var(--H)}
+  .nbx span{font-size:13px;color:var(--sub)}
+  .nball{display:block;margin-top:8px;color:var(--teal);font:700 14px var(--H);text-decoration:none}
+  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:#1E2930;text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
+  @media(max-width:720px){.tnav{display:none}}
+</style>
+</head>
+<body data-tab="menus">
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="/img/menu15-logo-mark.png" alt="Menu15 home" width="133" height="48"></a>
+  <nav class="tnav" aria-label="Main"><a href="/">Menus</a><a href="/nearby">Nearby</a><a href="/plans">Make Plans</a><a href="/?map=all">Map</a></nav>
+</div></header>
+<main id="page"></main>
+<footer class="ft"><div class="wrap"><img src="/img/menu15-logo.png" alt="Menu15, Discover Local" width="260" height="112"><p>Demo listings shown while Menu15 Las Vegas gets set up. <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
+
+<script src="/data/restaurants.js"></script>
+<script src="/data/nearby.js"></script>
+<script>
+(function () {
+  var R = window.MENU15_RESTAURANTS || [];
+  var id = new URLSearchParams(location.search).get('r') || decodeURIComponent((location.pathname.split('/r/')[1] || '').replace(/\/$/, ''));
+  var r = R.filter(function (x) { return x.id === id; })[0] || R[0];
+  var page = document.getElementById('page');
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function initials(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
+  function slug(v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function vegas() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { day: p.weekday.toLowerCase().slice(0, 3), min: (+p.hour % 24) * 60 + (+p.minute) };
+  }
+  function openNow() {
+    var v = vegas(), h = r.hours && r.hours[v.day]; if (!h) return false;
+    var a = h.split('-'), s = a[0].split(':'), e = a[1].split(':'), st = +s[0] * 60 + +s[1], en = +e[0] * 60 + +e[1];
+    if (en <= st) en += 1440;
+    return (v.min >= st && v.min < en) || (v.min + 1440 >= st && v.min + 1440 < en);
+  }
+  function t12(hm) { var a = hm.split(':'), h = +a[0] % 24, m = a[1]; return (h % 12 || 12) + (m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM'); }
+  function range(h) { if (!h) return 'Closed'; var a = h.split('-'); return t12(a[0]) + ' to ' + t12(a[1]); }
+  var DAYN = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+  function hhToday() {
+    if (!r.happy) return false;
+    var d = vegas().day, m = r.happy.toLowerCase();
+    return /every day|daily/.test(m) || (/mon\w* to fri/.test(m) && ['mon', 'tue', 'wed', 'thu', 'fri'].indexOf(d) > -1) || (/sun\w* to thu/.test(m) && ['sun', 'mon', 'tue', 'wed', 'thu'].indexOf(d) > -1);
+  }
+  var I = {
+    pin: '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+    phone: '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+    web: '<svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
+    share: '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>',
+    map: '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
+    chev: '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>'
+  };
+  document.title = r.name + ' menu | Menu15 Las Vegas';
+  function nearbyBlock() {
+    var N = window.MENU15_NEARBY || [];
+    function mi(b) { var t = Math.PI / 180, dl = (b.lat - r.lat) * t, dg = (b.lng - r.lng) * t;
+      var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(r.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * 3958.8 * Math.asin(Math.sqrt(x)); }
+    var near = N.map(function (b) { return { b: b, d: mi(b) }; }).filter(function (x) { return x.d <= 3; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 4);
+    if (!near.length) return '';
+    return '<div class="card nb"><p class="bt">Around the corner</p><ul class="nbl">' + near.map(function (x) {
+      return '<li><a href="/nearby?near=' + encodeURIComponent(r.id) + '&open=' + encodeURIComponent(x.b.id) + '"><span class="nbt" aria-hidden="true"' + (x.b.photo ? ' style="background-image:url(\'' + esc(x.b.photo) + '\')"' : '') + '></span><span class="nbx"><b>' + esc(x.b.name) + '</b><span>' + esc(x.b.category) + ', ' + (x.d < 0.1 ? 'next door' : x.d.toFixed(1) + ' mi') + '</span></span></a></li>';
+    }).join('') + '</ul><a class="nball" href="/nearby?near=' + encodeURIComponent(r.id) + '">See everything nearby <span aria-hidden="true">&rarr;</span></a></div>';
+  }
+  var dirUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng;
+  var on = openNow(), v = vegas(), todayH = r.hours && r.hours[v.day];
+  var status = on && todayH ? 'Open now, until ' + t12(todayH.split('-')[1]) : 'Closed now' + (todayH ? ', today ' + range(todayH) : '');
+
+  var menuHtml;
+  if (r.menu && r.menu.length) {
+    var count = r.menu.reduce(function (n, s) { return n + s.items.length; }, 0);
+    menuHtml = '<div class="mtitle"><h2 id="menu-h">Menu</h2><span>' + count + ' items</span></div>' +
+      '<nav class="jump" aria-label="Menu sections">' + r.menu.map(function (s, n) { return '<a href="#sec-' + slug(s.title) + '"' + (n ? '' : ' aria-current="true"') + '>' + esc(s.title) + '</a>'; }).join('') + '</nav>' +
+      r.menu.map(function (s) {
+        return '<section class="msec" id="sec-' + slug(s.title) + '" aria-labelledby="h-' + slug(s.title) + '"><h3 id="h-' + slug(s.title) + '">' + esc(s.title) + '</h3><div class="items">' +
+          s.items.map(function (it) {
+            return '<div class="item"><div class="ih"><span class="in">' + esc(it[0]) + '</span><span class="lead" aria-hidden="true"></span><span class="ip">$' + esc(it[1]) + '</span></div>' +
+              (it[2] ? '<div class="id">' + esc(it[2]) + '</div>' : '') +
+              (it.length > 3 ? '<div class="labels" aria-label="Dietary information">' + it.slice(3).map(function (l) { return '<span class="label">' + esc(l) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+          }).join('') + '</div></section>';
+      }).join('') +
+      '<div class="note"><b>MENU INFORMATION AND ALLERGEN NOTICE</b>Menu items, prices and availability are provided by the restaurant and may change without notice. Dietary labels are a guide, not a guarantee; food is prepared in kitchens that may also handle nuts, shellfish, gluten, dairy and other allergens. If you have a food allergy or dietary need, please tell your server before ordering.</div>';
+  } else {
+    menuHtml = '<div class="mtitle"><h2 id="menu-h">Menu</h2></div><div class="nomenu">This restaurant\u2019s full menu is coming soon. In the meantime, see their website for the latest menu.</div>';
+  }
+
+  var btns = (r.buttons || []).slice(0, 2).map(function (b, n) {
+    return '<a class="btn' + (n ? '' : ' solid') + '" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.label) + '<span class="sr"> (opens in a new tab)</span></a>';
+  }).join('');
+  var plans = '/plans?venue=' + encodeURIComponent(r.name) + (r.cross ? '&cross=' + encodeURIComponent(r.cross) : '') + '&link=' + encodeURIComponent(location.origin + '/r/' + r.id);
+
+  page.innerHTML =
+    '<section class="hero" style="background-image:url(\'' + esc(r.photo) + '\')" aria-labelledby="name">' + (r.photo ? '' : '<span class="ini" aria-hidden="true">' + esc(initials(r.name)) + '</span>') +
+      '<div class="wrap"><div><p class="kick">' + esc(r.cuisine) + ' <span aria-hidden="true">&middot;</span> ' + esc(r.area) + (r.tier ? ' <span aria-hidden="true">&middot;</span> ' + esc(r.tier) : '') + '</p>' +
+        '<h1 id="name">' + esc(r.name) + '</h1>' +
+        '<p class="where">' + esc(r.cross || r.address) + ' <span aria-hidden="true">&middot;</span> <a href="' + esc(dirUrl) + '" target="_blank" rel="noopener noreferrer">Get directions<span class="sr"> (opens in a new tab)</span></a></p></div>' +
+        '<div class="hbtns"><button type="button" class="hbtn" id="share">' + I.share + 'Share</button><a class="hbtn" href="/?map=' + esc(r.id) + '">' + I.map + 'View on map</a></div>' +
+      '</div></section>' +
+    '<div class="wrap layout">' +
+      '<div class="s1">' +
+        '<details class="hrs"><summary><span class="dot ' + (on ? 'on' : 'off') + '" aria-hidden="true"></span>' + esc(status) + I.chev + '<span class="sr">. Show all hours</span></summary><ul class="week">' +
+          ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) { return '<li' + (d === v.day ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(r.hours && r.hours[d])) + '</span></li>'; }).join('') +
+        '</ul></details>' +
+        (r.happy ? '<div class="hh"><span aria-hidden="true" style="font-size:20px">&#127865;</span><div><b>Happy hour' + (hhToday() ? '<span class="today">Today</span>' : '') + '</b>' + esc(r.happy) + '</div></div>' : '') +
+        (r.perk ? '<div class="perk perk-top"><b>Menu15 perk:</b> ' + esc(r.perk) + '</div>' : '') +
+      '</div>' +
+      '<section class="menu" aria-labelledby="menu-h">' + menuHtml + '</section>' +
+      '<div class="s2">' +
+        (r.perk ? '<div class="perk perk-bot"><b>Menu15 perk:</b> ' + esc(r.perk) + '</div>' : '') +
+        (btns ? '<div class="btns">' + btns + '</div>' : '') +
+        '<a class="btn wide plans" href="' + esc(plans) + '">Make Plans</a>' +
+        '<div class="card"><p class="bt">Contact</p><ul class="contact">' +
+          '<li>' + I.pin + '<span>' + esc(r.address) + (r.cross ? '<br><span style="color:var(--sub)">' + esc(r.cross) + '</span>' : '') + '</span></li>' +
+          (r.phone ? '<li>' + I.phone + '<a href="tel:' + esc(r.phone) + '">Call ' + esc(r.name) + '</a></li>' : '') +
+          (r.website ? '<li>' + I.web + '<a href="' + esc(r.website) + '" target="_blank" rel="noopener noreferrer">Website<span class="sr"> (opens in a new tab)</span></a></li>' : '') +
+        '</ul></div>' +
+        (r.reviews ? '<a class="rev" href="' + esc(r.reviews) + '" target="_blank" rel="noopener noreferrer">Read reviews on Google <span aria-hidden="true">&rarr;</span><span class="sr"> (opens in a new tab)</span></a>' : '') +
+        (r.about ? '<div class="card"><p class="bt">About</p><p class="about">' + esc(r.about) + '</p></div>' : '') +
+        (r.services && r.services.length ? '<div class="card"><p class="bt">Service options</p><ul class="chips">' + r.services.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        (r.amenities && r.amenities.length ? '<div class="card"><p class="bt">Amenities</p><ul class="chips">' + r.amenities.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        nearbyBlock() +
+      '</div>' +
+    '</div>';
+
+  /* highlight the section chip as you scroll */
+  var chips = [].slice.call(document.querySelectorAll('.jump a'));
+  if (chips.length && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (ents) {
+      ents.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        chips.forEach(function (c) { var hit = c.getAttribute('href') === '#' + e.target.id; if (hit) { c.setAttribute('aria-current', 'true'); c.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else c.removeAttribute('aria-current'); });
+      });
+    }, { rootMargin: '-70px 0px -70% 0px' });
+    document.querySelectorAll('.msec').forEach(function (s) { io.observe(s); });
+  }
+  document.getElementById('share').addEventListener('click', function () {
+    var d = { title: r.name + ' menu', text: r.name + ' menu on Menu15', url: location.href };
+    if (navigator.share) navigator.share(d).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(function () { document.getElementById('share').lastChild.textContent = 'Link copied'; });
+  });
+})();
+</script>
+<script src="/m15-shell.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>

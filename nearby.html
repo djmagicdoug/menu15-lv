@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nearby | Menu15 Las Vegas</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Local shops and services around your favorite Las Vegas restaurants.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menu15 Las Vegas">
+<meta property="og:title" content="Nearby | Menu15 Las Vegas">
+<meta property="og:description" content="Local shops and services around your favorite Las Vegas restaurants.">
+<meta property="og:image" content="/img/og-menu15.jpg">
+<meta name="theme-color" content="#176B87">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1E2930;--sub:#566570;--line:#D5DFE5;--soft:#E9EFF2;--bg:#F7F9FA;--teal:#176B87;--coral:#C25440;--H:Montserrat,system-ui,sans-serif;--F:Fraunces,Georgia,serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif}
+  button,select{font:inherit}
+  a{color:inherit}
+  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;height:64px;gap:14px}
+  .top img{display:block;height:46px;width:auto}
+  .top .back{margin-left:auto;color:var(--teal);text-decoration:none;font:700 13px var(--H);letter-spacing:1.2px;text-transform:uppercase}
+  .pv{background:#fff3d6;border-bottom:1px solid #ead9a6;font-size:14px;color:#5a4300}
+  .pv .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-top:9px;padding-bottom:9px}
+  .pv b{font-family:var(--H)}
+  .seg{display:inline-flex;border:1px solid #d8c27e;border-radius:6px;overflow:hidden;margin-left:auto}
+  .seg button{border:0;background:#fff;padding:7px 12px;font:700 13px var(--H);color:#5a4300;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:var(--teal);color:#fff}
+
+  .head{padding:28px 0 6px}
+  .head h1{margin:0;font-family:var(--F);font-weight:500;font-size:clamp(32px,4vw,44px);letter-spacing:-.8px}
+  .head p{margin:6px 0 0;color:var(--sub);max-width:640px}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 4px}
+  .anchor{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 0 0 12px}
+  .anchor span{font:700 13px var(--H);color:var(--sub);white-space:nowrap}
+  .anchor select{border:0;background:none;height:44px;padding:0 10px;font-weight:700;color:var(--ink);cursor:pointer;max-width:220px}
+  .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:6px 0}
+  .cats::-webkit-scrollbar{display:none}
+  .cat{flex:none;border:1px solid var(--line);background:#fff;color:var(--ink);font:700 14px var(--H);padding:8px 13px;border-radius:999px;cursor:pointer}
+  .cat[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .count{color:var(--sub);font-size:14px;margin:8px 0 12px}
+
+  /* Concept A: business cards */
+  .cards{list-style:none;margin:0 0 50px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .cards li{display:flex}
+  @media(max-width:1000px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:760px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+  .bc{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 14px 12px 18px;cursor:pointer;color:var(--ink);overflow:hidden;box-shadow:0 1px 2px rgba(22,35,58,.05),0 6px 16px rgba(22,35,58,.06)}
+  .bc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+  .bc::after{content:"";position:absolute;right:-26px;bottom:-26px;width:90px;height:90px;border-radius:50%;background:var(--c);opacity:.07}
+  .bc .row1{display:flex;align-items:center;gap:12px}
+  .av{flex:none;width:54px;height:54px;border-radius:50%;background:var(--c) center/cover no-repeat;display:grid;place-items:center;color:#fff;box-shadow:0 0 0 3px #fff,0 0 0 4px var(--line)}
+  .bc .cat2{font:800 10.5px var(--H);letter-spacing:.08em;text-transform:uppercase;color:var(--ct)}
+  .bc .nm{font:800 16px/1.2 var(--H)}
+  .bc .ds{font-size:13.5px;color:var(--sub);line-height:1.35}
+  .bc .ft{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;margin-top:auto}
+  .on{color:#24703f}.off{color:#8a3a26}
+  .mi{color:var(--sub)}
+  .offerflag{position:absolute;right:10px;top:10px;font:800 10px var(--H);letter-spacing:.06em;text-transform:uppercase;background:#fff4e5;color:#8a5a00;border:1px solid #f0d28f;padding:2px 6px;border-radius:3px}
+  @media(max-width:560px){.bc{padding:12px 10px 10px 14px}.bc .row1{flex-direction:column;align-items:flex-start;gap:8px}.av{width:44px;height:44px}.bc .nm{font-size:14.5px}.bc .ds{font-size:12.5px}.offerflag{top:8px;right:8px}}
+
+  /* Concept B: compact list */
+  .list{list-style:none;margin:0 0 50px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+  @media(max-width:760px){.list{grid-template-columns:1fr}}
+  .lr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;color:var(--ink)}
+  .lr .th{flex:none;width:68px;height:68px;border-radius:8px;background:var(--c) center/cover no-repeat;display:grid;place-items:center;color:#fff}
+  .lr .tx{flex:1;min-width:0}
+  .lr .nm{font:800 16px/1.2 var(--H);display:block}
+  .lr .ds{display:block;font-size:13.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lr .ft{display:flex;gap:8px;flex-wrap:wrap;font-size:12.5px;font-weight:700;margin-top:3px}
+  .lr .cv{flex:none;color:var(--sub)}
+  .lr .of{color:#8a5a00}
+
+  /* Pop-up */
+  dialog{border:0;padding:0;color:var(--ink)}
+  .pop{width:min(480px,calc(100% - 20px));max-height:calc(100% - 20px);border-radius:12px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto}
+  .pop::backdrop{background:rgba(10,22,40,.55)}
+  .x{position:absolute;right:10px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
+  .pph{position:relative;aspect-ratio:16/8;background:var(--c) center/cover no-repeat}
+  .pb{padding:14px 18px 18px}
+  .pb .cat2{font:800 11px var(--H);letter-spacing:.08em;text-transform:uppercase;color:var(--ct)}
+  .pb h2{margin:2px 0 2px;font:800 22px/1.2 var(--H)}
+  .pb .ds{color:var(--sub);font-size:14.5px}
+  .hrs{background:var(--soft);border:1px solid var(--line);border-radius:8px;margin:12px 0}
+  .hrs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700;font-size:15px}
+  .hrs summary::-webkit-details-marker{display:none}
+  .dot{width:10px;height:10px;border-radius:50%}.dot.on{background:#2f8a4e}.dot.off{background:#b23a17}
+  .chev{margin-left:auto;transition:transform .2s}.hrs[open] .chev{transform:rotate(180deg)}
+  .week{margin:0;padding:0 12px 10px;list-style:none;font-size:14px}
+  .week li{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--line)}
+  .week li.today{font-weight:700;color:var(--teal)}
+  .offer{background:#fff4e5;border:1px dashed #e0a526;border-radius:8px;padding:10px 12px;font-size:14.5px;margin-bottom:12px}
+  .offer b{color:#8a5a00}
+  .about{margin:0 0 10px;font-size:15px}
+  .hl{margin:0 0 12px;padding-left:18px;font-size:14.5px}
+  .near{font-size:14px;color:var(--sub);margin:0 0 12px}
+  .b2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 8px;border-radius:8px;text-decoration:none;text-align:center;font:700 14px var(--H);border:1.5px solid var(--teal);background:#fff;color:var(--teal)}
+  .btn.solid{background:var(--teal);color:#fff}
+  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:#1E2930;text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
+  @media(max-width:720px){.tnav{display:none}}
+
+  .phero{position:relative;min-height:320px;display:flex;align-items:flex-end;color:#fff;background:#3a2f28 center/cover no-repeat;isolation:isolate}
+  .phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.45) 0%,rgba(20,16,12,.3) 40%,rgba(20,16,12,.85) 100%)}
+  .phero .wrap{width:100%;padding-top:70px;padding-bottom:32px}
+  .pkick{margin:0 0 10px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#f3e7dc}
+  .phero h1{margin:0;font-family:var(--F);font-weight:500;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-1.2px}
+  .plede{margin:12px 0 0;font-size:17px;color:#efe6dd;max-width:560px}
+  @media(max-width:720px){.phero{min-height:260px}}
+</style>
+</head>
+<body data-tab="nearby">
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/img/menu15-logo-mark.png" alt="Menu15 home" width="128" height="46"></a>
+  <nav class="tnav" aria-label="Main"><a href="/">Menus</a><a href="/nearby" aria-current="page" style="color:var(--teal)">Nearby</a><a href="/plans">Make Plans</a><a href="/?map=all">Map</a></nav>
+</div></header>
+
+
+<section class="phero" style="background-image:url('/img/nearby-hero.jpg')" aria-labelledby="nb-h1">
+  <div class="wrap">
+    <p class="pkick">Shops <span aria-hidden="true">&middot;</span> Services <span aria-hidden="true">&middot;</span> Around the corner</p>
+    <h1 id="nb-h1">Nearby</h1>
+    <p class="plede">Local shops and services around your favorite spots. Grab a bite, then stop next door.</p>
+  </div>
+</section>
+<main class="wrap">
+  <div class="tools">
+    <label class="anchor"><span>Near</span><select id="anchor"></select></label>
+  </div>
+  <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <ul id="out" class="cards"></ul>
+</main>
+<dialog class="pop" id="pop" aria-labelledby="p-name"></dialog>
+
+<script src="/data/restaurants.js"></script>
+<script src="/data/nearby.js"></script>
+<script>
+(function () {
+  var N = (window.MENU15_NEARBY || []).slice(), R = window.MENU15_RESTAURANTS || [];
+  var CAT = {
+    'Shopping': { c: '#7a4fc0', t: '#6a3fb0', i: '<path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/>' },
+    'Personal Care': { c: '#c2417a', t: '#a3325f', i: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>' },
+    'Pet Services': { c: '#d0811c', t: '#94570a', i: '<circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="4" cy="8" r="2"/><path d="M8 14c0-2 2-4 4-4s4 2 4 4c1 1 2 2 2 4a3 3 0 0 1-5 2c-1-1-2-1-3 0a3 3 0 0 1-5-2c0-2 1-3 3-4z"/>' },
+    'Fitness': { c: '#2f8a4e', t: '#24703f', i: '<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>' },
+    'Services': { c: '#2f6fb0', t: '#245a91', i: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>' }
+  };
+  function ic(k, s) { return '<svg aria-hidden="true" focusable="false" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (CAT[k] || CAT.Services).i + '</svg>'; }
+  function vars(b) { var k = CAT[b.category] || CAT.Services; return '--c:' + k.c + ';--ct:' + k.t; }
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function vegas() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { day: p.weekday.toLowerCase().slice(0, 3), min: (+p.hour % 24) * 60 + (+p.minute) };
+  }
+  function t12(hm) { var a = hm.split(':'), h = +a[0] % 24, m = a[1]; return (h % 12 || 12) + (m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM'); }
+  function range(h) { if (!h) return 'Closed'; var a = h.split('-'); return t12(a[0]) + ' to ' + t12(a[1]); }
+  function status(b) {
+    var v = vegas(), h = b.hours && b.hours[v.day];
+    if (!h) return { on: false, short: 'Closed today', long: 'Closed today' };
+    var a = h.split('-'), s = a[0].split(':'), e = a[1].split(':'), st = +s[0] * 60 + +s[1], en = +e[0] * 60 + +e[1];
+    var on = v.min >= st && v.min < en;
+    return on ? { on: true, short: 'Open', long: 'Open now, until ' + t12(a[1]) } : { on: false, short: 'Closed', long: 'Closed now, today ' + range(h) };
+  }
+  function miles(a, b) { var t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t;
+    var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * 3958.8 * Math.asin(Math.sqrt(x)); }
+  function mi(d) { return d < 0.1 ? 'Next door' : d.toFixed(1) + ' mi'; }
+
+  var qs = new URLSearchParams(location.search);
+  var state = { view: 'cards', cat: '', near: qs.get('near') || '' };
+  var anchorSel = document.getElementById('anchor');
+  anchorSel.innerHTML = '<option value="">All of Las Vegas</option>' + R.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.name) + '</option>'; }).join('');
+  anchorSel.value = state.near;
+
+  function list() {
+    var a = R.filter(function (r) { return r.id === state.near; })[0];
+    N.forEach(function (b) { b.d = a ? miles(a, b) : null; });
+    var l = N.filter(function (b) { return !state.cat || b.category === state.cat; });
+    if (a) l = l.filter(function (b) { return b.d <= 3; }).sort(function (x, y) { return x.d - y.d; });
+    return { items: l, anchor: a };
+  }
+  function cardA(b, i) {
+    var st = status(b);
+    return '<li><button type="button" class="bc" data-n="' + i + '" style="' + vars(b) + '">' +
+      (b.offer ? '<span class="offerflag">Offer</span>' : '') +
+      '<span class="row1"><span class="av" aria-hidden="true"' + (b.photo ? ' style="background-image:url(\'' + esc(b.photo) + '\')"' : '') + '>' + (b.photo ? '' : ic(b.category, 24)) + '</span>' +
+      '<span><span class="cat2">' + esc(b.category) + '</span><span class="nm" style="display:block">' + esc(b.name) + '</span></span></span>' +
+      '<span class="ds">' + esc(b.desc) + '</span>' +
+      '<span class="ft"><span class="' + (st.on ? 'on' : 'off') + '">' + st.short + '</span>' + (b.d != null ? '<span class="mi">' + mi(b.d) + '</span>' : '<span class="mi">' + esc(b.area) + '</span>') + '</span>' +
+      (b.offer ? '<span class="sr">. Has a Menu15 offer</span>' : '') + '</button></li>';
+  }
+  function rowB(b, i) {
+    var st = status(b);
+    return '<li><button type="button" class="lr" data-n="' + i + '" style="' + vars(b) + '">' +
+      '<span class="th" aria-hidden="true"' + (b.photo ? ' style="background-image:url(\'' + esc(b.photo) + '\')"' : '') + '>' + (b.photo ? '' : ic(b.category, 28)) + '</span>' +
+      '<span class="tx"><span class="nm">' + esc(b.name) + '</span><span class="ds">' + esc(b.category) + ', ' + esc(b.desc) + '</span>' +
+      '<span class="ft"><span class="' + (st.on ? 'on' : 'off') + '">' + st.short + '</span>' + (b.d != null ? '<span class="mi">' + mi(b.d) + '</span>' : '<span class="mi">' + esc(b.area) + '</span>') +
+      (b.offer ? '<span class="of">Menu15 offer</span>' : '') + '</span></span>' +
+      '<svg class="cv" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></li>';
+  }
+  function render() {
+    var res = list(), out = document.getElementById('out');
+    var present = {}; N.forEach(function (b) { present[b.category] = 1; });
+    document.getElementById('cats').innerHTML = ['All'].concat(Object.keys(CAT).filter(function (k) { return present[k]; })).map(function (k) {
+      var v = k === 'All' ? '' : k; return '<button type="button" class="cat" data-cat="' + esc(v) + '" aria-pressed="' + (state.cat === v) + '">' + esc(k) + '</button>';
+    }).join('');
+    out.className = state.view === 'cards' ? 'cards' : 'list';
+    out.innerHTML = res.items.map(function (b) { var i = N.indexOf(b); return state.view === 'cards' ? cardA(b, i) : rowB(b, i); }).join('') ||
+      '<li style="grid-column:1/-1;color:var(--sub)">Nothing in this category near here yet.</li>';
+    document.getElementById('count').textContent = res.items.length + (res.items.length === 1 ? ' place' : ' places') + (res.anchor ? ' within 3 miles of ' + res.anchor.name + ', closest first' : ' across Las Vegas');
+  }
+  var DAYN = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+  var pop = document.getElementById('pop'), opener = null;
+  function openBiz(i, from) {
+    var b = N[i], st = status(b), today = vegas().day, a = R.filter(function (r) { return r.id === state.near; })[0];
+    opener = from || document.activeElement;
+    pop.setAttribute('style', vars(b));
+    pop.innerHTML = '<button type="button" class="x" data-close aria-label="Close"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
+      '<div class="pph" aria-hidden="true"' + (b.photo ? ' style="background-image:url(\'' + esc(b.photo) + '\')"' : '') + '></div>' +
+      '<div class="pb"><div class="cat2">' + esc(b.category) + '</div><h2 id="p-name">' + esc(b.name) + '</h2><div class="ds">' + esc(b.desc) + '</div>' +
+      '<details class="hrs"><summary><span class="dot ' + (st.on ? 'on' : 'off') + '" aria-hidden="true"></span>' + esc(st.long) +
+        '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg><span class="sr">. Show all hours</span></summary><ul class="week">' +
+        ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) { return '<li' + (d === today ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(b.hours[d])) + '</span></li>'; }).join('') + '</ul></details>' +
+      (b.offer ? '<div class="offer"><b>Menu15 offer:</b> ' + esc(b.offer) + '</div>' : '') +
+      (a ? '<p class="near">' + mi(miles(a, b)) + ' from ' + esc(a.name) + '</p>' : '') +
+      (b.about ? '<p class="about">' + esc(b.about) + '</p>' : '') +
+      (b.highlights && b.highlights.length ? '<ul class="hl">' + b.highlights.slice(0, 4).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="b2">' + (b.buttons || []).slice(0, 2).map(function (x, n) { return '<a class="btn' + (n ? '' : ' solid') + '" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + '<span class="sr"> (opens in a new tab)</span></a>'; }).join('') + '</div>' +
+      '<div class="b2"><a class="btn" href="tel:' + esc(b.phone) + '" aria-label="Call ' + esc(b.name) + '">Call</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=' + b.lat + ',' + b.lng + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a></div>' +
+      '</div>';
+    pop.showModal(); pop.querySelector('.x').focus();
+  }
+  pop.addEventListener('click', function (e) { if (e.target === pop || e.target.closest('[data-close]')) pop.close(); });
+  pop.addEventListener('close', function () { pop.innerHTML = ''; if (opener && opener.isConnected) opener.focus(); });
+  document.addEventListener('click', function (e) {
+    var v = e.target.closest('[data-view]'); if (v) { state.view = v.getAttribute('data-view'); document.querySelectorAll('[data-view]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === v)); }); render(); return; }
+    var c = e.target.closest('[data-cat]'); if (c) { state.cat = c.getAttribute('data-cat'); render(); return; }
+    var n = e.target.closest('[data-n]'); if (n) openBiz(+n.getAttribute('data-n'), n);
+  });
+  anchorSel.addEventListener('change', function () { state.near = anchorSel.value; render(); });
+  render();
+  var o = qs.get('open'); if (o) { var oi = N.map(function (b) { return b.id; }).indexOf(o); if (oi > -1) openBiz(oi); }
+})();
+</script>
+<script src="/m15-shell.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>
