@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Community | Menu15 Las Vegas</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Local writers, makers, pets, the people behind your favorite spots and home recipes from Las Vegas neighbors.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menu15 Las Vegas">
+<meta property="og:title" content="Community | Menu15 Las Vegas">
+<meta property="og:description" content="Local writers, makers, pets, the people behind your favorite spots and home recipes from Las Vegas neighbors.">
+<meta property="og:image" content="/img/og-menu15.jpg">
+<meta name="theme-color" content="#176B87">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1E2930;--sub:#566570;--line:#D5DFE5;--soft:#E9EFF2;--bg:#F7F9FA;--teal:#176B87;--coral:#C25440;--H:Montserrat,system-ui,sans-serif;--F:Fraunces,Georgia,serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 Lato,system-ui,sans-serif}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  [hidden]{display:none!important}
+  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;height:64px;gap:14px}
+  .top img{display:block;height:46px;width:auto}
+  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:var(--ink);text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
+  .tnav a[aria-current="page"]{color:var(--teal)}
+  @media(max-width:720px){.tnav{display:none}}
+  .phero{position:relative;min-height:320px;display:flex;align-items:flex-end;color:#fff;background:#3a2f28 center/cover no-repeat;isolation:isolate}
+  .phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.45) 0%,rgba(20,16,12,.3) 40%,rgba(20,16,12,.85) 100%)}
+  .phero .wrap{width:100%;padding-top:70px;padding-bottom:32px}
+  .pkick{margin:0 0 10px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#f3e7dc}
+  .phero h1{margin:0;font-family:var(--F);font-weight:500;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-1.2px}
+  .plede{margin:12px 0 0;font-size:17px;color:#efe6dd;max-width:600px}
+  @media(max-width:720px){.phero{min-height:260px}}
+
+  main{padding-top:22px;padding-bottom:40px}
+  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+  .tab{background:#fff;border:1px solid var(--line);color:var(--teal);padding:10px 4px;border-radius:8px;font:700 12.5px/1.3 var(--H)}
+  .tab svg{display:block;width:24px;height:24px;margin:0 auto 6px}
+  .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  @media(max-width:480px){.tab{font-size:10.5px;padding:9px 2px}.tab svg{width:21px;height:21px}}
+  .intro{color:var(--sub);margin:0 0 14px;max-width:760px}
+  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+  .search{flex:1 1 280px;display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 12px}
+  .search svg{width:20px;height:20px;color:var(--teal);flex-shrink:0}
+  .search input{width:100%;min-width:0;border:0;padding:12px 0;outline:none;background:transparent;color:var(--ink)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+  .chip{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--teal);padding:7px 14px;font:700 13px var(--H)}
+  .chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .count{color:var(--sub);font-size:13px;margin:0 0 12px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+  @media(min-width:768px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(min-width:1024px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .card{display:block;width:100%;padding:0;overflow:hidden;text-align:left;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;transition:box-shadow .15s,transform .15s}
+  .card:hover{box-shadow:0 8px 22px rgba(30,41,48,.1);transform:translateY(-2px)}
+  .cover{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:4/3;background:var(--soft);color:var(--teal);overflow:hidden}
+  .cover img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover svg{width:46px;height:46px}
+  .cbody{display:block;padding:12px}
+  .ctitle{display:block;font:600 17px/1.3 var(--F);margin-bottom:5px}
+  .cby{display:block;font-size:13px;color:var(--sub)}
+  .ctag{display:block;color:var(--coral);font:700 11.5px var(--H);letter-spacing:.6px;text-transform:uppercase;margin-top:7px}
+  .empty{text-align:center;color:var(--sub);padding:28px 10px}
+  .contrib{margin:28px 0 0;padding:20px;border:1px dashed var(--line);border-radius:12px;background:#fff;text-align:center;color:var(--sub)}
+  .contrib a{color:var(--teal);font-weight:700}
+
+  .detail{max-width:720px;margin:0 auto}
+  .back{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:6px 0;margin-bottom:14px;font:700 14px var(--H);color:var(--teal)}
+  .back svg{width:18px;height:18px}
+  .hero{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/10;border-radius:12px;margin-bottom:20px;background:var(--soft);color:var(--teal);overflow:hidden}
+  .hero img{width:100%;height:100%;object-fit:cover;display:block}
+  .hero svg{width:66px;height:66px}
+  .eyebrow{color:var(--teal);font:700 12px var(--H);letter-spacing:1.5px;text-transform:uppercase;margin:0 0 6px}
+  .dtitle{font:600 clamp(28px,4.5vw,38px)/1.15 var(--F);margin:0 0 10px;outline:none}
+  .byline{color:var(--sub);font-size:15px;margin:0 0 6px}
+  .pills{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 20px}
+  .pill{background:var(--soft);color:var(--teal);border:1px solid var(--line);border-radius:6px;padding:5px 10px;font-size:13px}
+  .lead{font-size:18px;line-height:1.65;color:var(--sub);border-left:3px solid var(--coral);padding:2px 0 2px 14px;margin:20px 0}
+  .lead.it{font-style:italic}
+  .body{font-size:17px;line-height:1.8}
+  .body p{margin:0 0 17px}
+  .body.read{font-family:Georgia,"Times New Roman",serif;font-size:18px;line-height:1.85}
+  .quote{background:var(--soft);padding:18px 20px;border-radius:10px;font:italic 19px/1.6 var(--F);margin:22px 0}
+  .sec{border-top:1px solid var(--line);margin:24px 0 0;padding-top:18px}
+  .sec h3{color:var(--teal);font:700 13px var(--H);text-transform:uppercase;letter-spacing:1.2px;margin:0 0 10px}
+  .sec h4{font:700 15px var(--H);margin:16px 0 8px}
+  .sec p{margin:0 0 10px}
+  .sec ul{padding-left:22px;margin:0}
+  .sec li{margin-bottom:7px}
+  .tip{padding:16px 18px;background:var(--soft);border-radius:10px;margin:22px 0}
+  .tip strong{color:var(--teal);display:block;margin-bottom:5px;font-family:var(--H)}
+  .links{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+  .links a{flex:1 1 180px;text-align:center;text-decoration:none;border:1px solid var(--teal);border-radius:8px;padding:12px;color:var(--teal);font:700 14px var(--H)}
+  .share{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:8px;padding:14px;color:#fff;background:var(--teal);font:700 15px var(--H);margin:24px 0 8px}
+  .share svg{width:19px;height:19px}
+  .status{color:var(--teal);font-size:14px;min-height:1.2em;margin:0}
+  .notice{font-size:12.5px;line-height:1.5;color:var(--sub);margin:20px 0 0}
+
+  .ft{border-top:1px solid var(--line);background:#fff;padding:28px 0;text-align:center;color:var(--sub);font-size:14px}
+  .ft img{width:200px;height:auto}
+  .ft p{margin:10px 0 0}
+</style>
+</head>
+<body data-tab="community">
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/img/menu15-logo-mark.png" alt="Menu15 home" width="128" height="46"></a>
+  <nav class="tnav" aria-label="Main"><a href="/">Menus</a><a href="/nearby">Nearby</a><a href="/plans">Make Plans</a><a href="/community" aria-current="page">Community</a><a href="/?map=all">Map</a></nav>
+</div></header>
+
+<section class="phero" style="background-image:url('/img/community-hero.jpg')" aria-labelledby="cm-h1">
+  <div class="wrap">
+    <p class="pkick">Life around Las Vegas</p>
+    <h1 id="cm-h1">Community</h1>
+    <p class="plede">Local writers and makers, the people behind your favorite spots, the pets we love and the recipes our neighbors actually cook.</p>
+  </div>
+</section>
+
+<main class="wrap">
+  <section id="browse">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Community sections"></div>
+    <p class="intro" id="intro"></p>
+    <div class="tools">
+      <label class="search"><span class="sr">Search</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>
+        <input type="search" id="q" autocomplete="off">
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Recipe type" hidden></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden>Nothing matches that search yet.</p>
+    <p class="contrib" id="contrib"></p>
+  </section>
+
+  <section class="detail" id="detail" hidden>
+    <button class="back" id="back" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m12 19-7-7 7-7M5 12h14"/></svg>
+      <span id="backlbl">Back</span>
+    </button>
+    <article id="content"></article>
+  </section>
+</main>
+
+<footer class="ft"><div class="wrap"><img src="/img/menu15-logo.png" alt="Menu15, Discover Local" width="260" height="112"><p>Demo content shown while Menu15 Las Vegas gets set up. <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
+
+<script src="/data/community.js"></script>
+<script>
+(function () {
+  'use strict';
+  var STORIES = window.MENU15_STORIES || [];
+  var RECIPES = window.MENU15_RECIPES || [];
+  var CONTACT = 'support@sixcrd.com';
+  var $ = function (id) { return document.getElementById(id); };
+
+  var ICONS = {
+    book: '<path d="M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2z"/><path d="M12 7v14"/>',
+    team: '<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3"/><path d="M16 4a3 3 0 0 1 0 6M22 21v-3a6 6 0 0 0-4-5.7"/>',
+    paw: '<ellipse cx="5" cy="9" rx="2.2" ry="3"/><ellipse cx="10" cy="5" rx="2.2" ry="3"/><ellipse cx="15" cy="5" rx="2.2" ry="3"/><ellipse cx="20" cy="9" rx="2.2" ry="3"/><path d="M12 12c-3 0-4 3-6 5-2 3 1 5 4 4l2-1 2 1c3 1 6-1 4-4-2-2-3-5-6-5z"/>',
+    palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 9.7C22 5.9 17.5 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="10.5" cy="6.8" r="1.2"/><circle cx="15" cy="7" r="1.2"/>',
+    pot: '<path d="M3 10h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M1 10h22M8 6c0-1 1-1.5 1-2.5M12 6c0-1 1-1.5 1-2.5M16 6c0-1 1-1.5 1-2.5"/>',
+    share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>'
+  };
+  function icon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[n] || ICONS.book) + '</svg>'; }
+
+  var TABS = [
+    { id: 'reading', name: 'Reading Room', icon: 'book', intro: 'Books by local authors, original short stories and writing from your neighbors.', ph: 'Search titles, authors or stories', contrib: 'Written something? Short stories, poems and local book spotlights are welcome.' },
+    { id: 'team', name: 'Meet the Team', icon: 'team', intro: 'Get to know the people who make your favorite local spots feel like home.', ph: 'Search people or businesses', contrib: 'Know someone who makes your visit? Owners and regulars can share a staff spotlight.' },
+    { id: 'pets', name: 'Pet Life', icon: 'paw', intro: 'Adoption stories, favorite companions and everyday life with our four-legged neighbors.', ph: 'Search pets, names or stories', contrib: 'Have a pet with a story? Send a photo and a few lines about them.' },
+    { id: 'handmade', name: 'Handmade', icon: 'palette', intro: 'Painters, jewelry designers, photographers and other local makers who create with their hands.', ph: 'Search artists, mediums or stories', contrib: 'Make something by hand? Tell us about your work and where to find it.' },
+    { id: 'cooking', name: "Home Cookin'", icon: 'pot', intro: 'Real recipes from real Las Vegas kitchens: easy breakfasts, weeknight dinners, snacks and sweets, shared by your neighbors.', ph: 'Search recipes, ingredients or cooks', contrib: 'Got a dish your family asks for? Share the recipe.' }
+  ];
+  var RCATS = ['All', 'Breakfast', 'Lunch', 'Dinner', 'Snacks & Sweets'];
+  var state = { tab: 'reading', q: '', rcat: 'All', last: '' };
+
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function safeUrl(v) { try { var u = new URL(v); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : ''; } catch (e) { return ''; } }
+  function tabFor(id) { return TABS.find(function (t) { return t.id === id; }) || TABS[0]; }
+  function track(name, p) { try { if (window.gtag) gtag('event', name, p || {}); } catch (e) {} }
+
+  function media(photo, ic, cls, alt, lazy) {
+    var u = safeUrl(photo);
+    return '<span class="' + cls + '">' + (u ? '<img src="' + esc(u) + '" alt="' + esc(alt || '') + '"' + (lazy ? ' loading="lazy"' : '') + ' data-ic="' + ic + '">' : icon(ic)) + '</span>';
+  }
+  function bindFallbacks(box) {
+    box.querySelectorAll('img[data-ic]').forEach(function (img) {
+      function f() { if (img.parentElement) img.parentElement.innerHTML = icon(img.getAttribute('data-ic')); }
+      img.addEventListener('error', f, { once: true });
+      if (img.complete && img.naturalWidth === 0) f();
+    });
+  }
+
+  function renderTabs() {
+    $('tabs').innerHTML = TABS.map(function (t) {
+      var on = t.id === state.tab;
+      return '<button type="button" role="tab" class="tab" id="tab-' + t.id + '" data-tab="' + t.id + '" aria-selected="' + on + '" aria-controls="grid" tabindex="' + (on ? 0 : -1) + '">' + icon(t.icon) + esc(t.name) + '</button>';
+    }).join('');
+    var t = tabFor(state.tab);
+    $('intro').textContent = t.intro;
+    $('q').placeholder = t.ph;
+    $('q').setAttribute('aria-label', t.ph);
+    $('chips').hidden = state.tab !== 'cooking';
+    $('chips').innerHTML = RCATS.map(function (c) { return '<button type="button" class="chip" data-rcat="' + esc(c) + '" aria-pressed="' + (c === state.rcat) + '">' + esc(c) + '</button>'; }).join('');
+    $('contrib').innerHTML = esc(t.contrib) + ' Email <a href="mailto:' + CONTACT + '?subject=' + encodeURIComponent('Menu15 Community: ' + t.name) + '">' + CONTACT + '</a>.';
+  }
+
+  function items() {
+    var q = state.q.toLowerCase().trim();
+    if (state.tab === 'cooking') {
+      return RECIPES.filter(function (r) {
+        if (state.rcat !== 'All' && r.cat !== state.rcat) return false;
+        var txt = [r.name, r.by, r.cat, r.story].concat(r.ingredients, r.extra ? r.extra.items : []).join(' ').toLowerCase();
+        return txt.indexOf(q) > -1;
+      });
+    }
+    return STORIES.filter(function (s) {
+      if (s.category !== state.tab) return false;
+      var txt = [s.title, s.name, s.byline, s.area, s.type, s.lead].concat(s.tags, s.body, s.sections.map(function (x) { return x.text; })).join(' ').toLowerCase();
+      return txt.indexOf(q) > -1;
+    });
+  }
+
+  function renderGrid() {
+    var list = items(), cook = state.tab === 'cooking', ic = tabFor(state.tab).icon;
+    $('count').textContent = list.length + (cook ? (list.length === 1 ? ' recipe' : ' recipes') : (list.length === 1 ? ' story' : ' stories'));
+    $('empty').hidden = list.length > 0;
+    $('grid').innerHTML = list.map(function (x) {
+      return cook
+        ? '<li><button type="button" class="card" data-recipe="' + esc(x.id) + '">' + media(x.photo, ic, 'cover', '', true) + '<span class="cbody"><span class="ctitle">' + esc(x.name) + '</span><span class="cby">By ' + esc(x.by) + '</span><span class="ctag">' + esc(x.cat) + '</span></span></button></li>'
+        : '<li><button type="button" class="card" data-story="' + esc(x.id) + '">' + media(x.photo, ic, 'cover', '', true) + '<span class="cbody"><span class="ctitle">' + esc(x.title) + '</span><span class="cby">' + esc(x.byline) + '</span><span class="ctag">' + esc(x.type) + '</span></span></button></li>';
+    }).join('');
+    bindFallbacks($('grid'));
+  }
+
+  function readTime(s) { return Math.max(1, Math.ceil(s.body.join(' ').trim().split(/\s+/).length / 200)) + ' min read'; }
+  function shareBtn(label) { return '<button class="share" id="share" type="button">' + icon('share') + esc(label) + '</button><p class="status" id="status" role="status"></p>'; }
+
+  function storyHTML(s) {
+    var t = tabFor(s.category);
+    var meta = [s.area].concat(s.tags, s.category === 'reading' ? [readTime(s)] : []).filter(Boolean);
+    var links = (s.links || []).filter(function (l) { return safeUrl(l.url); }).map(function (l) { return '<a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '<span class="sr"> (opens in a new tab)</span></a>'; }).join('');
+    return media(s.photo, t.icon, 'hero', s.title, false) +
+      '<p class="eyebrow">' + esc(t.name) + ' <span aria-hidden="true">&middot;</span> ' + esc(s.type) + '</p>' +
+      '<h2 class="dtitle" id="dtitle" tabindex="-1">' + esc(s.title) + '</h2>' +
+      '<p class="byline">' + esc(s.byline) + '</p>' +
+      '<div class="pills">' + meta.map(function (m) { return '<span class="pill">' + esc(m) + '</span>'; }).join('') + '</div>' +
+      (s.lead ? '<p class="lead">' + esc(s.lead) + '</p>' : '') +
+      '<div class="body' + (s.category === 'reading' ? ' read' : '') + '">' + s.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      (s.quote ? '<blockquote class="quote">&ldquo;' + esc(s.quote) + '&rdquo;</blockquote>' : '') +
+      s.sections.map(function (x) { return '<div class="sec"><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p></div>'; }).join('') +
+      (links ? '<div class="links">' + links + '</div>' : '') +
+      shareBtn('Share story') +
+      '<p class="notice">Demo content. Names, profiles and stories in this sample are fictional.</p>';
+  }
+
+  function recipeHTML(r) {
+    function ul(a) { return '<ul>' + a.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>'; }
+    var social = [['Instagram', r.instagram], ['TikTok', r.tiktok]].filter(function (x) { return safeUrl(x[1]); }).map(function (x) { return '<a href="' + esc(safeUrl(x[1])) + '" target="_blank" rel="noopener noreferrer">' + x[0] + '<span class="sr"> (opens in a new tab)</span></a>'; }).join('');
+    return media(r.photo, 'pot', 'hero', r.name, false) +
+      '<p class="eyebrow">Home Cookin\' <span aria-hidden="true">&middot;</span> ' + esc(r.cat) + '</p>' +
+      '<h2 class="dtitle" id="dtitle" tabindex="-1">' + esc(r.name) + '</h2>' +
+      '<p class="byline">Shared by ' + esc(r.by) + '</p>' +
+      '<div class="pills">' + r.times.map(function (t) { return '<span class="pill">' + esc(t) + '</span>'; }).join('') + '</div>' +
+      (r.story ? '<p class="lead it">' + esc(r.story) + '</p>' : '') +
+      '<div class="sec"><h3>Ingredients</h3>' + ul(r.ingredients) + (r.extra ? '<h4>' + esc(r.extra.title) + '</h4>' + ul(r.extra.items) : '') + '</div>' +
+      '<div class="sec"><h3>Preparation</h3><p>' + esc(r.prep) + '</p></div>' +
+      '<div class="sec"><h3>Cooking</h3><p>' + esc(r.cooking) + '</p></div>' +
+      (r.tip ? '<div class="tip"><strong>Serving tip</strong>' + esc(r.tip) + '</div>' : '') +
+      (social ? '<div class="links">' + social + '</div>' : '') +
+      shareBtn('Share recipe') +
+      '<p class="notice">Recipes are shared by community members and aren\'t tested by Menu15. Check ingredients for allergens and follow safe food handling.</p>';
+  }
+
+  function linkFor(kind, id) { return location.origin + '/community?' + kind + '=' + encodeURIComponent(id); }
+
+  function open(kind, id, fromLink) {
+    var x = kind === 'recipe' ? RECIPES.find(function (r) { return r.id === id; }) : STORIES.find(function (s) { return s.id === id; });
+    if (!x) return false;
+    state.last = id;
+    state.tab = kind === 'recipe' ? 'cooking' : x.category;
+    renderTabs(); renderGrid();
+    $('backlbl').textContent = 'Back to ' + tabFor(state.tab).name;
+    $('content').innerHTML = kind === 'recipe' ? recipeHTML(x) : storyHTML(x);
+    bindFallbacks($('content'));
+    $('browse').hidden = true; $('detail').hidden = false;
+    var title = kind === 'recipe' ? x.name : x.title;
+    document.title = title + ' | Menu15 Community';
+    if (!fromLink) { try { history.pushState({ kind: kind, id: id }, '', '/community?' + kind + '=' + encodeURIComponent(id)); } catch (e) {} }
+    window.scrollTo(0, $('detail').getBoundingClientRect().top + window.scrollY - 80);
+    try { $('dtitle').focus({ preventScroll: true }); } catch (e) {}
+    $('share').addEventListener('click', function () { share(title, linkFor(kind, id), kind); });
+    track(kind === 'recipe' ? 'recipe_open' : 'story_open', { id: id });
+    return true;
+  }
+
+  function close(fromPop) {
+    $('detail').hidden = true; $('content').innerHTML = ''; $('browse').hidden = false;
+    document.title = 'Community | Menu15 Las Vegas';
+    if (!fromPop) { try { history.pushState({}, '', '/community?tab=' + state.tab); } catch (e) {} }
+    var card = document.querySelector('[data-story="' + state.last + '"],[data-recipe="' + state.last + '"]');
+    if (card) { card.scrollIntoView({ block: 'center' }); try { card.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  async function share(title, url, kind) {
+    var st = $('status');
+    track('share_click', { kind: kind });
+    if (navigator.share) { try { await navigator.share({ title: title, text: title + ' on Menu15', url: url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); st.textContent = 'Link copied.'; }
+    catch (e) { st.textContent = 'Copy this link: ' + url; }
+  }
+
+  $('tabs').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]'); if (!b) return;
+    state.tab = b.getAttribute('data-tab'); state.q = ''; state.rcat = 'All'; $('q').value = '';
+    renderTabs(); renderGrid();
+    try { history.replaceState({}, '', '/community?tab=' + state.tab); } catch (err) {}
+    $('tab-' + state.tab).focus();
+  });
+  $('tabs').addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'ArrowLeft', 'Home', 'End'].indexOf(e.key) < 0) return;
+    e.preventDefault();
+    var i = TABS.findIndex(function (t) { return t.id === state.tab; });
+    i = e.key === 'Home' ? 0 : e.key === 'End' ? TABS.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+    $('tab-' + TABS[i].id).click();
+  });
+  $('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-rcat]'); if (!b) return;
+    state.rcat = b.getAttribute('data-rcat'); renderTabs(); renderGrid();
+  });
+  $('q').addEventListener('input', function (e) { state.q = e.target.value; renderGrid(); });
+  $('grid').addEventListener('click', function (e) {
+    var s = e.target.closest('[data-story]'), r = e.target.closest('[data-recipe]');
+    if (s) open('story', s.getAttribute('data-story'));
+    else if (r) open('recipe', r.getAttribute('data-recipe'));
+  });
+  $('back').addEventListener('click', function () { close(false); });
+  window.addEventListener('popstate', function () { route(true); });
+
+  function route(fromPop) {
+    var p = new URLSearchParams(location.search);
+    if (p.get('story') && open('story', p.get('story'), true)) return;
+    if (p.get('recipe') && open('recipe', p.get('recipe'), true)) return;
+    if (p.get('tab') && TABS.some(function (t) { return t.id === p.get('tab'); })) state.tab = p.get('tab');
+    renderTabs(); renderGrid();
+    if (!$('detail').hidden) close(true);
+  }
+  route(false);
+})();
+</script>
+<script src="/m15-shell.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>

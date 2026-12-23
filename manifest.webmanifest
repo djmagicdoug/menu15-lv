@@ -16,6 +16,7 @@
   ],
   "shortcuts": [
     {"name": "Nearby", "url": "/nearby"},
-    {"name": "Make Plans", "url": "/plans"}
+    {"name": "Make Plans", "url": "/plans"},
+    {"name": "Community", "url": "/community"}
   ]
 }
