@@ -149,7 +149,7 @@
   :root{--teal:#176B87;--coral:#C25440;--F:Fraunces,Georgia,serif}
   body{padding-bottom:100px}
   .top{position:absolute;left:0;right:0;top:0;z-index:5}
-  .top .wrap{display:flex;align-items:center;gap:18px;height:72px}
+  .top .wrap{display:flex;align-items:center;gap:18px;height:96px}
   .brand{font-family:var(--F);font-weight:600;font-size:26px;color:#fff;text-decoration:none;letter-spacing:-.3px}
   .brand i{font-style:normal;color:#f0a58f}
   .nav{margin-left:auto;display:flex;gap:22px;align-items:center}
@@ -207,18 +207,19 @@
 
   /* Logo header (solid) */
   .top{position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:30}
-  .top .wrap{height:72px}
-  .brand img{display:block;height:52px;width:auto}@media(max-width:720px){.brand img{height:44px}}
+  .top .wrap{height:96px}
+  .brand img{display:block;height:78px;width:auto}@media(max-width:720px){.brand img{height:60px}}
   .nav a{color:#1E2930}
   .nav .cta{background:var(--coral);color:#fff}
   .hero .wrap{padding-top:70px}
   .ft{background:#fff;color:var(--muted);border-top:1px solid var(--line);text-align:center}
   .ft img{height:auto;max-width:130px;width:100%}
+  @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
 </style>
 </head>
 <body data-tab="menus">
 <header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="90" height="52"></a>
+  <a class="brand" href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="135" height="78"></a>
   <nav class="nav" aria-label="Main"><a href="#restaurants">Menus</a><a href="#happy">Happy hours</a><a href="/nearby">Nearby</a><a href="/community">Community</a><a href="#" data-map>Map</a><a class="cta" href="/about#restaurants">List your restaurant</a></nav>
 </div></header>
 <section class="hero" style="background-image:url('https://images.sixcrd.com/images/bbq-pulled-pork.jpg')" aria-labelledby="h1">

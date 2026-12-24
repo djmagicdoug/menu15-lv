@@ -127,13 +127,14 @@
 @media (prefers-reduced-motion: reduce) {
   .gb-microapp-root *, .gb-microapp-root *::before, .gb-microapp-root *::after { scroll-behavior: auto !important; transition: none !important; }
 }
+  @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
 </style>
 </head>
 <body data-tab="plans">
 <style>
 .m15top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid #D5DFE5}
-.m15top .w{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:18px;height:72px}
-.m15top img{display:block;height:52px;width:auto}@media(max-width:720px){.m15top img{height:44px}}
+.m15top .w{max-width:1180px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:18px;height:96px}
+.m15top img{display:block;height:78px;width:auto}@media(max-width:720px){.m15top img{height:60px}}
 .m15top nav{margin-left:auto;display:flex;gap:20px}
 .m15top nav a{color:#1E2930;text-decoration:none;font:700 13px Montserrat,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
 .m15top nav a[aria-current="page"]{color:#176B87}
@@ -146,7 +147,7 @@
 .plede{margin:12px 0 0;font-size:17px;color:#efe6dd}
 @media(max-width:720px){.phero{min-height:240px}}
 </style>
-<header class="m15top"><div class="w"><a href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="90" height="52"></a>
+<header class="m15top"><div class="w"><a href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="135" height="78"></a>
 <nav aria-label="Main"><a href="/">Menus</a><a href="/nearby">Nearby</a><a href="/community">Community</a><a href="/?map=all">Map</a></nav></div></header>
 <section class="phero" style="background-image:url('/img/plans-hero.jpg')" aria-labelledby="planner-heading">
   <div class="pw">
@@ -818,6 +819,7 @@ mnoPlan = mnoFreshPlan();
 mnoHandleAppearance();
 
 </script>
+<footer class="ft" style="border-top:1px solid #D5DFE5;background:#fff;padding:28px 16px;text-align:center;color:#566570;font:14px/1.5 Lato,system-ui,sans-serif"><img src="/img/menu15-logo.svg" alt="Menu15, Discover Local" width="130" height="75" style="width:130px;height:auto"><p style="margin:10px 0 0">Plans save on your phone only. <a href="https://sixcrdpolicies.sixcrd.com/" style="color:#176B87">Terms and Privacy</a></p></footer>
 <script src="/m15-shell.js"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>

@@ -33,8 +33,8 @@
   a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
   .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
   .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .top .wrap{display:flex;align-items:center;height:72px;gap:14px}
-  .top img{display:block;height:52px;width:auto}@media(max-width:720px){.top img{height:44px}}
+  .top .wrap{display:flex;align-items:center;height:96px;gap:14px}
+  .top img{display:block;height:78px;width:auto}@media(max-width:720px){.top img{height:60px}}
   .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:var(--ink);text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
   .tnav a[aria-current="page"]{color:var(--teal)}
   @media(max-width:720px){.tnav{display:none}}
@@ -112,11 +112,12 @@
   .ft{border-top:1px solid var(--line);background:#fff;padding:28px 0;text-align:center;color:var(--sub);font-size:14px}
   .ft img{width:130px;height:auto}
   .ft p{margin:10px 0 0}
+  @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
 </style>
 </head>
 <body data-tab="community">
 <header class="top"><div class="wrap">
-  <a href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="90" height="52"></a>
+  <a href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="135" height="78"></a>
   <nav class="tnav" aria-label="Main"><a href="/">Menus</a><a href="/nearby">Nearby</a><a href="/community" aria-current="page">Community</a><a href="/?map=all">Map</a></nav>
 </div></header>
 

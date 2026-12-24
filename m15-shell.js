@@ -43,7 +43,8 @@
     '.m15sheet .hd{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 8px}' +
     '.m15sheet h2{margin:0;font:800 17px ' + F + ';color:#1E2930}' +
     '.m15sheet .x{border:0;background:#E9EFF2;border-radius:999px;width:36px;height:36px;font:700 18px ' + F + ';color:#1E2930;cursor:pointer}' +
-    '.m15menu a[aria-current="page"],.m15sheet a[aria-current="page"]{background:#E9EFF2}';
+    '.m15menu a[aria-current="page"],.m15sheet a[aria-current="page"]{background:#E9EFF2}' +
+    '.m15flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:14px 0 4px;font:700 13px ' + F + '}.m15flinks a{color:#176B87;text-decoration:none}.m15flinks a:hover{text-decoration:underline}.m15flinks span{color:#B8C4CC}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var here = location.pathname.replace(/\.html$/, '');
@@ -73,19 +74,13 @@
   sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.x')) closeSheet(); });
   document.getElementById('m15morebtn').addEventListener('click', openSheet);
 
-  /* Laptop: More dropdown in the top menu */
-  var top = document.querySelector('nav[aria-label="Main"]');
-  if (top) {
-    var wrap = document.createElement('div'); wrap.className = 'm15more';
-    wrap.innerHTML = '<button type="button" aria-expanded="false" aria-controls="m15menu"' + (cur === 'more' ? ' aria-current="page"' : '') + '>More<svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="m15menu" id="m15menu" hidden>' + links() + '</div>';
-    var cta = top.querySelector('.cta');
-    top.insertBefore(wrap, cta || null);
-    var btn = wrap.querySelector('button'), menu = wrap.querySelector('.m15menu');
-    function setOpen(o) { menu.hidden = !o; btn.setAttribute('aria-expanded', String(o)); }
-    btn.addEventListener('click', function (e) { e.stopPropagation(); setOpen(menu.hidden); });
-    document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) setOpen(false); });
-    wrap.addEventListener('keydown', function (e) { if (e.key === 'Escape') { setOpen(false); btn.focus(); } });
-    wrap.addEventListener('focusout', function (e) { if (!wrap.contains(e.relatedTarget)) setOpen(false); });
+  /* Footer links so Make Plans, Tip & Split and About stay reachable on laptops */
+  var ft = document.querySelector('footer');
+  if (ft && !ft.querySelector('.m15flinks')) {
+    var fl = document.createElement('nav'); fl.className = 'm15flinks'; fl.setAttribute('aria-label', 'More from Menu15');
+    fl.innerHTML = [['Make Plans', '/plans'], ['Tip & Split', '/tip'], ['About', '/about'], ['List your restaurant', '/about#restaurants'], ['Contact', '/about#contact']].map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('<span aria-hidden="true">&middot;</span>');
+    var inner = ft.querySelector('.wrap') || ft;
+    inner.insertBefore(fl, inner.firstChild ? inner.firstChild.nextSibling : null);
   }
 })();
 
