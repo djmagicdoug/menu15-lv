@@ -26,8 +26,9 @@ window.M15Loc = (function () {
    Set <body data-tab="menus|nearby|community|map|more"> to highlight the current tab. */
 (function () {
   var cur = document.body.getAttribute('data-tab') || '';
-  if (cur === 'plans' || cur === 'about' || cur === 'tip') cur = 'more';
+  if (cur === 'plans' || cur === 'about' || cur === 'tip' || cur === 'map') cur = 'more';
   var I = {
+    home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
     menus: '<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/>',
     nearby: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
     community: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
@@ -35,6 +36,7 @@ window.M15Loc = (function () {
     more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
   };
   var MORE = [
+    ['Map', '/menus?map=all', 'Restaurants, shops and services on one map'],
     ['Make Plans', '/plans', 'Pick a spot and share it with the group'],
     ['Tip & Split', '/tip', 'Work out the tip and split the check'],
     ['About Menu15', '/about', 'What Menu15 is and how it works'],
@@ -43,7 +45,7 @@ window.M15Loc = (function () {
     ['Share with Community', '/about#community', 'Stories, pets, book picks and recipes'],
     ['Contact us', '/about#contact', 'support@sixcrd.com']
   ];
-  var T = [['menus', 'Menus', '/'], ['nearby', 'Nearby', '/nearby'], ['community', 'Community', '/community'], ['map', 'Map', '/?map=all'], ['more', 'More', '#']];
+  var T = [['home', 'Home', '/'], ['menus', 'Menus', '/menus'], ['nearby', 'Nearby', '/nearby'], ['community', 'Community', '/community'], ['more', 'More', '#']];
   function svg(k, w) { return '<svg aria-hidden="true" focusable="false" width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</svg>'; }
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var F = 'Montserrat,system-ui,sans-serif';
@@ -75,7 +77,7 @@ window.M15Loc = (function () {
   function links() {
     return MORE.map(function (m, n) {
       var on = m[1] === here;
-      return (n === 2 ? '<hr>' : '') + '<a href="' + m[1] + '"' + (on ? ' aria-current="page"' : '') + '><b>' + esc(m[0]) + '</b><small>' + esc(m[2]) + '</small></a>';
+      return (n === 3 ? '<hr>' : '') + '<a href="' + m[1] + '"' + (on ? ' aria-current="page"' : '') + '><b>' + esc(m[0]) + '</b><small>' + esc(m[2]) + '</small></a>';
     }).join('');
   }
 

@@ -150,7 +150,7 @@
 <body data-tab="menus">
 <header class="top"><div class="wrap">
   <a class="brand" href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="135" height="78"></a>
-  <nav class="tnav" aria-label="Main"><a href="/">Menus</a><a href="/nearby">Nearby</a><a href="/community">Community</a><a href="/?map=all">Map</a></nav>
+  <nav class="tnav" aria-label="Main"><a href="/menus">Menus</a><a href="/nearby">Nearby</a><a href="/community">Community</a><a href="/menus?map=all">Map</a></nav>
 </div></header>
 <main id="page"></main>
 <footer class="ft"><div class="wrap"><img src="/img/menu15-logo.svg" alt="Menu15, Discover Local" width="130" height="75"><p>Demo listings shown while Menu15 Las Vegas gets set up. <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
@@ -247,7 +247,7 @@
       '<div class="wrap"><div><p class="kick">' + esc(r.cuisine) + ' <span aria-hidden="true">&middot;</span> ' + esc(r.area) + (r.tier ? ' <span aria-hidden="true">&middot;</span> ' + esc(r.tier) : '') + '</p>' +
         '<h1 id="name">' + esc(r.name) + '</h1>' +
         '<p class="where">' + esc(r.cross || r.address) + ' <span aria-hidden="true">&middot;</span> <a href="' + esc(dirUrl) + '" target="_blank" rel="noopener noreferrer">Get directions<span class="sr"> (opens in a new tab)</span></a><span id="dist" class="dist"></span></p></div>' +
-        '<div class="hbtns"><button type="button" class="hbtn" id="share">' + I.share + 'Share</button><a class="hbtn" href="/?map=' + esc(r.id) + '">' + I.map + 'View on map</a></div>' +
+        '<div class="hbtns"><button type="button" class="hbtn" id="share">' + I.share + 'Share</button><a class="hbtn" href="/menus?map=' + esc(r.id) + '">' + I.map + 'View on map</a></div>' +
       '</div></section>' +
     '<div class="wrap layout">' +
       '<div class="s1">' +
