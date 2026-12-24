@@ -41,7 +41,7 @@ window.M15Loc = (function () {
     ['Tip & Split', '/tip', 'Work out the tip and split the check'],
     ['About Menu15', '/about', 'What Menu15 is and how it works'],
     ['List your restaurant', '/about#restaurants', 'Put your menu in front of locals'],
-    ['List your business on Nearby', '/about#nearby', 'For shops and services near our restaurants'],
+    ['List your business on Nearby', '/about#nearby', 'For local shops and services'],
     ['Share with Community', '/about#community', 'Stories, pets, book picks and recipes'],
     ['Contact us', '/about#contact', 'support@sixcrd.com']
   ];

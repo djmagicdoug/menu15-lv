@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Nearby | Menu15 Las Vegas</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Local shops and services around your favorite Las Vegas restaurants.">
+<meta name="description" content="Local shops and services in your part of Las Vegas.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Menu15 Las Vegas">
 <meta property="og:title" content="Nearby | Menu15 Las Vegas">
-<meta property="og:description" content="Local shops and services around your favorite Las Vegas restaurants.">
+<meta property="og:description" content="Local shops and services in your part of Las Vegas.">
 <meta property="og:image" content="/img/og-menu15.jpg">
 <meta name="theme-color" content="#176B87">
 <link rel="icon" href="/img/icon-192.png">
@@ -133,14 +133,14 @@
 
 <section class="phero" style="background-image:url('/img/nearby-hero.jpg')" aria-labelledby="nb-h1">
   <div class="wrap">
-    <p class="pkick">Shops <span aria-hidden="true">&middot;</span> Services <span aria-hidden="true">&middot;</span> Around the corner</p>
+    <p class="pkick">Shops <span aria-hidden="true">&middot;</span> Services <span aria-hidden="true">&middot;</span> Local businesses</p>
     <h1 id="nb-h1">Nearby</h1>
-    <p class="plede">Local shops and services around your favorite spots. Grab a bite, then stop next door.</p>
+    <p class="plede">Local shops and services where you live and work. Find what&rsquo;s close, see what&rsquo;s open, and support the businesses in your neighborhood.</p>
   </div>
 </section>
 <main class="wrap">
   <div class="tools">
-    <label class="anchor"><span>Near</span><select id="anchor"></select></label>
+    <label class="anchor"><span>Show</span><select id="anchor"></select></label>
   </div>
   <div class="cats" id="cats" role="group" aria-label="Filter by category"></div>
   <p class="count" id="count" aria-live="polite"></p>
@@ -181,19 +181,33 @@
   }
   function miles(a, b) { var t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t;
     var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * 3958.8 * Math.asin(Math.sqrt(x)); }
-  function mi(d) { return d < 0.1 ? 'Next door' : d.toFixed(1) + ' mi'; }
+  function mi(d) { return d < 0.1 ? 'Right here' : d.toFixed(1) + ' mi'; }
 
   var qs = new URLSearchParams(location.search);
-  var state = { view: 'cards', cat: '', near: qs.get('near') || '' };
+  var state = { view: 'cards', cat: '', where: qs.get('near') ? 'r:' + qs.get('near') : (qs.get('area') ? 'area:' + qs.get('area') : '') }, me = null;
   var anchorSel = document.getElementById('anchor');
-  anchorSel.innerHTML = '<option value="">All of Las Vegas</option>' + R.map(function (r) { return '<option value="' + esc(r.id) + '">' + esc(r.name) + '</option>'; }).join('');
-  anchorSel.value = state.near;
+  var AREAS = N.map(function (b) { return b.area; }).filter(function (a, i, arr) { return a && arr.indexOf(a) === i; }).sort();
+  function fillSel() {
+    var rq = state.where.indexOf('r:') === 0 ? R.filter(function (r) { return 'r:' + r.id === state.where; })[0] : null;
+    anchorSel.innerHTML = '<option value="">All of Las Vegas</option><option value="me">Near me</option>' +
+      '<optgroup label="Neighborhoods">' + AREAS.map(function (a) { return '<option value="area:' + esc(a) + '">' + esc(a) + '</option>'; }).join('') + '</optgroup>' +
+      (rq ? '<option value="r:' + esc(rq.id) + '">Around ' + esc(rq.name) + '</option>' : '');
+    anchorSel.value = state.where;
+  }
+  fillSel();
 
+  function anchorPt() {
+    if (state.where === 'me') return me;
+    if (state.where.indexOf('r:') === 0) return R.filter(function (r) { return 'r:' + r.id === state.where; })[0] || null;
+    return null;
+  }
   function list() {
-    var a = R.filter(function (r) { return r.id === state.near; })[0];
-    N.forEach(function (b) { b.d = a ? miles(a, b) : null; });
+    var a = anchorPt();
+    N.forEach(function (b) { b.d = a && b.lat != null ? miles(a, b) : null; });
     var l = N.filter(function (b) { return !state.cat || b.category === state.cat; });
-    if (a) l = l.filter(function (b) { return b.d <= 3; }).sort(function (x, y) { return x.d - y.d; });
+    if (state.where.indexOf('area:') === 0) { var ar = state.where.slice(5); l = l.filter(function (b) { return b.area === ar; }); }
+    if (state.where.indexOf('r:') === 0 && a) l = l.filter(function (b) { return b.d != null && b.d <= 3; });
+    if (a) l = l.slice().sort(function (x, y) { return (x.d == null ? 1e9 : x.d) - (y.d == null ? 1e9 : y.d); });
     return { items: l, anchor: a };
   }
   function cardA(b, i) {
@@ -224,12 +238,12 @@
     out.className = state.view === 'cards' ? 'cards' : 'list';
     out.innerHTML = res.items.map(function (b) { var i = N.indexOf(b); return state.view === 'cards' ? cardA(b, i) : rowB(b, i); }).join('') ||
       '<li style="grid-column:1/-1;color:var(--sub)">Nothing in this category near here yet.</li>';
-    document.getElementById('count').textContent = res.items.length + (res.items.length === 1 ? ' place' : ' places') + (res.anchor ? ' within 3 miles of ' + res.anchor.name + ', closest first' : ' across Las Vegas');
+    document.getElementById('count').textContent = res.items.length + (res.items.length === 1 ? ' place' : ' places') + (state.where === 'me' && res.anchor ? ' near you, closest first' : state.where.indexOf('r:') === 0 && res.anchor ? ' within 3 miles of ' + res.anchor.name + ', closest first' : state.where.indexOf('area:') === 0 ? ' in ' + state.where.slice(5) : ' across Las Vegas');
   }
   var DAYN = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
   var pop = document.getElementById('pop'), opener = null;
   function openBiz(i, from) {
-    var b = N[i], st = status(b), today = vegas().day, a = R.filter(function (r) { return r.id === state.near; })[0];
+    var b = N[i], st = status(b), today = vegas().day, a = anchorPt();
     opener = from || document.activeElement;
     pop.setAttribute('style', vars(b));
     pop.innerHTML = '<button type="button" class="x" data-close aria-label="Close"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
@@ -239,7 +253,7 @@
         '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg><span class="sr">. Show all hours</span></summary><ul class="week">' +
         ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) { return '<li' + (d === today ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(b.hours[d])) + '</span></li>'; }).join('') + '</ul></details>' +
       (b.offer ? '<div class="offer"><b>Menu15 offer:</b> ' + esc(b.offer) + '</div>' : '') +
-      (a ? '<p class="near">' + mi(miles(a, b)) + ' from ' + esc(a.name) + '</p>' : '') +
+      (a && b.lat != null ? '<p class="near">' + (state.where === 'me' ? mi(miles(a, b)) + ' from you' : mi(miles(a, b)) + ' from ' + esc(a.name)) + '</p>' : '') +
       (b.about ? '<p class="about">' + esc(b.about) + '</p>' : '') +
       (b.highlights && b.highlights.length ? '<ul class="hl">' + b.highlights.slice(0, 4).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
       '<div class="b2">' + (b.buttons || []).slice(0, 2).map(function (x, n) { return '<a class="btn' + (n ? '' : ' solid') + '" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + '<span class="sr"> (opens in a new tab)</span></a>'; }).join('') + '</div>' +
@@ -254,7 +268,17 @@
     var c = e.target.closest('[data-cat]'); if (c) { state.cat = c.getAttribute('data-cat'); render(); return; }
     var n = e.target.closest('[data-n]'); if (n) openBiz(+n.getAttribute('data-n'), n);
   });
-  anchorSel.addEventListener('change', function () { state.near = anchorSel.value; render(); });
+  anchorSel.addEventListener('change', function () {
+    var v = anchorSel.value;
+    if (v === 'me') {
+      if (!window.M15Loc) { anchorSel.value = state.where; return; }
+      document.getElementById('count').textContent = 'Finding you\u2026';
+      M15Loc.get(true, function (p) { me = p; state.where = 'me'; fillSel(); render(); }, function () { anchorSel.value = state.where; render(); });
+      return;
+    }
+    state.where = v; render();
+  });
+  addEventListener('load', function () { if (!state.where && window.M15Loc) M15Loc.get(false, function (p) { me = p; state.where = 'me'; fillSel(); render(); }); });
   render();
   var o = qs.get('open'); if (o) { var oi = N.map(function (b) { return b.id; }).indexOf(o); if (oi > -1) openBiz(oi); }
 })();
