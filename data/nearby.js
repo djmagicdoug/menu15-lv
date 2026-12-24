@@ -1,7 +1,10 @@
-/* Menu15 Nearby businesses. Demo data for now. */
+/* Menu15 Nearby businesses. Demo data for now.
+   Optional "menu": sections of [name, price text, description] for a services or price list. */
 window.MENU15_NEARBY = [
  {
   "id": "fade-factory",
+  "menu": [{"title": "Cuts", "items": [["Classic Cut", "$30", "Clipper and scissor cut, hot towel finish"], ["Skin Fade", "$35", "Bald or skin fade, line up included"], ["Kids Cut (12 and under)", "$22", ""], ["Senior Cut", "$22", "65 and up"]]}, {"title": "Beard & Extras", "items": [["Beard Trim & Line Up", "$15", ""], ["Hot Towel Shave", "$30", "Straight razor, warm lather, hot towels"], ["Cut & Beard", "$45", "Any cut plus a full beard trim"], ["Design / Part", "$5 and up", ""]]}],
+  "updated": "2026-12-13",
   "joined": "2026-10-01",
   "name": "Fade Factory Barbershop",
   "category": "Personal Care",
@@ -84,6 +87,8 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "paws-suds",
+  "menu": [{"title": "Grooming", "items": [["Bath & Brush (small)", "$45", "Under 25 lbs, includes nails and ears"], ["Bath & Brush (large)", "$65", "25 lbs and up"], ["Full Groom (small)", "$65", "Bath, haircut and style"], ["Full Groom (large)", "$90 and up", "Price depends on coat and size"]]}, {"title": "Add-ons", "items": [["Nail Trim", "$15", "Walk-ins welcome"], ["Teeth Brushing", "$10", ""], ["De-shed Treatment", "$20 and up", ""], ["Blueberry Facial", "$10", ""]]}],
+  "updated": "2026-12-10",
   "joined": "2026-10-03",
   "name": "Paws & Suds Dog Grooming",
   "category": "Pet Services",
@@ -170,6 +175,8 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "vegas-vintage-hats",
+  "menu": [{"title": "Hats", "items": [["Wool Fedora", "$65 and up", "Classic and wide brims, many colors"], ["Straw Panama", "$55 and up", "Hand-woven, summer weight"], ["Newsboy Cap", "$38", ""], ["Vintage Find", "$40 to $150", "One-of-a-kind pieces, rotating stock"]]}, {"title": "Services", "items": [["Hat Steam & Shape", "$15", "Reshape and refresh any felt hat"], ["Custom Band", "$25 and up", "Leather, ribbon or feather"], ["Sizing Insert", "$5", ""]]}],
+  "updated": "2026-12-10",
   "joined": "2026-10-05",
   "name": "Vegas Vintage Hats",
   "category": "Shopping",
@@ -250,6 +257,8 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "iron-oasis",
+  "menu": [{"title": "Memberships", "items": [["Day Pass", "$15", ""], ["Monthly", "$45", "Open gym, no contract"], ["Monthly + Classes", "$75", "Unlimited group classes"], ["Annual", "$450", "Two months free"]]}, {"title": "Training", "items": [["Personal Training (1 session)", "$65", "60 minutes"], ["Training 5-Pack", "$300", ""], ["Small Group Training", "$25", "Up to 4 people"]]}],
+  "updated": "2026-12-11",
   "joined": "2026-10-07",
   "name": "Iron Oasis Fitness",
   "category": "Fitness",
@@ -290,6 +299,8 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "fresh-press",
+  "menu": [{"title": "Dry Cleaning", "items": [["Shirt (laundered & pressed)", "$4", ""], ["Pants or Skirt", "$8", ""], ["Suit (2 piece)", "$18", ""], ["Dress", "$15 and up", ""], ["Coat", "$20 and up", ""]]}, {"title": "Alterations", "items": [["Hem Pants", "$15", ""], ["Take In / Let Out", "$20 and up", ""], ["Zipper Replacement", "$18 and up", ""], ["Comforter", "$30", ""]]}],
+  "updated": "2026-12-12",
   "joined": "2026-10-08",
   "name": "Fresh Press Cleaners",
   "category": "Services",
