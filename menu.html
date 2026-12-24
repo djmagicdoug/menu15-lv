@@ -50,6 +50,30 @@
   .hbtn{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--ink);border:0;border-radius:6px;padding:10px 14px;font:700 14px var(--H);text-decoration:none;cursor:pointer}
   .ini{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;font:800 90px var(--H);color:rgba(255,255,255,.25)}
 
+
+  /* hero photo carousel */
+  .slides{position:absolute;inset:0;z-index:-2;overflow:hidden;touch-action:pan-y}
+  .slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease}
+  .slides img.on{opacity:1}
+  .hero.zoomable{cursor:zoom-in}
+  .car-ctl{position:absolute;left:0;right:0;top:12px;z-index:2;display:flex;justify-content:center;align-items:center;gap:6px;pointer-events:none}
+  .car-ctl>*{pointer-events:auto}
+  .dots{display:flex;gap:6px;background:rgba(0,0,0,.35);padding:6px 9px;border-radius:999px}
+  .dots button{width:9px;height:9px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer}
+  .dots button[aria-current="true"]{background:#fff;transform:scale(1.2)}
+  .car-pause{width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;cursor:pointer}
+  .car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.88);color:#1E2930;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .2s;box-shadow:0 2px 10px rgba(0,0,0,.25)}
+  .car-arrow.prev{left:12px}.car-arrow.next{right:12px}
+  .hero:hover .car-arrow,.car-arrow:focus-visible{opacity:1}
+  @media(hover:none){.car-arrow{display:none}}
+  .viewer{border:0;padding:0;margin:0;width:100%;max-width:100%;height:100%;max-height:100%;background:rgba(10,14,18,.96)}
+  .viewer[open]{display:flex;align-items:center;justify-content:center}
+  .viewer img{max-width:100%;max-height:100%;object-fit:contain}
+  .viewer .vx{position:absolute;top:calc(12px + env(safe-area-inset-top));right:12px;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:#1E2930;font:700 22px var(--H);cursor:pointer}
+  .viewer .va{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);color:#1E2930;display:grid;place-items:center;cursor:pointer}
+  .viewer .va.prev{left:12px}.viewer .va.next{right:12px}
+  .viewer .vc{position:absolute;bottom:calc(16px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#fff;font:700 14px var(--H)}
+
   /* layout */
   .layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"menu s1" "menu s2";grid-template-rows:auto 1fr;gap:0 32px;padding-top:24px;padding-bottom:60px}
   .menu{grid-area:menu;min-width:0}
@@ -194,6 +218,62 @@
     chev: '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>'
   };
 
+  function carousel() {
+    var hero = document.getElementById('hero'); if (!hero || !pics.length) return;
+    var imgs = hero.querySelectorAll('.slides img'), dots = hero.querySelectorAll('.dots button'), cur = 0, timer = null, stopped = false, paused = false;
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function load(i) { var im = imgs[i]; if (im && im.dataset.src) { im.src = im.dataset.src; im.removeAttribute('data-src'); } }
+    function go(i) {
+      if (imgs.length < 2) return;
+      cur = (i + imgs.length) % imgs.length; load(cur); load((cur + 1) % imgs.length);
+      imgs.forEach(function (im, n) { im.classList.toggle('on', n === cur); });
+      dots.forEach(function (d, n) { if (n === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    }
+    function tick() { clearInterval(timer); timer = null; if (!stopped && !paused && !reduce && imgs.length > 1) timer = setInterval(function () { go(cur + 1); }, 5000); }
+    function stop() { stopped = true; tick(); var pb = document.getElementById('carpause'); if (pb) pb.hidden = true; }
+    if (imgs.length > 1) {
+      load(1);
+      hero.querySelector('.prev').addEventListener('click', function (e) { e.stopPropagation(); stop(); go(cur - 1); });
+      hero.querySelector('.next').addEventListener('click', function (e) { e.stopPropagation(); stop(); go(cur + 1); });
+      dots.forEach(function (d) { d.addEventListener('click', function (e) { e.stopPropagation(); stop(); go(+d.getAttribute('data-i')); }); });
+      var pb = document.getElementById('carpause');
+      if (reduce) pb.hidden = true;
+      pb.addEventListener('click', function (e) { e.stopPropagation(); stop(); });
+      hero.addEventListener('mouseenter', function () { paused = true; tick(); });
+      hero.addEventListener('mouseleave', function () { paused = false; tick(); });
+      hero.addEventListener('focusin', function () { paused = true; tick(); });
+      hero.addEventListener('focusout', function () { paused = false; tick(); });
+      var sx = null, sy = null;
+      hero.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+      hero.addEventListener('touchend', function (e) {
+        if (sx == null) return; var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { stop(); go(cur + (dx < 0 ? 1 : -1)); hero.dataset.swiped = '1'; setTimeout(function () { hero.dataset.swiped = ''; }, 350); }
+      }, { passive: true });
+      tick();
+    }
+    /* tap a photo for full screen */
+    hero.classList.add('zoomable');
+    var vw = document.createElement('dialog'); vw.className = 'viewer'; vw.setAttribute('aria-label', r.name + ' photos');
+    vw.innerHTML = '<img alt=""><button type="button" class="vx" aria-label="Close photos">&times;</button>' + (pics.length > 1 ? '<button type="button" class="va prev" aria-label="Previous photo"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="va next" aria-label="Next photo"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>' : '') + '<p class="vc" aria-live="polite"></p>';
+    document.body.appendChild(vw);
+    var vi = 0, vimg = vw.querySelector('img'), vc = vw.querySelector('.vc');
+    function show(i) { vi = (i + pics.length) % pics.length; vimg.src = pics[vi]; vimg.alt = r.name + ', photo ' + (vi + 1) + ' of ' + pics.length; vc.textContent = pics.length > 1 ? (vi + 1) + ' / ' + pics.length : ''; }
+    hero.addEventListener('click', function (e) {
+      if (hero.dataset.swiped || e.target.closest('a,button,.wrap')) return;
+      stop(); show(cur); if (vw.showModal) vw.showModal(); else vw.setAttribute('open', '');
+      try { if (window.gtag) gtag('event', 'photo_view', { restaurant: r.id }); } catch (err) {}
+    });
+    vw.addEventListener('click', function (e) {
+      if (e.target.closest('.vx') || e.target === vw) { vw.close(); return; }
+      if (e.target.closest('.va.prev')) show(vi - 1); else if (e.target.closest('.va.next')) show(vi + 1);
+    });
+    vw.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(vi - 1); if (e.key === 'ArrowRight') show(vi + 1); });
+    var tx = null;
+    vw.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+    vw.addEventListener('touchend', function (e) { if (tx == null) return; var dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 40) show(vi + (dx < 0 ? 1 : -1)); }, { passive: true });
+    vw.addEventListener('close', function () { go(vi); });
+  }
+
   addEventListener('load', function () {
     var el = document.getElementById('dist'); if (!el || !window.M15Loc || r.lat == null) return;
     function show(p) { el.innerHTML = ' <span aria-hidden="true">&middot;</span> ' + M15Loc.label(M15Loc.miles(p, r)); }
@@ -242,8 +322,16 @@
   }).join('');
   var plans = '/plans?venue=' + encodeURIComponent(r.name) + (r.cross ? '&cross=' + encodeURIComponent(r.cross) : '') + '&link=' + encodeURIComponent(location.origin + '/r/' + r.id);
 
+  var pics = (r.photos && r.photos.length ? r.photos : (r.photo ? [r.photo] : [])).slice(0, 5);
+  var carHtml = pics.length > 1 ?
+    '<div class="slides" id="slides">' + pics.map(function (u, n) { return '<img ' + (n ? 'data-src' : 'src') + '="' + esc(u) + '" alt=""' + (n ? '' : ' class="on"') + '>'; }).join('') + '</div>' +
+    '<div class="car-ctl"><div class="dots" role="group" aria-label="Photos">' + pics.map(function (u, n) { return '<button type="button" aria-label="Photo ' + (n + 1) + ' of ' + pics.length + '"' + (n ? '' : ' aria-current="true"') + ' data-i="' + n + '"></button>'; }).join('') + '</div>' +
+    '<button type="button" class="car-pause" id="carpause" aria-label="Pause photos"><svg aria-hidden="true" focusable="false" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg></button></div>' +
+    '<button type="button" class="car-arrow prev" aria-label="Previous photo"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>' +
+    '<button type="button" class="car-arrow next" aria-label="Next photo"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>'
+    : '';
   page.innerHTML =
-    '<section class="hero" style="background-image:url(\'' + esc(r.photo) + '\')" aria-labelledby="name">' + (r.photo ? '' : '<span class="ini" aria-hidden="true">' + esc(initials(r.name)) + '</span>') +
+    '<section class="hero" id="hero"' + (pics.length < 2 && r.photo ? ' style="background-image:url(\'' + esc(r.photo) + '\')"' : '') + ' aria-labelledby="name">' + (r.photo || pics.length ? '' : '<span class="ini" aria-hidden="true">' + esc(initials(r.name)) + '</span>') + carHtml +
       '<div class="wrap"><div><p class="kick">' + esc(r.cuisine) + ' <span aria-hidden="true">&middot;</span> ' + esc(r.area) + (r.tier ? ' <span aria-hidden="true">&middot;</span> ' + esc(r.tier) : '') + '</p>' +
         '<h1 id="name">' + esc(r.name) + '</h1>' +
         '<p class="where">' + esc(r.cross || r.address) + ' <span aria-hidden="true">&middot;</span> <a href="' + esc(dirUrl) + '" target="_blank" rel="noopener noreferrer">Get directions<span class="sr"> (opens in a new tab)</span></a><span id="dist" class="dist"></span></p></div>' +
@@ -275,6 +363,8 @@
         nearbyBlock() +
       '</div>' +
     '</div>';
+
+  carousel();
 
   /* highlight the section chip as you scroll */
   var chips = [].slice.call(document.querySelectorAll('.jump a'));

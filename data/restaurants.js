@@ -1,4 +1,4 @@
-/* Menu15 Las Vegas restaurants. Demo data for now: 4 Menu15 demo restaurants plus 6 samples. */
+/* Menu15 Las Vegas restaurants. "photos" (optional, up to 5) feeds the swipeable hero; "photo" is the main one. Demo data for now: 4 Menu15 demo restaurants plus 6 samples. */
 window.MENU15_RESTAURANTS = [
  {
   "id": "local-kitchen",
@@ -7,6 +7,7 @@ window.MENU15_RESTAURANTS = [
   "area": "Southwest",
   "tier": "$$",
   "photo": "https://images.sixcrd.com/images/green-chile-enchiladas.jpg",
+  "photos": ["https://images.sixcrd.com/images/green-chile-enchiladas.jpg", "https://images.sixcrd.com/images/bbq-pulled-pork.jpg", "/img/samples/slice-house-pizza.jpg", "https://images.sixcrd.com/images/blueberry-lemon-pound-cake.jpg", "/img/samples/taqueria-luna.jpg"],
   "phone": "+17025550101",
   "address": "Warm Springs Rd & Durango Dr, Las Vegas, NV 89113",
   "lat": 36.0562,
@@ -178,6 +179,7 @@ window.MENU15_RESTAURANTS = [
   "area": "South Las Vegas",
   "tier": "$$",
   "photo": "https://images.sixcrd.com/images/chickpea-power-bowl.jpg",
+  "photos": ["https://images.sixcrd.com/images/chickpea-power-bowl.jpg", "/img/samples/desert-bloom-juice-bar.jpg", "https://images.sixcrd.com/images/green-chile-enchiladas.jpg", "/img/samples/sunny-day-coffee.jpg"],
   "phone": "+17025550102",
   "address": "87 Japonica Ave, Las Vegas, NV 89183",
   "lat": 35.9797597,
@@ -269,6 +271,7 @@ window.MENU15_RESTAURANTS = [
   "area": "West Henderson",
   "tier": "$",
   "photo": "https://images.sixcrd.com/images/protein-pancakes.jpg",
+  "photos": ["https://images.sixcrd.com/images/protein-pancakes.jpg", "/img/samples/sunny-day-coffee.jpg", "/img/samples/golden-spoon-bakery.jpg", "https://images.sixcrd.com/images/blueberry-lemon-pound-cake.jpg", "/img/samples/desert-bloom-juice-bar.jpg"],
   "phone": "+17025550103",
   "address": "3610 Sunridge Hts Pkwy, Ste 100, Henderson, NV 89052",
   "lat": 35.9778355,
@@ -358,6 +361,7 @@ window.MENU15_RESTAURANTS = [
   "area": "Southern Highlands",
   "tier": "$$",
   "photo": "https://images.sixcrd.com/images/bbq-pulled-pork.jpg",
+  "photos": ["https://images.sixcrd.com/images/bbq-pulled-pork.jpg", "https://images.sixcrd.com/images/chickpea-power-bowl.jpg", "/img/samples/taqueria-luna.jpg"],
   "phone": "+17025550104",
   "address": "10550 Southern Highlands Pkwy, Las Vegas, NV 89141",
   "lat": 35.9974346,
