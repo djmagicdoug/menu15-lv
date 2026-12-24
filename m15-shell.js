@@ -21,3 +21,31 @@
   }).join('');
   document.body.appendChild(nav);
 })();
+
+/* Menu15 analytics: counts taps only, no personal data. */
+(function () {
+  function ev(name, p) { try { if (window.gtag) gtag('event', name, p || {}); } catch (e) {} }
+  var rest = (location.pathname.match(/^\/r\/([^\/?#]+)/) || [])[1] || '';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var h = a.getAttribute('href') || '', label = (a.textContent || '').trim().slice(0, 60);
+    var p = { link_text: label };
+    if (rest) p.restaurant = rest;
+    if (/^tel:/i.test(h)) return ev('call_click', p);
+    if (/^mailto:/i.test(h)) return ev('email_click', p);
+    if (/google\.[a-z.]+\/maps|maps\.apple|maps\.google|\/dir\//i.test(h)) return ev('directions_click', p);
+    if (/^\/r\//.test(h)) { p.target = h.slice(3); return ev('restaurant_open', p); }
+    if (/^\/plans/.test(h)) return ev('plans_click', p);
+    if (/^\/tip/.test(h)) return ev('tip_click', p);
+    if (/^\/nearby\?/.test(h)) return ev('nearby_click', p);
+    if (/^https?:/i.test(h) && a.hostname && a.hostname !== location.hostname) {
+      p.link_domain = a.hostname;
+      var t = label.toLowerCase();
+      if (/order/.test(t)) return ev('order_click', p);
+      if (/reserv/.test(t)) return ev('reservation_click', p);
+      if (/review/.test(t)) return ev('reviews_click', p);
+      return ev('outbound_click', p);
+    }
+  }, true);
+})();
