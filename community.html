@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Community | Menu15 Las Vegas</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Local writers, makers, pets, the people behind your favorite spots and home recipes from Las Vegas neighbors.">
+<meta name="description" content="The people behind your favorite spots, neighbor book picks and stories, pets and home recipes from around Las Vegas.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Menu15 Las Vegas">
 <meta property="og:title" content="Community | Menu15 Las Vegas">
-<meta property="og:description" content="Local writers, makers, pets, the people behind your favorite spots and home recipes from Las Vegas neighbors.">
+<meta property="og:description" content="The people behind your favorite spots, neighbor book picks and stories, pets and home recipes from around Las Vegas.">
 <meta property="og:image" content="/img/og-menu15.jpg">
 <meta name="theme-color" content="#176B87">
 <link rel="icon" href="/img/icon-192.png">
@@ -45,7 +45,7 @@
   @media(max-width:720px){.phero{min-height:260px}}
 
   main.wrap{padding-top:28px;padding-bottom:40px}
-  .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+  .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
   .tab{background:#fff;border:1px solid var(--line);color:var(--teal);padding:10px 4px;border-radius:8px;font:700 12.5px/1.3 var(--H)}
   .tab svg{display:block;width:24px;height:24px;margin:0 auto 6px}
   .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
@@ -122,7 +122,7 @@
   <div class="wrap">
     <p class="pkick">Life around Las Vegas</p>
     <h1 id="cm-h1">Community</h1>
-    <p class="plede">Local writers and makers, the people behind your favorite spots, the pets we love and the recipes our neighbors actually cook.</p>
+    <p class="plede">The people behind your favorite spots, books and stories from your neighbors, the pets we love and the recipes people actually cook.</p>
   </div>
 </section>
 
@@ -167,21 +167,19 @@
     book: '<path d="M12 7c-3-3-7-3-10-2v14c3-1 7-1 10 2 3-3 7-3 10-2V5c-3-1-7-1-10 2z"/><path d="M12 7v14"/>',
     team: '<circle cx="9" cy="7" r="3"/><path d="M2 21v-3a6 6 0 0 1 6-6h2a6 6 0 0 1 6 6v3"/><path d="M16 4a3 3 0 0 1 0 6M22 21v-3a6 6 0 0 0-4-5.7"/>',
     paw: '<ellipse cx="5" cy="9" rx="2.2" ry="3"/><ellipse cx="10" cy="5" rx="2.2" ry="3"/><ellipse cx="15" cy="5" rx="2.2" ry="3"/><ellipse cx="20" cy="9" rx="2.2" ry="3"/><path d="M12 12c-3 0-4 3-6 5-2 3 1 5 4 4l2-1 2 1c3 1 6-1 4-4-2-2-3-5-6-5z"/>',
-    palette: '<path d="M12 3a9 9 0 0 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3A4.7 4.7 0 0 0 22 9.7C22 5.9 17.5 3 12 3z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="10.5" cy="6.8" r="1.2"/><circle cx="15" cy="7" r="1.2"/>',
     pot: '<path d="M3 10h18v3a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7z"/><path d="M1 10h22M8 6c0-1 1-1.5 1-2.5M12 6c0-1 1-1.5 1-2.5M16 6c0-1 1-1.5 1-2.5"/>',
     share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4"/>'
   };
   function icon(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + (ICONS[n] || ICONS.book) + '</svg>'; }
 
   var TABS = [
-    { id: 'reading', name: 'Reading Room', icon: 'book', intro: 'Books by local authors, original short stories and writing from your neighbors.', ph: 'Search titles, authors or stories', contrib: 'Written something? Short stories, poems and local book spotlights are welcome.' },
     { id: 'team', name: 'Meet the Team', icon: 'team', intro: 'Get to know the people who make your favorite local spots feel like home.', ph: 'Search people or businesses', contrib: 'Know someone who makes your visit? Owners and regulars can share a staff spotlight.' },
+    { id: 'reading', name: 'Reading Room', icon: 'book', intro: 'Book recommendations from your neighbors, plus original short stories and poems.', ph: 'Search books, stories or poems', contrib: 'Loved a book lately, or written a short story or poem? Share it.' },
     { id: 'pets', name: 'Pet Life', icon: 'paw', intro: 'Adoption stories, favorite companions and everyday life with our four-legged neighbors.', ph: 'Search pets, names or stories', contrib: 'Have a pet with a story? Send a photo and a few lines about them.' },
-    { id: 'handmade', name: 'Handmade', icon: 'palette', intro: 'Painters, jewelry designers, photographers and other local makers who create with their hands.', ph: 'Search artists, mediums or stories', contrib: 'Make something by hand? Tell us about your work and where to find it.' },
     { id: 'cooking', name: "Home Cookin'", icon: 'pot', intro: 'Real recipes from real Las Vegas kitchens: easy breakfasts, weeknight dinners, snacks and sweets, shared by your neighbors.', ph: 'Search recipes, ingredients or cooks', contrib: 'Got a dish your family asks for? Share the recipe.' }
   ];
   var RCATS = ['All', 'Breakfast', 'Lunch', 'Dinner', 'Snacks & Sweets'];
-  var state = { tab: 'reading', q: '', rcat: 'All', last: '' };
+  var state = { tab: 'team', q: '', rcat: 'All', last: '' };
 
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function safeUrl(v) { try { var u = new URL(v); return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : ''; } catch (e) { return ''; } }
@@ -255,7 +253,7 @@
       '<p class="byline">' + esc(s.byline) + '</p>' +
       '<div class="pills">' + meta.map(function (m) { return '<span class="pill">' + esc(m) + '</span>'; }).join('') + '</div>' +
       (s.lead ? '<p class="lead">' + esc(s.lead) + '</p>' : '') +
-      '<div class="body' + (s.category === 'reading' ? ' read' : '') + '">' + s.body.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>' +
+      '<div class="body' + (s.category === 'reading' ? ' read' : '') + '">' + s.body.map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('') + '</div>' +
       (s.quote ? '<blockquote class="quote">&ldquo;' + esc(s.quote) + '&rdquo;</blockquote>' : '') +
       s.sections.map(function (x) { return '<div class="sec"><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p></div>'; }).join('') +
       (links ? '<div class="links">' + links + '</div>' : '') +

@@ -1,33 +1,29 @@
 /* Menu15 Community content. Demo entries are fictional.
-   Stories: category is reading, team, pets or handmade; each body item is a paragraph.
+   Stories: category is team, reading or pets; each body item is a paragraph.
    Recipes: cat is Breakfast, Lunch, Dinner or Snacks & Sweets. */
 window.MENU15_STORIES = [
     {
-      id:"desert-after-rain",
+      id:"desert-solitaire-pick",
       category:"reading",
-      type:"Book Introduction",
-      title:"The Desert After Rain",
+      type:"Book Recommendation",
+      title:"Why I Keep Rereading Desert Solitaire",
       name:"Elena Marquez",
-      byline:"By Elena Marquez",
+      byline:"Recommended by Elena",
       photo:"https://menucrd-images.sixcrd.com/menucrd/reading-room/the-desert-after-rain.jpg",
       area:"Henderson",
-      tags:["Contemporary Fiction","Local Author"],
-      lead:"A story about starting over, finding your footing and learning to call an unfamiliar place home.",
+      tags:["Nonfiction","Nature Writing"],
+      lead:"A book about a season alone in the desert that made me see Southern Nevada differently.",
       body:[
-        "When I moved to Southern Nevada, I thought I would write a book about leaving somewhere. Instead, I ended up writing about belonging somewhere new.",
-        "The Desert After Rain follows Isabel, a recently divorced schoolteacher who moves into her aunt's old house outside Las Vegas. She plans to stay for six months, fix up the property and move on. But a friendship with her elderly neighbor and a box of letters hidden in the garage change those plans.",
-        "I wanted to write about the ordinary side of Las Vegas: the neighborhoods, early morning coffee shops, quiet streets and people building lives away from the Strip.",
-        "The book is for anyone who has had to start again without knowing exactly what comes next. Sometimes the life you didn't plan turns out to be the one you needed."
+        "I picked up Edward Abbey's Desert Solitaire the first summer I lived here, mostly because I was trying to understand why anyone would love a place this hot.",
+        "Abbey spent a season working as a park ranger in Utah, and the book is his account of that time: the heat, the quiet, the wildlife and the strange beauty of empty land. He can be grumpy and opinionated, and that's part of the fun.",
+        "What stayed with me is how closely he pays attention. After reading it I started noticing things on my own morning walks: the way the light hits the mountains, the creosote smell after rain, the lizards that own every sidewalk.",
+        "If you've ever driven out to Red Rock or Valley of Fire and felt something you couldn't quite name, I think you'll enjoy this one."
       ],
-      quote:"I wanted the desert to feel like a character in the book, rather than simply the place where the story happens.",
+      quote:"It turned the desert from something I put up with into something I go looking for.",
       sections:[
         {
-          title:"About the author",
-          text:"Elena Marquez is a Henderson-based fiction writer and former elementary school teacher. She writes about family, changing relationships and finding a sense of belonging. The Desert After Rain is her first novel."
-        },
-        {
-          title:"About the book",
-          text:"Contemporary fiction · Debut novel · Paperback and digital editions."
+          title:"Good for",
+          text:"Anyone new to the desert, hikers, and readers who like true stories told with a strong point of view."
         }
       ],
       links:[]
@@ -65,6 +61,31 @@ window.MENU15_STORIES = [
         {
           title:"About the author",
           text:"Marcus Bennett is a Las Vegas resident who writes short fiction about everyday encounters, memory and human connection. He enjoys writing in neighborhood coffee shops."
+        }
+      ],
+      links:[]
+    },
+    {
+      id:"monsoon-poem",
+      category:"reading",
+      type:"Poem",
+      title:"Monsoon on Charleston",
+      name:"Tasha Greene",
+      byline:"By Tasha Greene",
+      photo:"",
+      area:"Downtown",
+      tags:["Poem","Original"],
+      lead:"",
+      body:[
+        "The sky goes bruised by four o'clock,\nthe palms lean in to listen.\nA whole street holds its breath\nthe way a kitchen does before the bread comes out.",
+        "Then rain, all at once,\nlike the city finally said what it meant.\nParking lots turn into mirrors.\nSomeone laughs under an awning.",
+        "By six it's gone.\nSteam lifts off the asphalt,\nthe air smells like pennies and creosote,\nand everybody walks a little slower home."
+      ],
+      quote:"",
+      sections:[
+        {
+          title:"About the poet",
+          text:"Tasha Greene writes short poems about everyday moments around downtown Las Vegas."
         }
       ],
       links:[]
@@ -183,66 +204,6 @@ window.MENU15_STORIES = [
         {
           title:"A few things about Oliver",
           text:"Favorite toy: a paper bag. Favorite activity: watching birds. Special talent: appearing in every video call."
-        }
-      ],
-      links:[]
-    },
-    {
-      id:"marisol-ventura",
-      category:"handmade",
-      type:"Artist Spotlight",
-      title:"Painting the Desert After Dark",
-      name:"Marisol Ventura",
-      byline:"By Marisol Ventura",
-      photo:"https://menucrd-images.sixcrd.com/menucrd/hand-made/marisol-ventura.jpg",
-      area:"Arts District",
-      tags:["Painter","Oil on Wood"],
-      lead:"The heat lets go, the sky turns violet and the neon starts arguing with the stars. That's the moment I chase.",
-      body:[
-        "I started painting at night because that's when Las Vegas finally slows down. The evening light is what I keep coming back to on canvas.",
-        "Most of my work is oil on wood panel. I like wood because it pushes back a little; you feel the grain under the brush. I mix my own purples and oranges, and I'll repaint a sky five or six times until it feels like a real evening you could step into.",
-        "People ask why I don't paint the Strip. I do, sometimes, but I'm drawn to the quieter corners: a taco truck glowing in an empty lot, a motel sign half lit, a palm tree leaning over a dark parking lot. Those places feel like home to me.",
-        "I sell small pieces in local shops and take a few commissions each season, usually homes or favorite neighborhood spots people want to remember."
-      ],
-      quote:"I paint the parts of Las Vegas that locals see on the drive home.",
-      sections:[
-        {
-          title:"About the artist",
-          text:"Marisol Ventura is an Arts District painter working mainly in oil on wood panel. Her night scenes focus on neighborhood corners, neon signs and desert skies."
-        },
-        {
-          title:"Where to find her work",
-          text:"First Friday in the Arts District, local shops and seasonal commissions."
-        }
-      ],
-      links:[]
-    },
-    {
-      id:"theo-calloway",
-      category:"handmade",
-      type:"Artist Spotlight",
-      title:"Rings Made From the Ground Up",
-      name:"Theo Calloway",
-      byline:"By Theo Calloway",
-      photo:"https://menucrd-images.sixcrd.com/menucrd/hand-made/theo-calloway.jpg",
-      area:"Henderson",
-      tags:["Jewelry Designer","Hand Forged"],
-      lead:"Every piece starts as a lump of metal and a sketch on a napkin.",
-      body:[
-        "I hand forge rings, cuffs and pendants in sterling silver and recycled brass, and I set them with stones I find at desert rock shows across Nevada and Arizona.",
-        "No two pieces match. I hammer each band by hand, so the texture changes with my mood that day. Some customers like a smooth, polished finish; others want it rough and rugged, like something dug out of an old mine.",
-        "I got into jewelry after years as a machinist. I missed making things that people kept close, so I set up a small bench in my garage and never looked back.",
-        "My favorite custom work is turning something sentimental into something wearable: a grandfather's watch band, a wedding ring that no longer fits, a stone picked up on a first hike together."
-      ],
-      quote:"The hammer marks are the signature. You can't fake them.",
-      sections:[
-        {
-          title:"About the artist",
-          text:"Theo Calloway is a Henderson jewelry designer and former machinist who hand forges silver and brass pieces set with stones from the Southwest."
-        },
-        {
-          title:"Where to find his work",
-          text:"Local markets and pop-ups around Henderson, plus custom orders."
         }
       ],
       links:[]
