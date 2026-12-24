@@ -1,5 +1,5 @@
 /* Menu15 service worker: fresh pages and data first, saved copies when offline. */
-const VERSION = 'menu15-v10';
+const VERSION = 'menu15-v11';
 const SHELL = ['/', '/menus', '/offline.html', '/m15-shell.js', '/img/menu15-logo.svg', '/img/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
