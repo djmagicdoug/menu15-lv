@@ -2,6 +2,7 @@
 window.MENU15_NEARBY = [
  {
   "id": "fade-factory",
+  "joined": "2026-10-01",
   "name": "Fade Factory Barbershop",
   "category": "Personal Care",
   "area": "Downtown/Arts District",
@@ -42,6 +43,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "fashion-police",
+  "joined": "2026-12-12",
   "name": "The Fashion Police",
   "category": "Shopping",
   "area": "Downtown/Arts District",
@@ -82,6 +84,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "paws-suds",
+  "joined": "2026-10-03",
   "name": "Paws & Suds Dog Grooming",
   "category": "Pet Services",
   "area": "Henderson/Green Valley",
@@ -126,6 +129,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "book-store",
+  "joined": "2026-10-04",
   "name": "The Book Store",
   "category": "Shopping",
   "area": "Downtown/Arts District",
@@ -166,6 +170,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "vegas-vintage-hats",
+  "joined": "2026-10-05",
   "name": "Vegas Vintage Hats",
   "category": "Shopping",
   "area": "Southwest",
@@ -205,6 +210,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "glow-up-studio",
+  "joined": "2026-12-12",
   "name": "Glow Up Studio",
   "category": "Personal Care",
   "area": "Southwest",
@@ -244,6 +250,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "iron-oasis",
+  "joined": "2026-10-07",
   "name": "Iron Oasis Fitness",
   "category": "Fitness",
   "area": "Southwest",
@@ -283,6 +290,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "fresh-press",
+  "joined": "2026-10-08",
   "name": "Fresh Press Cleaners",
   "category": "Services",
   "area": "Southwest",
@@ -322,6 +330,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "ember-oak",
+  "joined": "2026-10-09",
   "name": "Ember & Oak Candle Co.",
   "category": "Shopping",
   "area": "Downtown/Arts District",
@@ -361,6 +370,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "paws-pantry",
+  "joined": "2026-10-01",
   "name": "Paws Pantry",
   "category": "Pet Services",
   "area": "Henderson/Green Valley",
@@ -400,6 +410,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "highlands-nails",
+  "joined": "2026-10-02",
   "name": "Highlands Nail Lounge",
   "category": "Personal Care",
   "area": "Southern Highlands",
@@ -439,6 +450,7 @@ window.MENU15_NEARBY = [
  },
  {
   "id": "valley-key",
+  "joined": "2026-10-03",
   "name": "Valley Key & Lock",
   "category": "Services",
   "area": "Henderson/Green Valley",

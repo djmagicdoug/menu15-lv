@@ -63,6 +63,14 @@
   .extras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
   .extras a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;text-decoration:none;color:var(--ink);font:700 14px var(--H)}
   .extras a svg{width:18px;height:18px;color:var(--teal)}
+  .tipcap{text-transform:uppercase}
+  .newsec{margin:30px 0 0}.newsec h2{font:800 18px var(--H);margin:0 0 10px;display:flex;align-items:center;gap:8px}.newsec h2 i{font-style:normal;background:#C25440;color:#fff;font:800 10.5px var(--H);letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:999px}
+  .newrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;list-style:none;margin:0}
+  .newrow li{flex:0 0 170px;scroll-snap-align:start}
+  .newrow a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
+  .newrow .ph{display:block;aspect-ratio:4/3;background:#E9EFF2 center/cover no-repeat}
+  .newrow b{display:block;font:700 14.5px/1.25 var(--H);padding:9px 10px 2px}
+  .newrow span.k{display:block;font-size:12.5px;color:var(--sub);padding:0 10px 10px}
   .biz{margin:30px auto 0;max-width:760px;text-align:center;color:var(--sub);font-size:15px}
   .biz a{color:var(--teal);font-weight:700}
   .ft{border-top:1px solid var(--line);background:#fff;padding:28px 0;text-align:center;color:var(--sub);font-size:14px}
@@ -89,12 +97,27 @@
   </ul>
   <div class="extras">
     <a href="/menus?map=all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>View the map</a>
-    <a href="/tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h8"/></svg>Tip &amp; Split</a>
+    <a href="/tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h8"/></svg>Get <span class="tipcap">Tip</span>sy</a>
   </div>
+  <section class="newsec" id="newsec" hidden aria-labelledby="new-h"><h2 id="new-h">New on Menu15 <i aria-hidden="true">New</i></h2><ul class="newrow" id="newrow"></ul></section>
   <p class="biz">Own a local business? <a href="/about#restaurants">See how to get listed</a>.</p>
 </main>
 
 <footer class="ft"><div class="wrap"><img src="/img/menu15-logo.svg" alt="Menu15, Discover Local" width="130" height="75"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV <span aria-hidden="true">&middot;</span> <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
+<script src="/data/restaurants.js"></script>
+<script src="/data/nearby.js"></script>
+<script>
+(function () {
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var cut = Date.now() - 30 * 864e5, items = [];
+  (window.MENU15_RESTAURANTS || []).forEach(function (r) { if (r.joined && Date.parse(r.joined) >= cut) items.push({ n: r.name, k: 'Menus: ' + r.cuisine, p: r.photo, u: '/r/' + encodeURIComponent(r.id), j: r.joined }); });
+  (window.MENU15_NEARBY || []).forEach(function (b) { if (b.joined && Date.parse(b.joined) >= cut) items.push({ n: b.name, k: 'Nearby: ' + b.category, p: b.photo, u: '/nearby?open=' + encodeURIComponent(b.id), j: b.joined }); });
+  if (!items.length) return;
+  items.sort(function (a, b) { return a.j < b.j ? 1 : -1; });
+  document.getElementById('newrow').innerHTML = items.map(function (x) { return '<li><a href="' + x.u + '"><span class="ph"' + (x.p ? ' style="background-image:url(\'' + esc(x.p) + '\')"' : '') + ' aria-hidden="true"></span><b>' + esc(x.n) + '</b><span class="k">' + esc(x.k) + '</span></a></li>'; }).join('');
+  document.getElementById('newsec').hidden = false;
+})();
+</script>
 <script src="/m15-shell.js"></script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>

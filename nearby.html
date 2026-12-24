@@ -122,6 +122,8 @@
   .plede{margin:12px 0 0;font-size:17px;color:#efe6dd;max-width:560px}
   @media(max-width:720px){.phero{min-height:260px}}
   @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
+  .newflag{position:absolute;top:10px;right:10px;background:#C25440;color:#fff;font:800 10.5px var(--H);letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:999px}
+  .newflag{position:absolute;top:10px;right:10px;background:#C25440;color:#fff;font:800 10.5px var(--H);letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:999px}
 </style>
 </head>
 <body data-tab="nearby">
@@ -213,7 +215,7 @@
   function cardA(b, i) {
     var st = status(b);
     return '<li><button type="button" class="bc" data-n="' + i + '" style="' + vars(b) + '">' +
-      (b.offer ? '<span class="offerflag">Offer</span>' : '') +
+      (b.joined && Date.parse(b.joined) >= Date.now() - 30 * 864e5 ? '<span class="newflag">New</span>' : (b.offer ? '<span class="offerflag">Offer</span>' : '')) +
       '<span class="row1"><span class="av" aria-hidden="true"' + (b.photo ? ' style="background-image:url(\'' + esc(b.photo) + '\')"' : '') + '>' + (b.photo ? '' : ic(b.category, 24)) + '</span>' +
       '<span><span class="cat2">' + esc(b.category) + '</span><span class="nm" style="display:block">' + esc(b.name) + '</span></span></span>' +
       '<span class="ds">' + esc(b.desc) + '</span>' +

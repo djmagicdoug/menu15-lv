@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tip Calculator &amp; Bill Splitter | Menu15 Las Vegas</title>
+<title>Get Tipsy: tip calculator | Menu15 Las Vegas</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Work out the tip, split the check and see what everyone owes.">
+<meta name="description" content="Work out the tip for one person or the whole table.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Menu15 Las Vegas">
-<meta property="og:title" content="Tip Calculator &amp; Bill Splitter | Menu15 Las Vegas">
-<meta property="og:description" content="Work out the tip, split the check and see what everyone owes.">
+<meta property="og:title" content="Get Tipsy: tip calculator | Menu15 Las Vegas">
+<meta property="og:description" content="Work out the tip for one person or the whole table.">
 <meta property="og:image" content="/img/og-menu15.jpg">
 <meta name="theme-color" content="#176B87">
 <link rel="icon" href="/img/icon-192.png">
@@ -29,6 +29,7 @@ html,body{margin:0;padding:0;background:#F7F9FA}
 .ft p{margin:10px 0 0}
 .ft a{color:#176B87}
   @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
+.tipcap{text-transform:uppercase}
 </style>
 </head>
 <body data-tab="plans">
@@ -53,8 +54,8 @@ html,body{margin:0;padding:0;background:#F7F9FA}
 <section class="phero" style="background-image:url('/img/tip-hero.jpg')" aria-labelledby="tip-h1">
   <div class="pw">
     <p class="pkick">Good food <span aria-hidden="true">&middot;</span> Easy math</p>
-    <h1 id="tip-h1">Tip &amp; Split</h1>
-    <p class="plede">Work out the tip, split the check and see what everyone owes. Dining solo? It works for one, too.</p>
+    <h1 id="tip-h1">Get <span class="tipcap">Tip</span>sy</h1>
+    <p class="plede">Work out the tip for one person or the whole table.</p>
   </div>
 </section>
 <main class="gb-microapp-root" id="main"><div class="content-wrapper"><section class="panel" aria-labelledby="tip-heading"><h2 id="tip-heading">Tip for the table</h2><div class="field-label" id="preset-label">Choose a tip</div><div class="rates" role="group" aria-labelledby="preset-label"><button type="button" data-rate="15" aria-pressed="false">15%</button><button type="button" data-rate="18" aria-pressed="false">18%</button><button type="button" data-rate="20" aria-pressed="true">20%</button></div><div class="field"><label for="tiprate">Tip percentage (editable)</label><input id="tiprate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="20" aria-describedby="rate-error"><p id="rate-error" class="error"></p></div></section><section class="panel" aria-labelledby="tax-heading"><h2 id="tax-heading">Sales tax (optional)</h2><p class="note">Use an estimated rate, enter the tax shown on your receipt, or skip tax. The example rate is not a verified local rate.</p><fieldset class="tax-options"><legend class="field-label">How would you like to handle tax?</legend><label><input type="radio" name="taxmode" value="rate" checked> Estimate using a rate</label><label><input type="radio" name="taxmode" value="actual"> Enter tax from the receipt</label><label><input type="radio" name="taxmode" value="none"> Skip tax</label></fieldset><div class="field" id="rate-wrap"><label for="taxrate">Estimated sales tax rate (%)</label><input id="taxrate" type="number" inputmode="decimal" min="0" max="100" step="any" value="8.375" aria-describedby="tax-rate-note tax-error"><p class="note" id="tax-rate-note">Illustrative starting rate. Edit to match your receipt or location.</p></div><div class="field" id="actual-wrap" hidden><label for="actualtax">Total tax on receipt ($)</label><input id="actualtax" type="number" inputmode="decimal" min="0" max="1000000" step="0.01" placeholder="0.00" aria-describedby="tax-error"></div><p id="tax-error" class="error" aria-live="polite"></p></section><section class="panel" aria-labelledby="people-heading"><h2 id="people-heading">People and orders</h2><p class="note">Enter each person's order before tax and tip. Tax is added separately below.</p><div id="guests"></div><div class="actions"><button type="button" id="add">Add person</button></div><p id="guest-feedback" class="feedback" role="status" aria-live="polite"></p></section><section class="panel" aria-labelledby="results-heading"><h2 id="results-heading">Final Bill</h2><div class="bill-details" id="bill-details"><div id="breakdown" aria-label="Per-person breakdown"></div><div class="summary"><div class="line"><span>Orders subtotal</span><strong id="subtotal" class="changing-value">$0.00</strong></div><div class="line"><span>Total sales tax</span><strong id="taxtotal" class="changing-value">$0.00</strong></div><div class="line"><span>Total tip</span><strong id="tiptotal" class="changing-value">$0.00</strong></div><div class="line total"><span>Grand total</span><strong id="grand" class="changing-value">$0.00</strong></div></div></div><div class="actions"><button id="share" type="button">Share the split</button><button id="reset" type="button" class="secondary">Start over</button></div><p id="share-feedback" class="feedback" role="status" aria-live="polite"></p><div id="fallback" hidden><label for="copytext">Copy this breakdown</label><textarea class="copybox" id="copytext" readonly></textarea></div></section><p class="note bottom-note">Tip is calculated on pre-tax orders. Receipt tax is allocated proportionally. Minor one-cent rounding adjustments may apply. No payment is collected.</p></div></main>
@@ -83,7 +84,7 @@ function handlePeopleClick(event){var button=event.target.closest("[data-remove-
 function handleTaxModeChange(){var mode=document.querySelector("input[name=taxmode]:checked").value;document.getElementById("rate-wrap").hidden=mode!=="rate";document.getElementById("actual-wrap").hidden=mode!=="actual";update()}
 function handleAdd(){if(people.length>=maxPeople)return;var person={id:nextId++,name:"",amount:""};people.push(person);renderPeople(person.id);update();document.getElementById("guest-feedback").textContent="Person added."}
 function handleReset(){people=[{id:nextId++,name:"",amount:""}];tipInput.value="20";document.querySelector("input[name=taxmode][value=rate]").checked=true;document.getElementById("taxrate").value="8.375";document.getElementById("actualtax").value="";document.getElementById("rate-wrap").hidden=false;document.getElementById("actual-wrap").hidden=true;renderPeople();update();document.getElementById("fallback").hidden=true;document.getElementById("copytext").value="";document.getElementById("share-feedback").textContent="";document.getElementById("guest-feedback").textContent="Started a new split.";document.getElementById("p-name-"+people[0].id).focus()}
-function buildShareText(result){var lines=["Bill split from Menu15","Tip rate: "+result.r+"%"];var index;for(index=0;index<result.rows.length;index++){var person=result.rows[index];lines.push(person.name+": "+money(person.owed)+" (order "+money(person.order)+", tax "+money(person.tax)+", tip "+money(person.tip)+")")}lines.push("Subtotal: "+money(result.sub),"Sales tax: "+money(result.tax),"Tip: "+money(result.tip),"Grand total: "+money(result.grand));return lines.join("\n")}
+function buildShareText(result){var lines=["Get Tipsy on Menu15","Tip rate: "+result.r+"%"];var index;for(index=0;index<result.rows.length;index++){var person=result.rows[index];lines.push(person.name+": "+money(person.owed)+" (order "+money(person.order)+", tax "+money(person.tax)+", tip "+money(person.tip)+")")}lines.push("Subtotal: "+money(result.sub),"Sales tax: "+money(result.tax),"Tip: "+money(result.tip),"Grand total: "+money(result.grand));return lines.join("\n")}
 function handleShareError(error){if(error&&error.name==="AbortError")return;handleClipboardFallback()}
 function handleClipboardFallback(){var feedback=document.getElementById("share-feedback");if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(shareTextForClipboard).then(handleClipboardSuccess,showClipboardFallback);return}showClipboardFallback()}
 function handleClipboardSuccess(){document.getElementById("share-feedback").textContent="Breakdown copied. Paste it into a message."}

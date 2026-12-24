@@ -38,7 +38,8 @@ window.M15Loc = (function () {
   var MORE = [
     ['Map', '/menus?map=all', 'Restaurants, shops and services on one map'],
     ['Make Plans', '/plans', 'Pick a spot and share it with the group'],
-    ['Tip & Split', '/tip', 'Work out the tip and split the check'],
+    ['Get Tipsy', '/tip', 'Work out the tip for one or the whole table'],
+    ['Gallery', '/gallery', 'Photos from local restaurants'],
     ['About Menu15', '/about', 'What Menu15 is and how it works'],
     ['List your restaurant', '/about#restaurants', 'Put your menu in front of locals'],
     ['List your business on Nearby', '/about#nearby', 'For local shops and services'],
@@ -47,7 +48,7 @@ window.M15Loc = (function () {
   ];
   var T = [['home', 'Home', '/'], ['menus', 'Menus', '/menus'], ['nearby', 'Nearby', '/nearby'], ['community', 'Community', '/community'], ['more', 'More', '#']];
   function svg(k, w) { return '<svg aria-hidden="true" focusable="false" width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</svg>'; }
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function esc(s) { s = String(s); return s === 'Get Tipsy' ? 'Get <span class="tipcap">Tip</span>sy' : s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var F = 'Montserrat,system-ui,sans-serif';
   var css =
     '.m15tabs{display:none}@media(max-width:720px){.m15tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid #D5DFE5;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(30,41,48,.06)}' +
@@ -70,7 +71,7 @@ window.M15Loc = (function () {
     '.m15sheet h2{margin:0;font:800 17px ' + F + ';color:#1E2930}' +
     '.m15sheet .x{border:0;background:#E9EFF2;border-radius:999px;width:36px;height:36px;font:700 18px ' + F + ';color:#1E2930;cursor:pointer}' +
     '.m15menu a[aria-current="page"],.m15sheet a[aria-current="page"]{background:#E9EFF2}' +
-    '.m15flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:14px 0 4px;font:700 13px ' + F + '}.m15flinks a{color:#176B87;text-decoration:none}.m15flinks a:hover{text-decoration:underline}.m15flinks span{color:#B8C4CC}';
+    '.tipcap{text-transform:uppercase}.m15flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:14px 0 4px;font:700 13px ' + F + '}.m15flinks a{color:#176B87;text-decoration:none}.m15flinks a:hover{text-decoration:underline}.m15flinks>span{color:#B8C4CC}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var here = location.pathname.replace(/\.html$/, '');
@@ -100,11 +101,11 @@ window.M15Loc = (function () {
   sheet.addEventListener('click', function (e) { if (e.target === sheet || e.target.closest('.x')) closeSheet(); });
   document.getElementById('m15morebtn').addEventListener('click', openSheet);
 
-  /* Footer links so Make Plans, Tip & Split and About stay reachable on laptops */
+  /* Footer links so Make Plans, Get Tipsy, Gallery and About stay reachable on laptops */
   var ft = document.querySelector('footer');
   if (ft && !ft.querySelector('.m15flinks')) {
     var fl = document.createElement('nav'); fl.className = 'm15flinks'; fl.setAttribute('aria-label', 'More from Menu15');
-    fl.innerHTML = [['Make Plans', '/plans'], ['Tip & Split', '/tip'], ['About', '/about'], ['List your restaurant', '/about#restaurants'], ['Contact', '/about#contact']].map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('<span aria-hidden="true">&middot;</span>');
+    fl.innerHTML = [['Make Plans', '/plans'], ['Get Tipsy', '/tip'], ['Gallery', '/gallery'], ['About', '/about'], ['List your restaurant', '/about#restaurants'], ['Contact', '/about#contact']].map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('<span aria-hidden="true">&middot;</span>');
     var inner = ft.querySelector('.wrap') || ft;
     inner.insertBefore(fl, inner.firstChild ? inner.firstChild.nextSibling : null);
   }
@@ -137,4 +138,36 @@ window.M15Loc = (function () {
       return ev('outbound_click', p);
     }
   }, true);
+})();
+
+/* Home screen nudge: once, for returning visitors, never in the installed app. */
+(function () {
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (standalone) return;
+  var K = 'm15nudge', st = {};
+  try { st = JSON.parse(localStorage.getItem(K) || '{}'); } catch (e) { return; }
+  if (st.done) return;
+  var today = new Date().toISOString().slice(0, 10);
+  if (st.last !== today) { st.visits = (st.visits || 0) + 1; st.last = today; }
+  try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {}
+  var deferred = null;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferred = e; });
+  if ((st.visits || 0) < 2) return;
+  setTimeout(function () {
+    var ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (!deferred && !ios) return;
+    var b = document.createElement('div');
+    b.className = 'm15nudge'; b.setAttribute('role', 'region'); b.setAttribute('aria-label', 'Add Menu15 to your home screen');
+    b.innerHTML = '<p>' + (ios ? 'Add Menu15 to your home screen: tap <b>Share</b>, then <b>Add to Home Screen</b>.' : 'Keep Menu15 on your home screen for quick menus.') + '</p>' +
+      (deferred ? '<button type="button" class="add">Add</button>' : '') + '<button type="button" class="nx" aria-label="Dismiss">&times;</button>';
+    var css = document.createElement('style');
+    css.textContent = '.m15nudge{position:fixed;left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:45;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;background:#1E2930;color:#fff;border-radius:12px;padding:10px 10px 10px 14px;box-shadow:0 10px 28px rgba(0,0,0,.25);font:14px/1.4 Lato,system-ui,sans-serif}' +
+      '.m15nudge p{margin:0;flex:1}.m15nudge .add{border:0;border-radius:999px;background:#C25440;color:#fff;font:700 13px Montserrat,system-ui,sans-serif;padding:8px 14px;cursor:pointer}' +
+      '.m15nudge .nx{border:0;background:none;color:#fff;font:700 20px Montserrat,system-ui,sans-serif;width:32px;height:32px;cursor:pointer}@media(min-width:721px){.m15nudge{bottom:20px}}';
+    document.head.appendChild(css); document.body.appendChild(b);
+    function done() { st.done = true; try { localStorage.setItem(K, JSON.stringify(st)); } catch (e) {} b.remove(); }
+    b.querySelector('.nx').addEventListener('click', done);
+    var add = b.querySelector('.add');
+    if (add) add.addEventListener('click', function () { deferred.prompt(); deferred.userChoice.then(function () { done(); }); try { if (window.gtag) gtag('event', 'install_prompt'); } catch (e) {} });
+  }, 4000);
 })();

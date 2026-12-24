@@ -224,6 +224,19 @@
   .ft{background:#fff;color:var(--muted);border-top:1px solid var(--line);text-align:center}
   .ft img{height:auto;max-width:130px;width:100%}
   @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
+  .dishes{margin:0 0 22px}
+  .dishes h3{font:800 13px var(--H);letter-spacing:2px;text-transform:uppercase;color:#176B87;margin:0 0 10px}
+  .dlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:760px){.dlist{grid-template-columns:1fr 1fr}}
+  .dlist a{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #D5DFE5;border-radius:12px;padding:12px;text-decoration:none;color:#1E2930}
+  .dlist a:hover{box-shadow:0 6px 16px rgba(30,41,48,.08)}
+  .dlist .dt{flex:1;min-width:0}
+  .dlist b{display:block;font:700 15.5px/1.3 Montserrat,system-ui,sans-serif}
+  .dlist .dd{display:block;font-size:13.5px;color:#566570;margin-top:2px}
+  .dlist .dr{display:block;font-size:13px;color:#176B87;font-weight:700;margin-top:5px}
+  .dlist .dp{font:800 15px Montserrat,system-ui,sans-serif;color:#C25440;white-space:nowrap}
+  .dlist mark{background:#fdecc8;color:inherit;border-radius:2px}
+  .newb{position:absolute;top:10px;right:10px;background:#C25440;color:#fff;font:800 10.5px Montserrat,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:999px;z-index:2}
 </style>
 </head>
 <body data-tab="menus">
@@ -237,7 +250,7 @@
     <h1 id="h1">Real menus from the kitchens around you.</h1>
     <p class="lede">See the full menu, today's hours, and happy hour before you go. Locally owned spots, no sign-up.</p>
     <form class="find" id="find" role="search" aria-label="Find a restaurant">
-      <label><span class="sr">What are you craving?</span><input id="q" type="search" placeholder="Tacos, pasta, brunch..." autocomplete="off"></label>
+      <label><span class="sr">What are you craving?</span><input id="q" type="search" placeholder="Tiramisu, tacos, brunch..." autocomplete="off"></label>
       <label class="sel"><span class="sr">Neighborhood</span><select id="area"><option value="">All neighborhoods</option></select></label>
       <button type="button" class="near" id="near" aria-label="Sort by closest to me"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/><path d="M12 1v3M12 20v3M1 12h3M20 12h3"/></svg></button>
       <button type="submit" class="go">Search</button>
@@ -251,6 +264,7 @@
   </section>
   <section class="sec" id="restaurants" aria-labelledby="r-h">
     <div class="sh"><div><h2 id="r-h">All menus</h2><p id="rcount" aria-live="polite"></p></div><button type="button" id="clear" hidden>Clear filters</button></div>
+    <div class="dishes" id="dishes" hidden><h3 id="dish-h">Dishes</h3><ul class="dlist" id="dlist" aria-labelledby="dish-h"></ul></div>
     <ul class="rgrid" id="grid"></ul>
   </section>
   <section class="sec" id="happy" aria-labelledby="hh-h">
@@ -319,11 +333,40 @@
     var t = r.happy.replace(/^[^,]*,\s*/, '');
     return t;
   }
+  function isNew(r) { return r.joined && Date.parse(r.joined) >= Date.now() - 30 * 864e5; }
+  function slugD(v) { return String(v).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function hl(text, words) { var out = esc(text); words.forEach(function (w) { if (w.length < 2) return; out = out.replace(new RegExp('(' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), '<mark>$1</mark>'); }); return out; }
+  function renderDishes() {
+    var box = document.getElementById('dishes'), ul = document.getElementById('dlist');
+    var q = state.q; if (!q || q.length < 3) { box.hidden = true; ul.innerHTML = ''; return; }
+    var words = q.split(/\s+/).filter(Boolean), hits = [];
+    R.forEach(function (r) {
+      if (state.area && r.area !== state.area) return;
+      (r.menu || []).forEach(function (s) {
+        s.items.forEach(function (it) {
+          var t = (it[0] + ' ' + (it[2] || '')).toLowerCase();
+          if (words.every(function (w) { return t.indexOf(w) > -1; })) hits.push({ r: r, s: s, it: it, nameHit: words.every(function (w) { return it[0].toLowerCase().indexOf(w) > -1; }) });
+        });
+      });
+    });
+    if (!hits.length) { box.hidden = true; ul.innerHTML = ''; return; }
+    hits.sort(function (a, b) { return (b.nameHit - a.nameHit) || (state.near ? miles(state.near, a.r) - miles(state.near, b.r) : a.r.name.localeCompare(b.r.name)); });
+    ul.innerHTML = hits.slice(0, 12).map(function (h) {
+      var d = state.near ? miles(state.near, h.r) : null, on = openNow(h.r);
+      return '<li><a href="/r/' + encodeURIComponent(h.r.id) + '#d-' + slugD(h.s.title) + '-' + slugD(h.it[0]) + '"><span class="dt"><b>' + hl(h.it[0], words) + '</b>' +
+        (h.it[2] ? '<span class="dd">' + hl(h.it[2], words) + '</span>' : '') +
+        '<span class="dr">' + esc(h.r.name) + (d != null ? ' <span aria-hidden="true">&middot;</span> ' + (d < 10 ? d.toFixed(1) : Math.round(d)) + ' mi' : '') + ' <span aria-hidden="true">&middot;</span> ' + (on ? 'Open now' : 'Closed now') + '</span></span>' +
+        '<span class="dp">$' + esc(h.it[1]) + '</span></a></li>';
+    }).join('');
+    document.getElementById('dish-h').textContent = hits.length === 1 ? '1 dish' : (hits.length > 12 ? '12 of ' + hits.length + ' dishes' : hits.length + ' dishes');
+    box.hidden = false;
+    try { if (window.gtag) gtag('event', 'dish_search', { search_term: q, results: hits.length }); } catch (e) {}
+  }
   function rcard(r, i) {
     var on = openNow(r), hh = hhToday(r);
     return '<li><a class="card rc" href="/r/' + encodeURIComponent(r.id) + '"><span class="img">' +
       (r.photo ? '<img src="' + esc(r.photo) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="ini2" aria-hidden="true">' + esc(initials(r.name)) + '</span>') +
-      '<span class="badge">' + esc(r.cuisine) + '</span><span class="ov"><b>' + esc(r.name) + '</b><span>' + esc(r.cross || r.area) + (r.distance != null ? ' <span aria-hidden="true">&middot;</span> ' + (r.distance < 10 ? r.distance.toFixed(1) : Math.round(r.distance)) + ' mi' : '') + '</span></span></span>' +
+      (isNew(r) ? '<span class="newb">New</span>' : '') + '<span class="badge">' + esc(r.cuisine) + '</span><span class="ov"><b>' + esc(r.name) + '</b><span>' + esc(r.cross || r.area) + (r.distance != null ? ' <span aria-hidden="true">&middot;</span> ' + (r.distance < 10 ? r.distance.toFixed(1) : Math.round(r.distance)) + ' mi' : '') + '</span></span></span>' +
       '<span class="foot"><span class="chip ' + (on ? 'on' : 'off') + '">' + (on ? 'Open now' : 'Closed now') + '</span>' +
       (hh ? '<span class="hh">Happy hour ' + esc(hh) + '</span>' : (r.tier ? '<span class="hh" aria-label="Price ' + esc(r.tier) + '">' + esc(r.tier) + '</span>' : '')) + '</span>' +
       '<span class="sr">. View menu</span></a></li>';
@@ -354,6 +397,7 @@
     document.getElementById('rcount').textContent = idx.length + (idx.length === 1 ? ' restaurant' : ' restaurants') + (state.near ? ', closest first' : '');
     document.getElementById('clear').hidden = !(state.q || state.area || state.cat || state.near);
     renderCats();
+    renderDishes();
   }
   document.getElementById('find').addEventListener('submit', function (e) { e.preventDefault(); state.q = document.getElementById('q').value.trim().toLowerCase(); state.area = areaSel.value; renderAll(); document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' }); });
   document.getElementById('q').addEventListener('input', function (e) { state.q = e.target.value.trim().toLowerCase(); renderAll(); });
