@@ -44,6 +44,7 @@ window.M15Loc = (function () {
     ['List your restaurant', '/about#restaurants', 'Put your menu in front of locals'],
     ['List your business on Nearby', '/about#nearby', 'For local shops and services'],
     ['Share with Community', '/about#community', 'Stories, pets, book picks and recipes'],
+    ['Turn on alerts', '/#alerts', 'A heads-up when new spots join'],
     ['Contact us', '/about#contact', 'support@sixcrd.com']
   ];
   var T = [['home', 'Home', '/'], ['menus', 'Menus', '/menus'], ['nearby', 'Nearby', '/nearby'], ['community', 'Community', '/community'], ['more', 'More', '#']];

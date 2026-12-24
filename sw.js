@@ -1,5 +1,8 @@
 /* Menu15 service worker: fresh pages and data first, saved copies when offline. */
-const VERSION = 'menu15-v14';
+// Push alerts (OneSignal) run inside this same service worker
+try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (err) {}
+
+const VERSION = 'menu15-v15';
 const SHELL = ['/', '/menus', '/offline.html', '/m15-shell.js', '/img/menu15-logo.svg', '/img/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
