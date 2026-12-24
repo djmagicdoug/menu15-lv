@@ -144,6 +144,7 @@
   .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:#1E2930;text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
   @media(max-width:720px){.tnav{display:none}}
   @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
+  .howfar{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body data-tab="menus">
@@ -192,6 +193,16 @@
     map: '<svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>',
     chev: '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>'
   };
+
+  addEventListener('load', function () {
+    var el = document.getElementById('dist'); if (!el || !window.M15Loc || r.lat == null) return;
+    function show(p) { el.innerHTML = ' <span aria-hidden="true">&middot;</span> ' + M15Loc.label(M15Loc.miles(p, r)); }
+    function offer() {
+      el.innerHTML = ' <span aria-hidden="true">&middot;</span> <button type="button" class="howfar">How far?</button>';
+      el.querySelector('button').addEventListener('click', function () { el.textContent = ' Finding you\u2026'; M15Loc.get(true, show, function () { el.textContent = ''; }); });
+    }
+    M15Loc.get(false, show, offer);
+  });
   document.title = r.name + ' menu | Menu15 Las Vegas';
   try { if (window.gtag) gtag('event', 'menu_view', { restaurant: r.id, restaurant_name: r.name }); } catch (e) {}
   function nearbyBlock() {
@@ -235,7 +246,7 @@
     '<section class="hero" style="background-image:url(\'' + esc(r.photo) + '\')" aria-labelledby="name">' + (r.photo ? '' : '<span class="ini" aria-hidden="true">' + esc(initials(r.name)) + '</span>') +
       '<div class="wrap"><div><p class="kick">' + esc(r.cuisine) + ' <span aria-hidden="true">&middot;</span> ' + esc(r.area) + (r.tier ? ' <span aria-hidden="true">&middot;</span> ' + esc(r.tier) : '') + '</p>' +
         '<h1 id="name">' + esc(r.name) + '</h1>' +
-        '<p class="where">' + esc(r.cross || r.address) + ' <span aria-hidden="true">&middot;</span> <a href="' + esc(dirUrl) + '" target="_blank" rel="noopener noreferrer">Get directions<span class="sr"> (opens in a new tab)</span></a></p></div>' +
+        '<p class="where">' + esc(r.cross || r.address) + ' <span aria-hidden="true">&middot;</span> <a href="' + esc(dirUrl) + '" target="_blank" rel="noopener noreferrer">Get directions<span class="sr"> (opens in a new tab)</span></a><span id="dist" class="dist"></span></p></div>' +
         '<div class="hbtns"><button type="button" class="hbtn" id="share">' + I.share + 'Share</button><a class="hbtn" href="/?map=' + esc(r.id) + '">' + I.map + 'View on map</a></div>' +
       '</div></section>' +
     '<div class="wrap layout">' +

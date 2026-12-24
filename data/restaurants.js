@@ -8,7 +8,7 @@ window.MENU15_RESTAURANTS = [
   "tier": "$$",
   "photo": "https://images.sixcrd.com/images/green-chile-enchiladas.jpg",
   "phone": "+17025550101",
-  "address": "12300 Las Vegas Blvd S, Henderson, NV 89044",
+  "address": "Warm Springs Rd & Durango Dr, Las Vegas, NV 89113",
   "lat": 36.0562,
   "lng": -115.2781,
   "hours": {

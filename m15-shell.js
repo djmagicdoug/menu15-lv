@@ -1,3 +1,27 @@
+/* Menu15 location: asks only when someone taps; if they already allowed it, reuses it quietly.
+   The position stays on this device (sessionStorage) and is never sent anywhere. */
+window.M15Loc = (function () {
+  var KEY = 'm15loc', MAX = 20 * 60 * 1000;
+  function cached() { try { var v = JSON.parse(sessionStorage.getItem(KEY) || 'null'); if (v && Date.now() - v.t < MAX) return v; } catch (e) {} return null; }
+  function save(p) { var v = { lat: p.coords.latitude, lng: p.coords.longitude, t: Date.now() }; try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} return v; }
+  function ask(cb, fail) {
+    if (!navigator.geolocation) { if (fail) fail(); return; }
+    navigator.geolocation.getCurrentPosition(function (p) { cb(save(p)); }, function () { if (fail) fail(); }, { maximumAge: 600000, timeout: 15000 });
+  }
+  return {
+    miles: function (a, b) { var R0 = 3958.8, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t;
+      var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * R0 * Math.asin(Math.sqrt(x)); },
+    label: function (d) { return d < 0.1 ? 'Right here' : (d < 10 ? d.toFixed(1) : Math.round(d)) + ' mi away'; },
+    get: function (prompt, cb, fail) {
+      var c = cached(); if (c) { cb(c); return; }
+      if (prompt) { ask(cb, fail); return; }
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then(function (s) { if (s.state === 'granted') ask(cb, fail); else if (fail) fail(); }, function () { if (fail) fail(); });
+      } else if (fail) fail();
+    }
+  };
+})();
+
 /* Menu15 shell: phone tab bar (Menus, Nearby, Community, Map, More), a More menu on laptops, and tap counts.
    Set <body data-tab="menus|nearby|community|map|more"> to highlight the current tab. */
 (function () {

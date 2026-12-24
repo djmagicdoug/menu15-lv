@@ -312,10 +312,10 @@
     var on = openNow(r), hh = hhToday(r);
     return '<li><a class="card rc" href="/r/' + encodeURIComponent(r.id) + '"><span class="img">' +
       (r.photo ? '<img src="' + esc(r.photo) + '" alt="" loading="lazy" onerror="this.remove()">' : '<span class="ini2" aria-hidden="true">' + esc(initials(r.name)) + '</span>') +
-      '<span class="badge">' + esc(r.cuisine) + '</span><span class="ov"><b>' + esc(r.name) + '</b><span>' + esc(r.cross || r.area) + '</span></span></span>' +
+      '<span class="badge">' + esc(r.cuisine) + '</span><span class="ov"><b>' + esc(r.name) + '</b><span>' + esc(r.cross || r.area) + (r.distance != null ? ' <span aria-hidden="true">&middot;</span> ' + (r.distance < 10 ? r.distance.toFixed(1) : Math.round(r.distance)) + ' mi' : '') + '</span></span></span>' +
       '<span class="foot"><span class="chip ' + (on ? 'on' : 'off') + '">' + (on ? 'Open now' : 'Closed now') + '</span>' +
       (hh ? '<span class="hh">Happy hour ' + esc(hh) + '</span>' : (r.tier ? '<span class="hh" aria-label="Price ' + esc(r.tier) + '">' + esc(r.tier) + '</span>' : '')) + '</span>' +
-      (r.distance != null ? '<span class="sr">, ' + r.distance.toFixed(1) + ' miles away</span>' : '') + '<span class="sr">. View menu</span></a></li>';
+      '<span class="sr">. View menu</span></a></li>';
   }
   function miles(a, b) { var R0 = 3958.8, t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t;
     var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * R0 * Math.asin(Math.sqrt(x)); }
@@ -350,11 +350,12 @@
   cats.addEventListener('click', function (e) { var c = e.target.closest('.cat'); if (!c) return; state.cat = state.cat === c.dataset.cat ? '' : c.dataset.cat; renderAll(); document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' }); });
   document.getElementById('clear').addEventListener('click', function () { state = { q: '', area: '', cat: '', near: null }; document.getElementById('q').value = ''; areaSel.value = ''; R.forEach(function (r) { delete r.distance; }); renderAll(); });
   document.getElementById('near').addEventListener('click', function () {
-    if (!navigator.geolocation) return;
-    navigator.geolocation.getCurrentPosition(function (p) { state.near = { lat: p.coords.latitude, lng: p.coords.longitude }; renderAll(); document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' }); }, function () {});
+    if (!window.M15Loc) return;
+    M15Loc.get(true, function (p) { state.near = { lat: p.lat, lng: p.lng }; renderAll(); document.getElementById('restaurants').scrollIntoView({ behavior: 'smooth' }); });
   });
   document.querySelector('[data-map]').addEventListener('click', function (e) { e.preventDefault(); openMap(); });
   renderAll();
+  addEventListener('load', function () { if (window.M15Loc) M15Loc.get(false, function (p) { if (!state.near) { state.near = { lat: p.lat, lng: p.lng }; renderAll(); } }); });
   var mq = new URLSearchParams(location.search).get('map');
   if (mq) { var mi = R.map(function (x) { return x.id; }).indexOf(mq); setTimeout(function () { if (mi > -1) openMap(mi); else openMap(); }, 0); }
   document.addEventListener('click', function (e) { var t = e.target.closest('.m15tabs [data-map]'); if (t) { e.preventDefault(); openMap(); } });
