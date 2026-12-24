@@ -1,4 +1,5 @@
 /* Menu15 Nearby businesses. Demo data for now.
+   Optional "gallery": up to 10 photo URLs (first 5 become the photo carousel; falls back to "photo").
    Optional "menu": sections of [name, price text, description] for a services or price list. */
 window.MENU15_NEARBY = [
  {

@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gallery | Menu15 Las Vegas</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Photos from local Las Vegas restaurants, each with a link to the full menu.">
+<meta name="description" content="Photos from local Las Vegas restaurants, shops and services, A to Z.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Menu15 Las Vegas">
 <meta property="og:title" content="Gallery | Menu15 Las Vegas">
-<meta property="og:description" content="Photos from local Las Vegas restaurants, each with a link to the full menu.">
+<meta property="og:description" content="Photos from local Las Vegas restaurants, shops and services, A to Z.">
 <meta property="og:image" content="/img/og-menu15.jpg">
 <meta name="theme-color" content="#176B87">
 <link rel="icon" href="/img/icon-192.png">
@@ -75,6 +75,12 @@
   .ft{border-top:1px solid var(--line);background:#fff;padding:28px 0;text-align:center;color:var(--sub);font-size:14px}
   .ft img{width:130px;height:auto}
   .ft p{margin:10px 0 0}
+  .gsearch{margin:0 0 6px;max-width:420px}
+  .gsearch label{display:block;font:700 13px var(--H);margin-bottom:4px}
+  .gsearch input{width:100%;min-height:46px;padding:10px 14px;border:1.5px solid #8a9aa5;border-radius:10px;background:#fff}
+  .gcount{margin:0 0 14px;color:var(--sub);font-size:14px}
+  .gt .gk{display:block;font:700 11px var(--H);letter-spacing:.04em;text-transform:uppercase;margin-top:1px}
+  .gt .gk.eat{color:#176B87}.gt .gk.shop{color:#A6432F}
 </style>
 </head>
 <body data-tab="more">
@@ -85,9 +91,9 @@
 
 <section class="phero" style="background-image:url('https://images.sixcrd.com/images/green-chile-enchiladas.jpg')" aria-labelledby="g-h1">
   <div class="wrap">
-    <p class="pkick">Local restaurants <span aria-hidden="true">&middot;</span> Photos</p>
+    <p class="pkick">Restaurants <span aria-hidden="true">&middot;</span> Shops <span aria-hidden="true">&middot;</span> Services</p>
     <h1 id="g-h1">Gallery</h1>
-    <p class="plede">See the food, the rooms and the vibe, then jump straight to the menu.</p>
+    <p class="plede">See the food, the shops and the work, then jump straight to the listing.</p>
   </div>
 </section>
 
@@ -95,9 +101,11 @@
 
 <footer class="ft"><div class="wrap"><img src="/img/menu15-logo.svg" alt="Menu15, Discover Local" width="130" height="75"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV</p></div></footer>
 <script src="/data/restaurants.js"></script>
+<script src="/data/nearby.js"></script>
 <script>
 (function () {
-  var R = window.MENU15_RESTAURANTS || [], body = document.getElementById('gbody');
+  var R = (window.MENU15_RESTAURANTS || []).map(function (x) { x._k = 'eat'; return x; }).concat((window.MENU15_NEARBY || []).map(function (x) { x._k = 'shop'; return x; })), body = document.getElementById('gbody');
+  function sortName(n) { return n.replace(/^the\s+/i, ''); }
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function pics(r) { return (r.gallery && r.gallery.length ? r.gallery : (r.photos && r.photos.length ? r.photos : (r.photo ? [r.photo] : []))).slice(0, 10); }
   function initials(n) { return n.split(/\s+/).filter(function (w) { return !/^(the|and|&)$/i.test(w); }).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
@@ -105,24 +113,33 @@
   var r = id && R.filter(function (x) { return x.id === id; })[0];
 
   if (!r) {
-    var list = R.filter(function (x) { return pics(x).length; }).sort(function (a, b) { return a.name.replace(/^the\s+/i, '').localeCompare(b.name.replace(/^the\s+/i, '')); });
-    body.innerHTML = '<p class="gintro">Every restaurant, A to Z. Tap one to see its photos.</p><ul class="ggrid">' + list.map(function (x) {
-      var p = pics(x);
-      return '<li><a class="gt" href="/gallery/' + encodeURIComponent(x.id) + '"><span class="ph" style="background-image:url(\'' + esc(p[0]) + '\')">' + (p.length > 1 ? '<i>' + p.length + '<span class="sr"> photos</span></i>' : '') + '</span><b>' + esc(x.name) + '</b></a></li>';
-    }).join('') + '</ul>';
+    var list = R.filter(function (x) { return pics(x).length; }).sort(function (a, b) { return sortName(a.name).localeCompare(sortName(b.name)); });
+    body.innerHTML = '<p class="gintro">Every local business on Menu15, A to Z. Tap one to see its photos.</p>' +
+      '<div class="gsearch"><label for="gq">Find a business</label><input id="gq" type="search" placeholder="Business name" autocomplete="off"></div>' +
+      '<p class="gcount" id="gcount" role="status" aria-live="polite"></p><ul class="ggrid" id="ggrid"></ul>';
+    var grid = document.getElementById('ggrid'), q = document.getElementById('gq'), cnt = document.getElementById('gcount');
+    function draw() {
+      var t = q.value.trim().toLowerCase(), L = list.filter(function (x) { return !t || (x.name + ' ' + (x.cuisine || x.category || '')).toLowerCase().indexOf(t) > -1; });
+      cnt.textContent = t ? (L.length ? L.length + (L.length === 1 ? ' business' : ' businesses') : 'No businesses match \u201c' + q.value.trim() + '\u201d.') : list.length + ' businesses';
+      grid.innerHTML = L.map(function (x) {
+        var p = pics(x);
+        return '<li><a class="gt" href="/gallery/' + encodeURIComponent(x.id) + '"><span class="ph" style="background-image:url(\'' + esc(p[0]) + '\')">' + (p.length > 1 ? '<i>' + p.length + '<span class="sr"> photos</span></i>' : '') + '</span><b>' + esc(x.name) + '</b><span class="gk ' + x._k + '">' + (x._k === 'eat' ? 'Eat &amp; drink' : 'Shops &amp; services') + '</span></a></li>';
+      }).join('');
+    }
+    q.addEventListener('input', draw); draw();
     return;
   }
 
   var P = pics(r);
   document.title = r.name + ' photos | Menu15 Las Vegas';
   document.getElementById('g-h1').textContent = r.name;
-  document.querySelector('.pkick').innerHTML = esc(r.cuisine) + ' <span aria-hidden="true">&middot;</span> ' + esc(r.area);
+  document.querySelector('.pkick').innerHTML = esc(r.cuisine || r.category) + ' <span aria-hidden="true">&middot;</span> ' + esc(r.area);
   document.querySelector('.plede').textContent = P.length + (P.length === 1 ? ' photo' : ' photos') + '. Tap any photo to see it full size.';
   if (P[0]) document.querySelector('.phero').style.backgroundImage = "url('" + P[0].replace(/'/g, '%27') + "')";
   body.innerHTML = '<a class="gback" href="/gallery"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>All galleries</a>' +
-    '<div class="ghead"><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.cross || r.area) + '</p></div><a class="gmenu" href="/r/' + encodeURIComponent(r.id) + '">See the menu</a></div>' +
+    '<div class="ghead"><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.cross || r.address || r.area) + '</p></div>' + (r._k === 'eat' ? '<a class="gmenu" href="/r/' + encodeURIComponent(r.id) + '">See the menu</a>' : '<a class="gmenu" href="/nearby?open=' + encodeURIComponent(r.id) + '">See the listing</a>') + '</div>' +
     '<ul class="gphotos">' + P.map(function (u, n) { return '<li><button type="button" data-i="' + n + '" aria-label="View photo ' + (n + 1) + ' of ' + P.length + ' full size"><img src="' + esc(u) + '" alt="" loading="lazy"></button></li>'; }).join('') + '</ul>';
-  try { if (window.gtag) gtag('event', 'gallery_view', { restaurant: r.id }); } catch (e) {}
+  try { if (window.gtag) gtag('event', 'gallery_view', { business: r.id, type: r._k }); } catch (e) {}
 
   var vw = document.createElement('dialog'); vw.className = 'viewer'; vw.setAttribute('aria-label', r.name + ' photos');
   vw.innerHTML = '<img alt=""><button type="button" class="vx" aria-label="Close photos">&times;</button>' + (P.length > 1 ? '<button type="button" class="va prev" aria-label="Previous photo"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button><button type="button" class="va next" aria-label="Next photo"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>' : '') + '<p class="vc" aria-live="polite"></p>';
