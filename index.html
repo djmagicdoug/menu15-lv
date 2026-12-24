@@ -270,9 +270,9 @@
     <button type="button" class="pill dark" id="nearme"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Near me</button>
   </div>
   <div class="mwrap">
-    <div id="map" role="application" aria-label="Map of restaurants, shops and services. Use the lists for the same information."></div>
+    <div id="map" role="application" aria-label="Map of places to eat and drink, shops and services. Use the lists for the same information."></div>
     <p class="count" id="count" aria-live="polite"></p>
-    <div class="layers" role="group" aria-label="Show on map"><button type="button" data-layer="r" aria-pressed="true"><i aria-hidden="true"></i>Restaurants</button><button type="button" data-layer="n" aria-pressed="false"><i aria-hidden="true"></i>Shops &amp; services</button></div>
+    <div class="layers" role="group" aria-label="Show on map"><button type="button" data-layer="r" aria-pressed="true"><i aria-hidden="true"></i>Eat &amp; drink</button><button type="button" data-layer="n" aria-pressed="false"><i aria-hidden="true"></i>Shops &amp; services</button></div>
     <div id="mini" class="mini" hidden></div>
   </div>
 </dialog>
@@ -500,8 +500,8 @@
   }
   function updateCount() {
     var b = map.getBounds(), parts = [];
-    if (show.r) { var n = R.filter(function (r) { return b.contains([r.lat, r.lng]); }).length; parts.push(n + (n === 1 ? ' restaurant' : ' restaurants')); }
-    if (show.n) { var k = NB.filter(function (x) { return x.lat != null && b.contains([x.lat, x.lng]); }).length; parts.push(k + (k === 1 ? ' shop or service' : ' shops & services')); }
+    if (show.r) { var n = R.filter(function (r) { return b.contains([r.lat, r.lng]); }).length; parts.push(n + ' eat & drink'); }
+    if (show.n) { var k = NB.filter(function (x) { return x.lat != null && b.contains([x.lat, x.lng]); }).length; parts.push(k + ' shops & services'); }
     countEl.textContent = parts.length ? parts.join(', ') + ' in view' : 'Choose what to show';
   }
   function nbIcon(b, sel) {
@@ -539,7 +539,7 @@
   mapdlg.querySelector('.layers').addEventListener('click', function (e) {
     var b = e.target.closest('[data-layer]'); if (!b) return;
     var k = b.getAttribute('data-layer'); setLayer(k, !show[k]);
-    try { if (window.gtag) gtag('event', 'map_layer', { layer: k === 'r' ? 'restaurants' : 'shops_services', on: show[k] }); } catch (err) {}
+    try { if (window.gtag) gtag('event', 'map_layer', { layer: k === 'r' ? 'eat_drink' : 'shops_services', on: show[k] }); } catch (err) {}
   });
   function select(i, fly) {
     if (nbSel > -1 && i > -1) selectN(-1);
