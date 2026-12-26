@@ -6,6 +6,9 @@
    Code pattern: one word from the business name plus 702 (SLICE702). One code per business. */
 window.M15Perk = (function () {
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  // Turn SAVING on once the privacy policy covers these emails, and add the PERK_EMAILS storage in wrangler.jsonc.
+  // Until then the live site never asks: limited offers show their code like everyday perks. Test links still show the box.
+  var SAVING = false;
   var LIVE = location.hostname === 'lv.menu15.com';
   var MAIL = '<a href="mailto:support@sixcrd.com?subject=Menu15%20email%20opt-out">support@sixcrd.com</a>';
   var NOTE = 'Only Menu15 keeps your email. We never share it with businesses, and we may send you one email a month. Opt out any time at ' + MAIL + '.' +
@@ -27,7 +30,7 @@ window.M15Perk = (function () {
     e.preventDefault();
     var code = f.getAttribute('data-code'), box = f.parentNode;
     // The code always shows, even if saving fails: someone may be standing at the counter
-    if (LIVE) fetch('/api/perk-email', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.elements.email.value, code: code }) }).catch(function () {});
+    if (LIVE && SAVING) fetch('/api/perk-email', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.elements.email.value, code: code }) }).catch(function () {});
     seen[code] = true;
     try { localStorage.setItem(key({ code: code }), '1'); } catch (err) {}
     Array.prototype.forEach.call(document.querySelectorAll('.m15pk .ef'), function (o) { if (o.getAttribute('data-code') === code) o.outerHTML = codeBox(code); });
@@ -53,6 +56,6 @@ window.M15Perk = (function () {
     if (typeof p === 'string') p = { title: p };
     return '<div class="m15pk"><div class="k"><span>' + (p.limited ? 'Limited offer' : 'Everyday perk') + '</span><span>' + esc(p.who || (p.limited ? 'One per person' : 'For everyone')) + '</span></div>' +
       '<strong class="t">' + esc(p.title) + '</strong>' + (p.ends ? '<p><b>Ends ' + day(p.ends) + '.</b></p>' : '') + (p.details ? '<p>' + esc(p.details) + '</p>' : '') +
-      (p.code ? (p.limited && !unlocked(p) ? form(p) : codeBox(p.code)) : '') + '</div>';
+      (p.code ? (p.limited && (SAVING || !LIVE) && !unlocked(p) ? form(p) : codeBox(p.code)) : '') + '</div>';
   };
 })();

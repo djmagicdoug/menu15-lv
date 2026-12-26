@@ -4,8 +4,9 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
-  // Emails for limited offers. Cloudflare creates this storage on the first live deploy; test links have none.
-  "kv_namespaces": [{ "binding": "PERK_EMAILS" }],
+  // Storage for limited-offer emails, off until the privacy policy covers them. To turn it on, uncomment the next
+  // line (Cloudflare creates the storage on the next live deploy) and set SAVING to true in m15-perk.js.
+  // "kv_namespaces": [{ "binding": "PERK_EMAILS" }],
   "previews": {},
   "assets": {
     "directory": "./",

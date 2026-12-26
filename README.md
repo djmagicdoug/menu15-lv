@@ -9,4 +9,4 @@ Real menus from the kitchens around you. Plain HTML site on Cloudflare Pages (no
 - `/perks` every Perks for locals offer on one page
 - Data: `data/restaurants.js` and `data/nearby.js`. Each business needs a `logo` (shown in lists) and a hero photo (shown when its page opens)
 - Look: `m15-look.css` (signs, awnings, lists) and `m15-street.js` (drawn storefronts, door sign, perks cart)
-- Perks: everyday perks show their code; `"limited": true` asks for an email first. Emails are kept in the `PERK_EMAILS` storage on Cloudflare (live site only) and never shared with businesses
+- Perks: everyday perks show their code; `"limited": true` asks for an email first. Saving emails is off until the privacy policy covers it, so the live site shows those codes without asking. See `SAVING` in `m15-perk.js` and the note in `wrangler.jsonc`
