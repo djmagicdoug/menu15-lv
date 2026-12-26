@@ -1,5 +1,6 @@
 /* Menu15 Nearby businesses. Demo data for now.
-   Optional "gallery": up to 10 photo URLs (first 5 become the photo carousel; falls back to "photo").
+   "logo" (square, SVG or PNG) is shown on the outside, in lists and on the map; "photo" is the hero image once a listing is open.
+   Optional "gallery": up to 10 photo URLs (shown on the gallery page; falls back to "photo").
    Optional "menu": sections of [name, price text, description] for a services or price list. */
 window.MENU15_NEARBY = [
  {
@@ -11,6 +12,7 @@ window.MENU15_NEARBY = [
   "category": "Personal Care",
   "area": "Downtown/Arts District",
   "desc": "Fades · Beard Trims · Classic Cuts",
+  "logo": "/img/samples/logos/fade-factory.svg",
   "photo": "https://cmsphoto.ww-cdn.com/superstatic/4251318/art/grande/98716708-68905923.jpg?v=1794803498",
   "lat": 36.1580315,
   "lng": -115.1384961,
@@ -52,6 +54,7 @@ window.MENU15_NEARBY = [
   "category": "Shopping",
   "area": "Downtown/Arts District",
   "desc": "Men's · Women's · Accessories",
+  "logo": "/img/samples/logos/fashion-police.svg",
   "photo": "https://cmsphoto.ww-cdn.com/superstatic/4251318/art/grande/98761410-68946258.jpg?v=1795185268",
   "lat": 36.1607825,
   "lng": -115.1459457,
@@ -95,6 +98,7 @@ window.MENU15_NEARBY = [
   "category": "Pet Services",
   "area": "Henderson/Green Valley",
   "desc": "Grooming · Baths · Nail Trims",
+  "logo": "/img/samples/logos/paws-suds.svg",
   "photo": "https://menucrd-images.sixcrd.com/menucrd/nearby/paws-suds-dog-grooming.jpg",
   "lat": 35.9991123,
   "lng": -115.1063224,
@@ -137,6 +141,7 @@ window.MENU15_NEARBY = [
   "category": "Shopping",
   "area": "Downtown/Arts District",
   "desc": "New Books · Used Books · Local Authors",
+  "logo": "/img/samples/logos/book-store.svg",
   "photo": "https://menucrd-images.sixcrd.com/menucrd/nearby/the-book-store.jpg",
   "lat": 36.1612596,
   "lng": -115.1469737,
@@ -180,6 +185,7 @@ window.MENU15_NEARBY = [
   "category": "Shopping",
   "area": "Southwest",
   "desc": "Fedoras · Western · Custom fitting",
+  "logo": "/img/samples/logos/vegas-vintage-hats.svg",
   "photo": "/img/samples/vegas-vintage-hats.jpg",
   "lat": 36.059,
   "lng": -115.2752,
@@ -220,6 +226,7 @@ window.MENU15_NEARBY = [
   "category": "Personal Care",
   "area": "Southwest",
   "desc": "Cuts · Color · Blowouts",
+  "logo": "/img/samples/logos/glow-up-studio.svg",
   "photo": "/img/samples/glow-up-studio.webp",
   "lat": 36.0546,
   "lng": -115.2822,
@@ -262,6 +269,7 @@ window.MENU15_NEARBY = [
   "category": "Fitness",
   "area": "Southwest",
   "desc": "Strength · Classes · 24/7 members",
+  "logo": "/img/samples/logos/iron-oasis.svg",
   "photo": "/img/samples/iron-oasis-fitness.jpg",
   "lat": 36.0602,
   "lng": -115.2798,
@@ -304,6 +312,7 @@ window.MENU15_NEARBY = [
   "category": "Services",
   "area": "Southwest",
   "desc": "Dry cleaning · Alterations · Same day",
+  "logo": "/img/samples/logos/fresh-press.svg",
   "photo": "/img/samples/fresh-press-cleaners.jpg",
   "lat": 36.0528,
   "lng": -115.2763,
@@ -344,6 +353,7 @@ window.MENU15_NEARBY = [
   "category": "Shopping",
   "area": "Downtown/Arts District",
   "desc": "Candles · Gifts · Workshops",
+  "logo": "/img/samples/logos/ember-oak.svg",
   "photo": "/img/samples/ember-oak-candle-co.jpg",
   "lat": 36.1622,
   "lng": -115.1502,
@@ -384,6 +394,7 @@ window.MENU15_NEARBY = [
   "category": "Pet Services",
   "area": "Henderson/Green Valley",
   "desc": "Pet food · Treats · Self-wash",
+  "logo": "/img/samples/logos/paws-pantry.svg",
   "photo": "/img/samples/paws-pantry.jpg",
   "lat": 36.0122,
   "lng": -115.0968,
@@ -424,6 +435,7 @@ window.MENU15_NEARBY = [
   "category": "Personal Care",
   "area": "Southern Highlands",
   "desc": "Manicures · Pedicures · Gel",
+  "logo": "/img/samples/logos/highlands-nails.svg",
   "photo": "",
   "lat": 35.9989,
   "lng": -115.2041,
@@ -464,6 +476,7 @@ window.MENU15_NEARBY = [
   "category": "Services",
   "area": "Henderson/Green Valley",
   "desc": "Keys · Locks · Car keys",
+  "logo": "/img/samples/logos/valley-key.svg",
   "photo": "",
   "lat": 36.0092,
   "lng": -115.1021,

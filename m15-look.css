@@ -1,0 +1,109 @@
+/* Menu15 street look. Loaded after each page's own styles, on every page. */
+:root{--m-ink:#23303A;--m-sub:#52616B;--m-teal:#176B87;--m-red:#B4442F;--m-navy:#142F50;--m-sky:#CDE9EE;--m-rule:#C9D4DA;--m-h:Montserrat,system-ui,sans-serif;--sign:Montserrat,system-ui,sans-serif;--sw:800}
+body{background:#fff}
+
+/* header logo */
+@media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
+.top img,.m15top img,.brand img{height:70px!important;width:auto!important}
+@media(max-width:720px){.top img,.m15top img,.brand img{height:56px!important}}
+.ft img{width:136px!important;max-width:136px!important;height:auto!important}
+
+/* shop sign with an awning under it: the top of every inside page */
+body .phero,body .hero.signed{--sc:#B4442F;--sd:#9B3A28;display:block;min-height:0;color:#fff;background:linear-gradient(var(--sc),var(--sc)) 0 0/100% calc(100% - 34px) no-repeat}
+body .phero::before,body .hero.signed::before{display:none}
+body .phero::after,body .hero.signed::after,.m15front .awn{content:"";display:block;height:34px;background:repeating-linear-gradient(90deg,var(--sc) 0 30px,#F6EEE2 30px 60px) 0 0/100% 19px no-repeat,radial-gradient(circle at 15px 19px,var(--sd) 14.5px,transparent 15px) 0 0/60px 34px,radial-gradient(circle at 45px 19px,#DCD3C6 14.5px,transparent 15px) 0 0/60px 34px}
+body .phero .wrap,body .phero .pw,body .hero.signed .wrap{box-sizing:border-box;padding-top:22px;padding-bottom:20px}
+body .phero h1,body .hero.signed h1{font:800 clamp(27px,4.6vw,44px)/1.1 var(--m-h);letter-spacing:-.4px;color:#fff;max-width:none;margin:0}
+body .phero .plede,body .hero.signed .lede{margin:6px 0 0;font-size:17px;line-height:1.45;color:#fff;max-width:640px}
+.sign-teal{--sc:#176B87!important;--sd:#135a72!important}
+.sign-green{--sc:#2F5D50!important;--sd:#274d43!important}
+.sign-plum{--sc:#6B4A73!important;--sd:#5a3e61!important}
+.sign-navy{--sc:#142F50!important;--sd:#102743!important}
+
+/* lists: the logo outside, a few dishes or prices, open or closed */
+.m15list{list-style:none;margin:0;padding:8px 0 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:30px 56px}
+.m15item{display:flex;gap:16px;width:100%;padding:0;border:0;background:none;color:var(--m-ink);text-align:left;text-decoration:none;font:16px/1.45 Lato,system-ui,sans-serif;cursor:pointer}
+.m15item .bd2{flex:1;min-width:0;display:block}
+.m15item .hd2{display:flex;align-items:baseline;gap:8px}
+.m15item .hd2 b{font:700 21px/1.15 var(--m-h)}
+.m15item:hover .hd2 b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.m15item .hd2 i{flex:1;min-width:12px;border-bottom:2px dotted #9FB0B9;transform:translateY(-4px)}
+.m15item .tier{font-weight:700;color:var(--m-teal)}
+.m15item .meta{display:block;color:var(--m-sub);font-size:15px;margin-top:2px}
+.m15item .pk{display:block;color:var(--m-red);font-weight:700;font-size:15px;margin-top:4px}
+.m15item .hh2{display:block;color:var(--m-teal);font-weight:700;font-size:15px;margin-top:4px}
+.m15item .txt{display:block;margin-top:4px}
+.m15new{flex:none;align-self:center;background:var(--m-red);color:#fff;font:700 12px/1 var(--m-h);padding:4px 7px;border-radius:4px}
+.lg{flex:none;display:block;width:64px;height:64px;border-radius:50%;object-fit:cover}
+span.lg{border-radius:0}.lg svg{display:block;width:100%;height:100%}
+.m15dish{display:flex;align-items:baseline;gap:8px;margin-top:3px}
+.m15dish i{flex:1;min-width:12px;border-bottom:2px dotted #9FB0B9;transform:translateY(-4px)}
+.m15dish b{white-space:nowrap}
+.m15st{display:flex;align-items:center;gap:8px;margin:5px 0 4px;color:var(--m-teal);font-weight:700;font-size:15px}
+.m15st b{color:#fff;background:var(--m-teal);border-radius:4px;padding:1px 8px;font-size:14px}
+.m15st.off{color:var(--m-red)}.m15st.off b{background:var(--m-red)}
+@media(max-width:480px){.lg{width:52px;height:52px}.m15item{gap:12px}.m15item .hd2 b{font-size:19px}}
+
+/* pill tabs */
+.m15pills{display:flex;gap:8px;list-style:none;margin:0 -16px;padding:4px 16px 12px;overflow-x:auto;scrollbar-width:none}
+.m15pills::-webkit-scrollbar{display:none}
+.m15pills button{position:relative;flex:none;height:44px;border:1px solid var(--m-rule);border-radius:22px;background:#fff;color:var(--m-ink);padding:0 18px;font:700 15px Lato,system-ui,sans-serif;cursor:pointer}
+.m15pills button[aria-pressed=true]{background:var(--m-teal);border-color:var(--m-teal);color:#fff}
+
+/* listing front: hero photo under the awning, logo on it */
+.m15front{position:relative;margin-bottom:44px}
+.m15front .awn{--sc:var(--c);--sd:var(--d);position:relative;z-index:1;margin-inline:-6px}
+.m15front .photo{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-top:-17px;border-radius:0 0 8px 8px;background:#E9EFF2}
+.m15front .zoom{display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in}
+.m15front .badge{position:absolute;left:16px;bottom:-32px;width:100px;height:100px;border-radius:50%;border:4px solid #fff;background:#fff;object-fit:cover}
+.m15front.drawn{max-width:260px;margin:0 auto 20px}
+.m15front.drawn svg{display:block;width:100%;height:auto;overflow:visible}
+
+/* the Open/Closed sign on the shop door */
+.m15door{max-width:440px;margin:12px 0 16px;border:1px solid var(--m-rule);border-radius:10px;background:#fff;color:var(--m-ink);font:16px/1.45 Lato,system-ui,sans-serif}
+.m15door summary{position:relative;display:flex;align-items:center;gap:16px;min-height:84px;padding:8px 14px;cursor:pointer;list-style:none}
+.m15door summary::-webkit-details-marker{display:none}
+.m15door summary>svg:first-child{position:absolute;left:14px;top:4px}
+.m15door .board{--b:#176B87;flex:none;width:104px;margin-top:22px;padding:8px 0;text-align:center;border-radius:6px;font:700 21px/1.2 var(--m-h);color:#fff;background:var(--b);box-shadow:inset 0 0 0 3px var(--b),inset 0 0 0 4.5px #ffffffb0}
+.m15door.off .board{--b:#B4442F}
+.m15door .when{display:grid;gap:2px}.m15door .when b{font-size:18px}.m15door .when u{font-size:15px;color:var(--m-teal);font-weight:700}
+.m15door .chev{margin-left:auto;flex:none;color:var(--m-navy);transition:transform .2s}.m15door[open] .chev{transform:rotate(180deg)}
+.m15door dl{display:grid;grid-template-columns:auto 1fr;margin:0;padding:4px 14px 12px}
+.m15door dt,.m15door dd{margin:0;padding:6px 8px}.m15door dt{font-weight:700}.m15door dd{text-align:right}
+.m15door .now{background:#FFF1D2}
+
+/* perk box */
+body .m15pk{background:#fff;border:1.5px dashed var(--m-red);color:var(--m-ink)}
+body .perk-go{background:#fff;border:1.5px dashed var(--m-red);color:var(--m-red)}
+body .m15pk .k{color:var(--m-red)}
+body .m15pk .c{background:#FBF0D8;border-color:#EAD6A8}
+.m15perks{list-style:none;margin:0;padding:24px 0 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 40px}
+.m15perks .who{display:flex;align-items:center;gap:12px;margin-bottom:10px;color:var(--m-ink);font:700 19px/1.2 var(--m-h);text-decoration:none}
+.m15perks .who:hover span:last-child{text-decoration:underline}
+.m15perks .m15pk{margin:0}
+
+/* home street */
+body[data-tab=home] .top{background:var(--m-sky);border:0;backdrop-filter:none}
+.street{position:relative;overflow:hidden;background:var(--m-sky)}
+.street .hills{position:absolute;left:0;bottom:44px;width:100%;height:60%}
+.street .sun{position:absolute;right:max(24px,calc(50% - 520px));top:14px;width:clamp(48px,8vw,90px);aspect-ratio:1;border-radius:50%;background:#FFE3A0}
+.street .wrap{position:relative}
+.street h1{margin:0;padding:8px 90px 36px 0;font:800 clamp(28px,5vw,52px)/1.08 var(--m-h);letter-spacing:-.5px;color:var(--m-navy);text-wrap:balance}
+.shops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;align-items:end;position:relative;z-index:1}
+@media(min-width:760px){.shops{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}}
+.shop{display:block;transition:transform .15s ease-out}.shop:hover{transform:translateY(-4px)}
+.shop svg{display:block;width:100%;height:auto;overflow:visible}
+.road{height:44px;position:relative;background:linear-gradient(#E8E1D6 0 10px,#B9B2A6 10px 14px,#56636C 14px)}
+.road::after{content:"";position:absolute;inset:27px 0 auto;height:4px;background:repeating-linear-gradient(90deg,#F4E9C8 0 26px,transparent 26px 52px)}
+.m15cart{display:block;background:linear-gradient(#F8EBD2 0 calc(100% - 34px),#E2CFA9 0);color:var(--m-ink);text-decoration:none}
+.m15cart .in{max-width:1180px;margin:0 auto;padding:28px 16px 14px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:center;gap:56px}
+.m15cart svg{display:block;width:100%;height:auto}
+.m15cart .tx{display:block}.m15cart .tx>span{display:block;font-size:18px;margin-top:8px}
+.m15cart strong{display:block;font:800 clamp(25px,3.4vw,38px)/1.12 var(--m-h);color:var(--m-navy);text-wrap:balance}
+.m15cart .tx .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:18px;border-radius:8px;background:var(--m-navy);color:#fff;font-weight:700;font-size:16px}
+@media(max-width:700px){.m15cart{background:#F8EBD2}.m15cart .in{grid-template-columns:1fr;gap:14px;justify-items:center;text-align:center;padding:24px 16px 32px}.m15cart svg{max-width:330px}}
+.tipsy{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.shop,.m15door .chev{transition:none}.shop:hover{transform:none}}
+.top .wrap,.m15top .w{padding-top:0!important;padding-bottom:0!important}
+.mini[hidden]{display:none!important}
+header.top{padding-top:0!important;padding-bottom:0!important}
