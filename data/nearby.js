@@ -120,10 +120,7 @@ window.MENU15_NEARBY = [
     "url": "https://example.com/pricing"
    }
   ],
-  "offer": {
-   "title": "$10 Off Your First Full Groom",
-   "details": "New customers receive $10 off their first full-service grooming appointment. Mention Menu15 when booking."
-  },
+  "offer": {"title": "$10 off your first full groom", "details": "Give the code when you book.", "code": "PAWS702", "who": "New customers"},
   "about": "Gentle, full-service dog grooming in Henderson. We offer baths, haircuts, nail trims and teeth brushing, all done by certified groomers.",
   "highlights": [
    "Full-service grooming",
@@ -208,7 +205,7 @@ window.MENU15_NEARBY = [
     "url": "https://instagram.com/"
    }
   ],
-  "offer": "10% off any hat for Menu15 users. Show this page.",
+  "offer": {"title": "10% off any hat", "code": "HATS702"},
   "about": "Felt and straw hats with in-store shaping and fitting.",
   "highlights": [
    "Custom shaping while you wait",
@@ -290,7 +287,7 @@ window.MENU15_NEARBY = [
     "url": "https://instagram.com/"
    }
   ],
-  "offer": "Free day pass for Menu15 users.",
+  "offer": {"title": "Free day pass", "code": "IRON702"},
   "about": "Strength gym with coached classes and open gym hours.",
   "highlights": [
    "Coached small-group classes",

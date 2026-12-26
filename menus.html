@@ -293,6 +293,7 @@
 
 <script src="/data/restaurants.js"></script>
 <script src="/data/nearby.js"></script>
+<script src="/m15-perk.js"></script>
 <script>
 (function () {
   var R = (window.MENU15_RESTAURANTS || []).slice();
@@ -461,7 +462,7 @@
       '<h2 id="lst-name">' + esc(r.name) + '</h2>' +
       hoursBlock(r) +
       (r.happy ? '<div class="happy"><strong><span aria-hidden="true">&#127865;</span> Happy Hour:</strong> ' + esc(r.happy) + '</div>' : '') +
-      (r.perk ? '<div class="perk"><strong>Menu15 perk:</strong> ' + esc(r.perk) + '</div>' : '') +
+      M15Perk(r.perk) +
       menuBlock(r) +
       (r.menu ? '<div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>' : '') +
       (r.cross ? '<div class="cross">' + esc(r.cross) + '</div>' : '<div class="cross">' + esc(r.address) + '</div>') +

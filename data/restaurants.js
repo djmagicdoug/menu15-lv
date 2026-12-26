@@ -24,7 +24,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "11:00-22:00"
   },
   "happy": "Mon to Fri, 3 to 6 PM",
-  "perk": "Free cannoli with any entrée, Monday to Wednesday. Mention Menu15.",
+  "perk": {"title": "Free cannoli with any entrée", "details": "Monday to Wednesday.", "code": "LOCAL702"},
   "about": "A neighborhood kitchen serving handmade pasta, wood-fired favorites, and comforting classics. Join us for a casual dinner, takeout on busy nights, or a relaxed evening on our dog-friendly patio.",
   "website": "https://example.com/menu",
   "buttons": [
@@ -508,7 +508,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "08:00-14:00"
   },
   "happy": "",
-  "perk": "Free cookie with any coffee before 10 AM. Mention Menu15.",
+  "perk": {"title": "Free cookie with any coffee", "details": "Before 10 AM.", "code": "GOLDEN702"},
   "about": "Layer cakes, tarts, and fresh pastries made every morning.",
   "website": "https://example.com/",
   "buttons": [
@@ -540,7 +540,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "08:00-14:00"
   },
   "happy": "",
-  "perk": "Second latte half off, weekday mornings.",
+  "perk": {"title": "Second latte half off", "details": "Weekday mornings.", "code": "SUNNY702"},
   "about": "Espresso drinks, drip coffee, and pastries in a sunny corner shop.",
   "website": "https://example.com/",
   "buttons": [
@@ -572,7 +572,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "11:00-21:00"
   },
   "happy": "Every day, 3 to 5 PM",
-  "perk": "Free garlic knots with any large pizza.",
+  "perk": {"title": "Free garlic knots with any large pizza", "code": "SLICE702"},
   "about": "New York style pies by the slice or whole.",
   "website": "https://example.com/",
   "buttons": [
@@ -604,7 +604,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "11:00-21:00"
   },
   "happy": "Monday to Friday, 4 to 6 PM",
-  "perk": "Chips and salsa on the house with two tacos.",
+  "perk": {"title": "Chips and salsa on the house with two tacos", "code": "LUNA702"},
   "about": "Street tacos, aguas frescas, and late-night bites downtown.",
   "website": "https://example.com/",
   "buttons": [
@@ -636,7 +636,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "08:00-14:00"
   },
   "happy": "",
-  "perk": "Free wellness shot with any bowl.",
+  "perk": {"title": "Free wellness shot with any bowl", "code": "DESERT702"},
   "about": "Cold-pressed juices, smoothie bowls, and light lunches.",
   "website": "https://example.com/",
   "buttons": [
@@ -668,7 +668,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "11:00-21:00"
   },
   "happy": "Sunday to Thursday, 9 to 11 PM",
-  "perk": "Free dumplings with two entrees.",
+  "perk": {"title": "Free dumplings with two entrees", "code": "DRAGON702"},
   "about": "Hand-pulled noodles and soup dumplings, open late.",
   "website": "https://example.com/",
   "buttons": [

@@ -179,6 +179,7 @@
 
 <script src="/data/restaurants.js"></script>
 <script src="/data/nearby.js"></script>
+<script src="/m15-perk.js"></script>
 <script>
 (function () {
   var N = (window.MENU15_NEARBY || []).slice(), R = window.MENU15_RESTAURANTS || [];
@@ -240,12 +241,12 @@
   function cardA(b, i) {
     var st = status(b);
     return '<li><button type="button" class="bc" data-n="' + i + '" style="' + vars(b) + '">' +
-      (b.joined && Date.parse(b.joined) >= Date.now() - 30 * 864e5 ? '<span class="newflag">New</span>' : (b.offer ? '<span class="offerflag">Offer</span>' : '')) +
+      (b.joined && Date.parse(b.joined) >= Date.now() - 30 * 864e5 ? '<span class="newflag">New</span>' : (b.offer ? '<span class="offerflag">Perk</span>' : '')) +
       '<span class="row1"><span class="av" aria-hidden="true"' + (b.photo ? ' style="background-image:url(\'' + esc(b.photo) + '\')"' : '') + '>' + (b.photo ? '' : ic(b.category, 24)) + '</span>' +
       '<span><span class="cat2">' + esc(b.category) + '</span><span class="nm" style="display:block">' + esc(b.name) + '</span></span></span>' +
       '<span class="ds">' + esc(b.desc) + (b.menu && b.menu.length ? '<span class="svcflag">Price list</span>' : '') + '</span>' +
       '<span class="ft"><span class="' + (st.on ? 'on' : 'off') + '">' + st.short + '</span>' + (b.d != null ? '<span class="mi">' + mi(b.d) + '</span>' : '<span class="mi">' + esc(b.area) + '</span>') + '</span>' +
-      (b.offer ? '<span class="sr">. Has a Menu15 offer</span>' : '') + '</button></li>';
+      (b.offer ? '<span class="sr">. Has a perk</span>' : '') + '</button></li>';
   }
   function rowB(b, i) {
     var st = status(b);
@@ -253,7 +254,7 @@
       '<span class="th" aria-hidden="true"' + (b.photo ? ' style="background-image:url(\'' + esc(b.photo) + '\')"' : '') + '>' + (b.photo ? '' : ic(b.category, 28)) + '</span>' +
       '<span class="tx"><span class="nm">' + esc(b.name) + '</span><span class="ds">' + esc(b.category) + ', ' + esc(b.desc) + '</span>' +
       '<span class="ft"><span class="' + (st.on ? 'on' : 'off') + '">' + st.short + '</span>' + (b.d != null ? '<span class="mi">' + mi(b.d) + '</span>' : '<span class="mi">' + esc(b.area) + '</span>') +
-      (b.offer ? '<span class="of">Menu15 offer</span>' : '') + '</span></span>' +
+      (b.offer ? '<span class="of">Perk</span>' : '') + '</span></span>' +
       '<svg class="cv" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button></li>';
   }
   function render() {
@@ -297,7 +298,6 @@
       }).join('') +
       (b.updated ? '<p class="supd">Prices updated ' + new Date(b.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '. Confirm with the business.</p>' : '') + '</section>';
   }
-  function offerText(o) { return typeof o === 'string' ? o : [o.title, o.details].filter(Boolean).join('. '); }
   function openBiz(i, from) {
     var b = N[i], st = status(b), today = vegas().day, a = anchorPt();
     opener = from || document.activeElement;
@@ -308,7 +308,7 @@
       '<details class="hrs"><summary><span class="dot ' + (st.on ? 'on' : 'off') + '" aria-hidden="true"></span>' + esc(st.long) +
         '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg><span class="sr">. Show all hours</span></summary><ul class="week">' +
         ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) { return '<li' + (d === today ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(b.hours[d])) + '</span></li>'; }).join('') + '</ul></details>' +
-      (b.offer ? '<div class="offer"><b>Menu15 offer:</b> ' + esc(offerText(b.offer)) + '</div>' : '') +
+      M15Perk(b.offer) +
       (a && b.lat != null ? '<p class="near">' + (state.where === 'me' ? mi(miles(a, b)) + ' from you' : mi(miles(a, b)) + ' from ' + esc(a.name)) + '</p>' : '') +
       svcMenu(b) +
       (b.about ? '<p class="about">' + esc(b.about) + '</p>' : '') +

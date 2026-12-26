@@ -102,8 +102,10 @@
   .hh{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:12px 14px;margin-bottom:12px}
   .hh b{display:block;font-family:var(--H);color:var(--teal);font-size:14px}
   .hh .today{display:inline-block;margin-left:6px;font:800 10.5px var(--H);letter-spacing:.06em;text-transform:uppercase;background:#e3f2ea;color:#24703f;padding:2px 6px;border-radius:3px;vertical-align:1px}
-  .perk{background:#fff4e5;border:1px dashed #e0a526;border-radius:10px;padding:12px 14px;font-size:14.5px;margin-bottom:12px}
-  .perk b{color:#8a5a00}
+  .perk-go{display:none;width:100%;min-height:48px;margin-bottom:12px;padding:0 14px;text-align:left;background:#fff4e5;border:1px dashed #e0a526;border-radius:10px;color:#8a5a00;font:700 14.5px var(--H);cursor:pointer}
+  .perk-bot{scroll-margin-top:100px}
+  .perk-bot:focus{outline:none}
+  @media(max-width:920px){.perk-go{display:block}}
 
   /* menu */
   .mtitle{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 6px}
@@ -186,6 +188,7 @@
 
 <script src="/data/restaurants.js"></script>
 <script src="/data/nearby.js"></script>
+<script src="/m15-perk.js"></script>
 <script>
 (function () {
   var R = window.MENU15_RESTAURANTS || [];
@@ -351,11 +354,11 @@
           ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) { return '<li' + (d === v.day ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(r.hours && r.hours[d])) + '</span></li>'; }).join('') +
         '</ul></details>' +
         (r.happy ? '<div class="hh"><span aria-hidden="true" style="font-size:20px">&#127865;</span><div><b>Happy hour' + (hhToday() ? '<span class="today">Today</span>' : '') + '</b>' + esc(r.happy) + '</div></div>' : '') +
-        (r.perk ? '<div class="perk perk-top"><b>Menu15 perk:</b> ' + esc(r.perk) + '</div>' : '') +
+        (r.perk ? '<div class="perk-top">' + M15Perk(r.perk) + '</div><button type="button" class="perk-go" id="perkgo">See the perk for locals</button>' : '') +
       '</div>' +
       '<section class="menu" aria-labelledby="menu-h">' + menuHtml + '</section>' +
       '<div class="s2">' +
-        (r.perk ? '<div class="perk perk-bot"><b>Menu15 perk:</b> ' + esc(r.perk) + '</div>' : '') +
+        (r.perk ? '<div class="perk-bot" id="perk" tabindex="-1">' + M15Perk(r.perk) + '</div>' : '') +
         (btns ? '<div class="btns">' + btns + '</div>' : '') +
         '<a class="btn wide plans" href="' + esc(plans) + '">Make Plans</a>' +
         '<a class="btn wide plans" href="/tip">Get <span class="tipcap">Tip</span>sy</a>' +
@@ -393,6 +396,15 @@
     var d = { title: r.name + ' menu', text: r.name + ' menu on Menu15', url: location.href };
     if (navigator.share) navigator.share(d).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText(d.url).then(function () { document.getElementById('share').lastChild.textContent = 'Link copied'; });
+  });
+})();
+</script>
+<script>
+(function () {
+  var b = document.getElementById('perkgo'), t = document.getElementById('perk'); if (!b || !t) return;
+  b.addEventListener('click', function () {
+    var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }); t.focus({ preventScroll: true });
   });
 })();
 </script>
