@@ -1,5 +1,12 @@
 /* Menu15 street look, shared by every page: drawn storefronts, the perk cart, business logos,
    opening hours in Las Vegas time and the Open/Closed door sign. Nothing here fetches data. */
+// Hide limited offers once their last day has passed in Las Vegas
+{
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const over = p => p && p.ends && p.ends < today;
+  (window.MENU15_RESTAURANTS || []).forEach(r => { if (over(r.perk)) r.perk = null; });
+  (window.MENU15_NEARBY || []).forEach(b => { if (over(b.offer)) b.offer = null; });
+}
 window.M15Street = (() => {
 const RED = '#C8553D', TEAL = '#1F7A8C', GREEN = '#2F5D50', PLUM = '#6B4A73', NAVY = '#142F50', GOLD = '#E9B44C', INK = '#23303A';
 const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');

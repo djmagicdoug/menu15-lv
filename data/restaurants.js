@@ -25,7 +25,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "11:00-22:00"
   },
   "happy": "Mon to Fri, 3 to 6 PM",
-  "perk": {"title": "Free cannoli with any entrée", "details": "Monday to Wednesday.", "code": "LOCAL702", "email": true},
+  "perk": {"title": "Free cannoli with any entrée", "details": "Monday to Wednesday.", "code": "LOCAL702"},
   "about": "A neighborhood kitchen serving handmade pasta, wood-fired favorites, and comforting classics. Join us for a casual dinner, takeout on busy nights, or a relaxed evening on our dog-friendly patio.",
   "website": "https://example.com/menu",
   "buttons": [
@@ -612,7 +612,7 @@ window.MENU15_RESTAURANTS = [
    "sun": "11:00-21:00"
   },
   "happy": "Monday to Friday, 4 to 6 PM",
-  "perk": {"title": "Chips and salsa on the house with two tacos", "code": "LUNA702", "email": true},
+  "perk": {"title": "Chips and salsa on the house with two tacos", "code": "LUNA702", "limited": true, "ends": "2027-01-31"},
   "about": "Street tacos, aguas frescas, and late-night bites downtown.",
   "website": "https://example.com/",
   "buttons": [

@@ -124,7 +124,7 @@ window.MENU15_NEARBY = [
     "url": "https://example.com/pricing"
    }
   ],
-  "offer": {"title": "$10 off your first full groom", "details": "Give the code when you book.", "code": "PAWS702", "email": true, "who": "New customers"},
+  "offer": {"title": "$10 off your first full groom", "details": "Give the code when you book.", "code": "PAWS702", "limited": true, "who": "New customers"},
   "about": "Gentle, full-service dog grooming in Henderson. We offer baths, haircuts, nail trims and teeth brushing, all done by certified groomers.",
   "highlights": [
    "Full-service grooming",
@@ -295,7 +295,7 @@ window.MENU15_NEARBY = [
     "url": "https://instagram.com/"
    }
   ],
-  "offer": {"title": "Free day pass", "code": "IRON702"},
+  "offer": {"title": "Free day pass", "code": "IRON702", "limited": true},
   "about": "Strength gym with coached classes and open gym hours.",
   "highlights": [
    "Coached small-group classes",

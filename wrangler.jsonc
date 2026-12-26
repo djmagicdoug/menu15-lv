@@ -4,12 +4,14 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
+  // Emails for limited offers. Cloudflare creates this storage on the first live deploy; test links have none.
+  "kv_namespaces": [{ "binding": "PERK_EMAILS" }],
   "previews": {},
   "assets": {
     "directory": "./",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/r/*", "/gallery/*"]
+    "run_worker_first": ["/r/*", "/gallery/*", "/api/*"]
   }
 }

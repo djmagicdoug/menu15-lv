@@ -1,15 +1,19 @@
 /* Menu15 everyday perk box, shared by restaurant pages, the menu pop-up and Nearby.
    A perk or offer is { title, details, code, who }. Plain text still works and shows without a code.
-   Add "email": true to ask for an email before the code shows; leave it out to keep the perk open.
-   The email is not saved or sent anywhere yet. When Menu15 has a place for it, send it in the submit handler
-   below and change NOTE to say who gets it.
+   Everyday perks show their code straight away. For a one-time or limited offer add "limited": true, and the code
+   shows after an email. Optional "ends": "2027-01-31" shows the last day; after it the offer is hidden (m15-street.js).
+   Emails go to Menu15 only (worker.js, /api/perk-email), never to the business, and only on the live site.
    Code pattern: one word from the business name plus 702 (SLICE702). One code per business. */
 window.M15Perk = (function () {
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
-  var NOTE = 'Test version: your email isn\u2019t saved or sent.';
+  var LIVE = location.hostname === 'lv.menu15.com';
+  var MAIL = '<a href="mailto:support@sixcrd.com?subject=Menu15%20email%20opt-out">support@sixcrd.com</a>';
+  var NOTE = 'Only Menu15 keeps your email. We never share it with businesses, and we may send you one email a month. Opt out any time at ' + MAIL + '.' +
+    (LIVE ? '' : ' <b>Test site: nothing is saved.</b>');
   var n = 0, seen = {};
   function key(p) { return 'm15perk:' + p.code; }
   function unlocked(p) { if (seen[p.code]) return true; try { return localStorage.getItem(key(p)) === '1'; } catch (e) { return false; } }
+  function day(d) { return new Date(d + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric' }); }
   function codeBox(code) { return '<div class="c" tabindex="-1"><span>Give this code</span><b>' + esc(code) + '</b></div>'; }
   function form(p) {
     var id = 'm15pk-' + (++n);
@@ -22,6 +26,8 @@ window.M15Perk = (function () {
     var f = e.target.closest && e.target.closest('.m15pk .ef'); if (!f) return;
     e.preventDefault();
     var code = f.getAttribute('data-code'), box = f.parentNode;
+    // The code always shows, even if saving fails: someone may be standing at the counter
+    if (LIVE) fetch('/api/perk-email', { method: 'POST', keepalive: true, headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email: f.elements.email.value, code: code }) }).catch(function () {});
     seen[code] = true;
     try { localStorage.setItem(key({ code: code }), '1'); } catch (err) {}
     Array.prototype.forEach.call(document.querySelectorAll('.m15pk .ef'), function (o) { if (o.getAttribute('data-code') === code) o.outerHTML = codeBox(code); });
@@ -40,13 +46,13 @@ window.M15Perk = (function () {
     '.m15pk .ef input{flex:1 1 170px;min-width:0;height:46px;box-sizing:border-box;padding:0 12px;border:1.5px solid #7D8D97;border-radius:8px;background:#fff;color:#1E2930;font:16px Lato,system-ui,sans-serif}' +
     '.m15pk .ef button{flex:0 0 auto;height:46px;padding:0 16px;border:0;border-radius:8px;background:#17365D;color:#fff;font:700 14.5px Montserrat,system-ui,sans-serif;cursor:pointer}' +
     '.m15pk .ef input:focus-visible,.m15pk .ef button:focus-visible{outline:3px solid #176B87;outline-offset:2px}' +
-    '.m15pk .ef small{display:block;margin-top:7px;font-size:13px;color:#566570}';
+    '.m15pk .ef small{display:block;margin-top:7px;font-size:13px;line-height:1.45;color:#566570}.m15pk .ef small a{color:#176B87}';
   document.head.appendChild(st);
   return function (p) {
     if (!p) return '';
     if (typeof p === 'string') p = { title: p };
-    return '<div class="m15pk"><div class="k"><span>Everyday perk</span><span>' + esc(p.who || 'For everyone') + '</span></div>' +
-      '<strong class="t">' + esc(p.title) + '</strong>' + (p.details ? '<p>' + esc(p.details) + '</p>' : '') +
-      (p.code ? (p.email && !unlocked(p) ? form(p) : codeBox(p.code)) : '') + '</div>';
+    return '<div class="m15pk"><div class="k"><span>' + (p.limited ? 'Limited offer' : 'Everyday perk') + '</span><span>' + esc(p.who || (p.limited ? 'One per person' : 'For everyone')) + '</span></div>' +
+      '<strong class="t">' + esc(p.title) + '</strong>' + (p.ends ? '<p><b>Ends ' + day(p.ends) + '.</b></p>' : '') + (p.details ? '<p>' + esc(p.details) + '</p>' : '') +
+      (p.code ? (p.limited && !unlocked(p) ? form(p) : codeBox(p.code)) : '') + '</div>';
   };
 })();
