@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Perks for locals | Menu15 Las Vegas</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Little extras from restaurants, shops and services around Las Vegas. Show the code and enjoy.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Menu15 Las Vegas">
+<meta property="og:title" content="Perks for locals">
+<meta property="og:description" content="Little extras from restaurants, shops and services around Las Vegas. Show the code and enjoy.">
+<meta property="og:image" content="https://lv.menu15.com/img/og-menu15.jpg">
+<meta name="theme-color" content="#176B87">
+<link rel="icon" href="/img/icon-192.png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JETN2H1LY2"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JETN2H1LY2',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#1E2930;--sub:#566570;--line:#D5DFE5;--soft:#E9EFF2;--bg:#F7F9FA;--teal:#176B87;--coral:#C25440;--H:Montserrat,system-ui,sans-serif;--F:Montserrat,system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.6 Lato,system-ui,sans-serif}
+  button,input{font:inherit}
+  button{cursor:pointer}
+  a{color:inherit}
+  [hidden]{display:none!important}
+  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .top .wrap{display:flex;align-items:center;height:96px;gap:14px}
+  .top img{display:block;height:78px;width:auto}@media(max-width:720px){.top img{height:60px}}
+  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:var(--ink);text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
+  .tnav a[aria-current="page"]{color:var(--teal)}
+  @media(max-width:720px){.tnav{display:none}}
+  .ft{border-top:1px solid var(--line);background:#fff;padding:28px 0;text-align:center;color:var(--sub);font-size:14px}
+  .ft p{margin:10px 0 0}
+</style>
+<link rel="stylesheet" href="/m15-look.css">
+</head>
+<body data-tab="perks">
+<header class="top"><div class="wrap">
+  <a href="/"><img src="/img/menu15-awning.svg" alt="Menu15 home" width="148" height="70"></a>
+  <nav class="tnav" aria-label="Main"><a href="/menus">Menus</a><a href="/nearby">Nearby</a><a href="/community">Community</a><a href="/menus?map=all">Map</a></nav>
+</div></header>
+<section class="phero" aria-labelledby="pk-h1">
+  <div class="wrap">
+    <h1 id="pk-h1">Perks for locals</h1>
+    <p class="plede">Little extras from businesses around town. Give the code when you order or visit.</p>
+  </div>
+</section>
+<main class="wrap" id="main">
+  <ul class="m15perks" id="perks"></ul>
+</main>
+<footer class="ft"><div class="wrap"><img src="/img/menu15-awning.svg" alt="Menu15, Discover Local" width="136" height="64"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV</p></div></footer>
+<script src="/data/restaurants.js"></script>
+<script src="/data/nearby.js"></script>
+<script src="/m15-perk.js"></script>
+<script src="/m15-street.js"></script>
+<script>
+(function () {
+  var S = window.M15Street, list = S.perks();
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  document.getElementById('perks').innerHTML = list.length ? list.map(function (x) {
+    return '<li><a class="who" href="' + x.to + '">' + S.badge(x.b) + '<span>' + esc(x.b.name) + '</span></a>' + M15Perk(x.perk) + '</li>';
+  }).join('') : '<li>No perks right now. Check back soon.</li>';
+})();
+</script>
+<script src="/m15-shell.js"></script>
+<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+</body>
+</html>

@@ -26,7 +26,7 @@ window.M15Loc = (function () {
    Set <body data-tab="menus|nearby|community|map|more"> to highlight the current tab. */
 (function () {
   var cur = document.body.getAttribute('data-tab') || '';
-  if (cur === 'plans' || cur === 'about' || cur === 'tip' || cur === 'map') cur = 'more';
+  if (cur === 'plans' || cur === 'about' || cur === 'tip' || cur === 'map' || cur === 'perks') cur = 'more';
   var I = {
     home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
     menus: '<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/>',
@@ -37,6 +37,7 @@ window.M15Loc = (function () {
   };
   var MORE = [
     ['Map', '/menus?map=all', 'Restaurants, shops and services on one map'],
+    ['Perks for locals', '/perks', 'Little extras from businesses around town'],
     ['Make Plans', '/plans', 'Pick a spot and share it with the group'],
     ['Get Tipsy', '/tip', 'Work out the tip for one or the whole table'],
     ['Gallery', '/gallery', 'Photos from local restaurants'],
@@ -49,7 +50,7 @@ window.M15Loc = (function () {
   ];
   var T = [['home', 'Home', '/'], ['menus', 'Menus', '/menus'], ['nearby', 'Nearby', '/nearby'], ['community', 'Community', '/community'], ['more', 'More', '#']];
   function svg(k, w) { return '<svg aria-hidden="true" focusable="false" width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</svg>'; }
-  function esc(s) { s = String(s); return s === 'Get Tipsy' ? 'Get <span class="tipcap">Tip</span>sy' : s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function esc(s) { s = String(s); return s === 'Get Tipsy' ? '<span class="tipsy">Get <span class="tipcap">Tip</span>sy</span>' : s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var F = 'Montserrat,system-ui,sans-serif';
   var css =
     '.m15tabs{display:none}@media(max-width:720px){.m15tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid #D5DFE5;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(30,41,48,.06)}' +
@@ -72,14 +73,14 @@ window.M15Loc = (function () {
     '.m15sheet h2{margin:0;font:800 17px ' + F + ';color:#1E2930}' +
     '.m15sheet .x{border:0;background:#E9EFF2;border-radius:999px;width:36px;height:36px;font:700 18px ' + F + ';color:#1E2930;cursor:pointer}' +
     '.m15menu a[aria-current="page"],.m15sheet a[aria-current="page"]{background:#E9EFF2}' +
-    '.tipcap{text-transform:uppercase}.m15flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:14px 0 4px;font:700 13px ' + F + '}.m15flinks a{color:#176B87;text-decoration:none}.m15flinks a:hover{text-decoration:underline}.m15flinks>span{color:#B8C4CC}';
+    '.tipcap{text-transform:uppercase}.tipsy{white-space:nowrap}.m15flinks{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px;margin:14px 0 4px;font:700 13px ' + F + '}.m15flinks a{color:#176B87;text-decoration:none}.m15flinks a:hover{text-decoration:underline}.m15flinks>span{color:#B8C4CC}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var here = location.pathname.replace(/\.html$/, '');
   function links() {
     return MORE.map(function (m, n) {
       var on = m[1] === here;
-      return (n === 3 ? '<hr>' : '') + '<a href="' + m[1] + '"' + (on ? ' aria-current="page"' : '') + '><b>' + esc(m[0]) + '</b><small>' + esc(m[2]) + '</small></a>';
+      return (n === 4 ? '<hr>' : '') + '<a href="' + m[1] + '"' + (on ? ' aria-current="page"' : '') + '><b>' + esc(m[0]) + '</b><small>' + esc(m[2]) + '</small></a>';
     }).join('');
   }
 
@@ -106,7 +107,7 @@ window.M15Loc = (function () {
   var ft = document.querySelector('footer');
   if (ft && !ft.querySelector('.m15flinks')) {
     var fl = document.createElement('nav'); fl.className = 'm15flinks'; fl.setAttribute('aria-label', 'More from Menu15');
-    fl.innerHTML = [['Make Plans', '/plans'], ['Get Tipsy', '/tip'], ['Gallery', '/gallery'], ['About', '/about'], ['List your restaurant', '/about#restaurants'], ['Contact', '/about#contact']].map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('<span aria-hidden="true">&middot;</span>');
+    fl.innerHTML = [['Perks for locals', '/perks'], ['Make Plans', '/plans'], ['Get Tipsy', '/tip'], ['Gallery', '/gallery'], ['About', '/about'], ['List your restaurant', '/about#restaurants'], ['Contact', '/about#contact']].map(function (l) { return '<a href="' + l[1] + '">' + esc(l[0]) + '</a>'; }).join('<span aria-hidden="true">&middot;</span>');
     var inner = ft.querySelector('.wrap') || ft;
     inner.insertBefore(fl, inner.firstChild ? inner.firstChild.nextSibling : null);
   }
@@ -127,6 +128,7 @@ window.M15Loc = (function () {
     if (/google\.[a-z.]+\/maps|maps\.apple|maps\.google|\/dir\//i.test(h)) return ev('directions_click', p);
     if (/^\/r\//.test(h)) { p.target = h.slice(3); return ev('restaurant_open', p); }
     if (/^\/plans/.test(h)) return ev('plans_click', p);
+    if (/^\/perks/.test(h)) return ev('perks_click', p);
     if (/^\/tip/.test(h)) return ev('tip_click', p);
     if (/^\/about/.test(h)) return ev('about_click', p);
     if (/^\/nearby\?/.test(h)) return ev('nearby_click', p);

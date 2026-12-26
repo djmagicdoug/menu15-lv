@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Menu15 Las Vegas">
 <meta property="og:title" content="Menu15 Las Vegas">
 <meta property="og:description" content="Your local guide to Las Vegas: real restaurant menus, nearby shops and services, community stories and easy plans.">
-<meta property="og:image" content="/img/og-menu15.jpg">
+<meta property="og:image" content="https://lv.menu15.com/img/og-menu15.jpg">
 <meta name="theme-color" content="#176B87">
 <link rel="icon" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -46,21 +46,8 @@
   .plede{margin:12px 0 0;font-size:17px;color:#efe6dd;max-width:600px}
   @media(max-width:720px){.phero{min-height:260px}}
 
-  main.home{padding:22px 16px 40px;max-width:1180px;margin:0 auto}
-  .intro{text-align:center;max-width:640px;margin:6px auto 22px}
-  .intro h1{font:700 clamp(28px,4.4vw,42px)/1.12 var(--F);margin:0 0 8px;letter-spacing:-.5px}
-  .intro p{margin:0;color:var(--sub);font-size:16.5px}
-  .tiles{display:grid;grid-template-columns:1fr;gap:12px;list-style:none;margin:0;padding:0}
-  @media(min-width:760px){.tiles{grid-template-columns:1fr 1fr;gap:16px}}
-  .tile{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;min-height:190px;border-radius:16px;overflow:hidden;text-decoration:none;color:#fff;background:#2a2622 center/cover no-repeat;isolation:isolate;box-shadow:0 6px 18px rgba(30,41,48,.12)}
-  @media(min-width:760px){.tile{min-height:280px}}
-  .tile::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(15,20,24,.35),rgba(15,20,24,.55));transition:background .2s}
-  .tile:hover::before,.tile:focus-visible::before{background:linear-gradient(180deg,rgba(15,20,24,.25),rgba(15,20,24,.45))}
-  .tile b{display:block;font:700 clamp(30px,4vw,40px)/1.05 var(--F);letter-spacing:-.4px}
-  .tile span{display:block;margin-top:6px;font:700 13.5px var(--H);letter-spacing:1.2px;text-transform:uppercase;color:#f2ece6}
-  .tile small{display:block;margin:10px auto 0;max-width:330px;font:15px/1.45 Lato,system-ui,sans-serif;color:#ece5de}
-  @media(max-width:759px){.tile small{display:none}}
-  .extras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px 0 0}
+  .home{padding:28px 16px 40px;max-width:1180px;margin:0 auto}
+  .extras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
   .extras a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;text-decoration:none;color:var(--ink);font:700 14px var(--H)}
   .extras a svg{width:18px;height:18px;color:var(--teal)}
   .tipcap{text-transform:uppercase}
@@ -68,9 +55,9 @@
   .newrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;list-style:none;margin:0}
   .newrow li{flex:0 0 170px;scroll-snap-align:start}
   .newrow a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
-  .newrow .ph{display:block;aspect-ratio:4/3;background:#E9EFF2 center/cover no-repeat}
-  .newrow b{display:block;font:700 14.5px/1.25 var(--H);padding:9px 10px 2px}
-  .newrow span.k{display:block;font-size:12.5px;color:var(--sub);padding:0 10px 10px}
+  .newrow .lg{width:84px;height:84px;margin:14px auto 4px}
+  .newrow b{display:block;font:700 14.5px/1.25 var(--H);padding:9px 10px 2px;text-align:center}
+  .newrow span.k{display:block;font-size:12.5px;color:var(--sub);padding:0 10px 12px;text-align:center}
   .alerts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 0;background:#fff;border:1px solid var(--line);border-left:4px solid #176B87;border-radius:12px;padding:16px 18px;scroll-margin-top:90px}
   .alerts-ico{color:#176B87;flex:0 0 auto}
   .alerts-txt{flex:1 1 240px}
@@ -84,27 +71,29 @@
   .ft img{width:130px;height:auto}
   .ft p{margin:10px 0 0}
 </style>
+<link rel="stylesheet" href="/m15-look.css">
 </head>
 <body data-tab="home">
 <header class="top"><div class="wrap">
-  <a href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="135" height="78"></a>
+  <a href="/"><img src="/img/menu15-awning.svg" alt="Menu15 home" width="148" height="70"></a>
   <nav class="tnav" aria-label="Main"><a href="/menus">Menus</a><a href="/nearby">Nearby</a><a href="/community">Community</a><a href="/menus?map=all">Map</a></nav>
 </div></header>
 
-<main class="home" id="main">
-  <div class="intro">
-    <h1>Discover local Las Vegas</h1>
-    <p>Real menus, local shops and services, and the people who make your neighborhood feel like home.</p>
+<main id="main">
+<section class="street">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <h1>Business and community</h1>
+    <p class="sub1">Real menus, local shops and services, and the people who make your neighborhood feel like home.</p>
+    <div id="shops"><ul class="shops"><li><a href="/menus">Local menus</a></li><li><a href="/nearby">Nearby</a></li><li><a href="/community">Community</a></li><li><a href="/plans">Make Plans</a></li></ul></div>
   </div>
-  <ul class="tiles">
-    <li><a class="tile" href="/menus" style="background-image:url('https://images.sixcrd.com/images/bbq-pulled-pork.jpg')"><div><b>Local menus</b><span>Discover new <span aria-hidden="true" style="display:inline;margin:0;letter-spacing:0">&middot;</span> save favorites</span><small>Full menus, hours and happy hour from the kitchens around you.</small></div></a></li>
-    <li><a class="tile" href="/nearby" style="background-image:url('/img/nearby-hero.jpg')"><div><b>Nearby</b><span>Shops <span aria-hidden="true" style="display:inline;margin:0;letter-spacing:0">&middot;</span> services <span aria-hidden="true" style="display:inline;margin:0;letter-spacing:0">&middot;</span> local businesses</span><small>Local shops and services where you live and work.</small></div></a></li>
-    <li><a class="tile" href="/community" style="background-image:url('/img/community-hero.jpg')"><div><b>Community</b><span>Join the conversation</span><small>Meet the team behind local spots, book picks and stories, pets and home recipes.</small></div></a></li>
-    <li><a class="tile" href="/plans" style="background-image:url('/img/plans-hero.jpg')"><div><b>Make Plans</b><span>Pick a spot <span aria-hidden="true" style="display:inline;margin:0;letter-spacing:0">&middot;</span> share it</span><small>Choose where to go, then send the plan to the group in one tap.</small></div></a></li>
-  </ul>
+  <div class="road" aria-hidden="true"></div>
+</section>
+<div id="cart"></div>
+<div class="home">
   <div class="extras">
     <a href="/menus?map=all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>View the map</a>
-    <a href="/tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h8"/></svg>Get <span class="tipcap">Tip</span>sy</a>
+    <a href="/tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h8"/></svg><span class="tipsy">Get <span class="tipcap">Tip</span>sy</span></a>
   </div>
   <section class="newsec" id="newsec" hidden aria-labelledby="new-h"><h2 id="new-h">New on Menu15 <i aria-hidden="true">New</i></h2><ul class="newrow" id="newrow"></ul></section>
   <section class="alerts" id="alerts" aria-labelledby="alerts-title" hidden>
@@ -113,20 +102,30 @@
     <button type="button" class="alerts-btn" id="alerts-btn">Turn on alerts</button>
   </section>
   <p class="biz">Own a local business? <a href="/about#restaurants">See how to get listed</a>.</p>
+</div>
 </main>
 
-<footer class="ft"><div class="wrap"><img src="/img/menu15-logo.svg" alt="Menu15, Discover Local" width="130" height="75"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV <span aria-hidden="true">&middot;</span> <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
+<footer class="ft"><div class="wrap"><img src="/img/menu15-awning.svg" alt="Menu15, Discover Local" width="136" height="64"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV <span aria-hidden="true">&middot;</span> <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
 <script src="/data/restaurants.js"></script>
 <script src="/data/nearby.js"></script>
+<script src="/m15-street.js"></script>
+<script>
+(function () {
+  var S = window.M15Street, n = S.perks().length;
+  document.querySelector('.street').insertAdjacentHTML('afterbegin', S.hills);
+  document.getElementById('shops').innerHTML = S.street();
+  if (n) document.getElementById('cart').innerHTML = S.cart(n);
+})();
+</script>
 <script>
 (function () {
   function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   var cut = Date.now() - 30 * 864e5, items = [];
-  (window.MENU15_RESTAURANTS || []).forEach(function (r) { if (r.joined && Date.parse(r.joined) >= cut) items.push({ n: r.name, k: 'Menus: ' + r.cuisine, p: r.photo, u: '/r/' + encodeURIComponent(r.id), j: r.joined }); });
-  (window.MENU15_NEARBY || []).forEach(function (b) { if (b.joined && Date.parse(b.joined) >= cut) items.push({ n: b.name, k: 'Nearby: ' + b.category, p: b.photo, u: '/nearby?open=' + encodeURIComponent(b.id), j: b.joined }); });
+  (window.MENU15_RESTAURANTS || []).forEach(function (r) { if (r.joined && Date.parse(r.joined) >= cut) items.push({ n: r.name, k: 'Menus: ' + r.cuisine, b: r, u: '/r/' + encodeURIComponent(r.id), j: r.joined }); });
+  (window.MENU15_NEARBY || []).forEach(function (b) { if (b.joined && Date.parse(b.joined) >= cut) items.push({ n: b.name, k: 'Nearby: ' + b.category, b: b, u: '/nearby?open=' + encodeURIComponent(b.id), j: b.joined }); });
   if (!items.length) return;
   items.sort(function (a, b) { return a.j < b.j ? 1 : -1; });
-  document.getElementById('newrow').innerHTML = items.map(function (x) { return '<li><a href="' + x.u + '"><span class="ph"' + (x.p ? ' style="background-image:url(\'' + esc(x.p) + '\')"' : '') + ' aria-hidden="true"></span><b>' + esc(x.n) + '</b><span class="k">' + esc(x.k) + '</span></a></li>'; }).join('');
+  document.getElementById('newrow').innerHTML = items.map(function (x) { return '<li><a href="' + x.u + '">' + M15Street.badge(x.b) + '<b>' + esc(x.n) + '</b><span class="k">' + esc(x.k) + '</span></a></li>'; }).join('');
   document.getElementById('newsec').hidden = false;
 })();
 </script>

@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="Menu15 Las Vegas">
 <meta property="og:title" content="Gallery | Menu15 Las Vegas">
 <meta property="og:description" content="Photos from local Las Vegas restaurants, shops and services, A to Z.">
-<meta property="og:image" content="/img/og-menu15.jpg">
+<meta property="og:image" content="https://lv.menu15.com/img/og-menu15.jpg">
 <meta name="theme-color" content="#176B87">
 <link rel="icon" href="/img/icon-192.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -41,7 +41,6 @@
   .phero{position:relative;min-height:320px;display:flex;align-items:flex-end;color:#fff;background:#3a2f28 center/cover no-repeat;isolation:isolate}
   .phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.45) 0%,rgba(20,16,12,.3) 40%,rgba(20,16,12,.85) 100%)}
   .phero .wrap{width:100%;padding-top:70px;padding-bottom:32px}
-  .pkick{margin:0 0 10px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#f3e7dc}
   .phero h1{margin:0;font-family:var(--F);font-weight:700;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.6px}
   .plede{margin:12px 0 0;font-size:17px;color:#efe6dd;max-width:600px}
   @media(max-width:720px){.phero{min-height:260px}}
@@ -82,16 +81,16 @@
   .gt .gk{display:block;font:700 11px var(--H);letter-spacing:.04em;text-transform:uppercase;margin-top:1px}
   .gt .gk.eat{color:#176B87}.gt .gk.shop{color:#A6432F}
 </style>
+<link rel="stylesheet" href="/m15-look.css">
 </head>
 <body data-tab="more">
 <header class="top"><div class="wrap">
-  <a href="/"><img src="/img/menu15-logo.svg" alt="Menu15 home" width="135" height="78"></a>
+  <a href="/"><img src="/img/menu15-awning.svg" alt="Menu15 home" width="148" height="70"></a>
   <nav class="tnav" aria-label="Main"><a href="/menus">Menus</a><a href="/nearby">Nearby</a><a href="/community">Community</a><a href="/menus?map=all">Map</a></nav>
 </div></header>
 
-<section class="phero" style="background-image:url('https://images.sixcrd.com/images/green-chile-enchiladas.jpg')" aria-labelledby="g-h1">
+<section class="phero" aria-labelledby="g-h1">
   <div class="wrap">
-    <p class="pkick">Restaurants <span aria-hidden="true">&middot;</span> Shops <span aria-hidden="true">&middot;</span> Services</p>
     <h1 id="g-h1">Gallery</h1>
     <p class="plede">See the food, the shops and the work, then jump straight to the listing.</p>
   </div>
@@ -99,7 +98,7 @@
 
 <main class="wrap" id="main"><div id="gbody"></div></main>
 
-<footer class="ft"><div class="wrap"><img src="/img/menu15-logo.svg" alt="Menu15, Discover Local" width="130" height="75"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV</p></div></footer>
+<footer class="ft"><div class="wrap"><img src="/img/menu15-awning.svg" alt="Menu15, Discover Local" width="136" height="64"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV</p></div></footer>
 <script src="/data/restaurants.js"></script>
 <script src="/data/nearby.js"></script>
 <script>
@@ -133,9 +132,7 @@
   var P = pics(r);
   document.title = r.name + ' photos | Menu15 Las Vegas';
   document.getElementById('g-h1').textContent = r.name;
-  document.querySelector('.pkick').innerHTML = esc(r.cuisine || r.category) + ' <span aria-hidden="true">&middot;</span> ' + esc(r.area);
   document.querySelector('.plede').textContent = P.length + (P.length === 1 ? ' photo' : ' photos') + '. Tap any photo to see it full size.';
-  if (P[0]) document.querySelector('.phero').style.backgroundImage = "url('" + P[0].replace(/'/g, '%27') + "')";
   body.innerHTML = '<a class="gback" href="/gallery"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>All galleries</a>' +
     '<div class="ghead"><div><h2>' + esc(r.name) + '</h2><p>' + esc(r.cross || r.address || r.area) + '</p></div>' + (r._k === 'eat' ? '<a class="gmenu" href="/r/' + encodeURIComponent(r.id) + '">See the menu</a>' : '<a class="gmenu" href="/nearby?open=' + encodeURIComponent(r.id) + '">See the listing</a>') + '</div>' +
     '<ul class="gphotos">' + P.map(function (u, n) { return '<li><button type="button" data-i="' + n + '" aria-label="View photo ' + (n + 1) + ' of ' + P.length + ' full size"><img src="' + esc(u) + '" alt="" loading="lazy"></button></li>'; }).join('') + '</ul>';
