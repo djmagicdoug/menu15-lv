@@ -297,6 +297,7 @@
       }).join('') +
       (b.updated ? '<p class="supd">Prices updated ' + new Date(b.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '. Confirm with the business.</p>' : '') + '</section>';
   }
+  function offerText(o) { return typeof o === 'string' ? o : [o.title, o.details].filter(Boolean).join('. '); }
   function openBiz(i, from) {
     var b = N[i], st = status(b), today = vegas().day, a = anchorPt();
     opener = from || document.activeElement;
@@ -307,7 +308,7 @@
       '<details class="hrs"><summary><span class="dot ' + (st.on ? 'on' : 'off') + '" aria-hidden="true"></span>' + esc(st.long) +
         '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg><span class="sr">. Show all hours</span></summary><ul class="week">' +
         ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) { return '<li' + (d === today ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(b.hours[d])) + '</span></li>'; }).join('') + '</ul></details>' +
-      (b.offer ? '<div class="offer"><b>Menu15 offer:</b> ' + esc(b.offer) + '</div>' : '') +
+      (b.offer ? '<div class="offer"><b>Menu15 offer:</b> ' + esc(offerText(b.offer)) + '</div>' : '') +
       (a && b.lat != null ? '<p class="near">' + (state.where === 'me' ? mi(miles(a, b)) + ' from you' : mi(miles(a, b)) + ' from ' + esc(a.name)) + '</p>' : '') +
       svcMenu(b) +
       (b.about ? '<p class="about">' + esc(b.about) + '</p>' : '') +
