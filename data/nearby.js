@@ -124,7 +124,7 @@ window.MENU15_NEARBY = [
     "url": "https://example.com/pricing"
    }
   ],
-  "offer": {"title": "$10 off your first full groom", "details": "Give the code when you book.", "code": "PAWS702", "who": "New customers"},
+  "offer": {"title": "$10 off your first full groom", "details": "Give the code when you book.", "code": "PAWS702", "email": true, "who": "New customers"},
   "about": "Gentle, full-service dog grooming in Henderson. We offer baths, haircuts, nail trims and teeth brushing, all done by certified groomers.",
   "highlights": [
    "Full-service grooming",
