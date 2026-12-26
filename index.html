@@ -46,27 +46,15 @@
   .plede{margin:12px 0 0;font-size:17px;color:#efe6dd;max-width:600px}
   @media(max-width:720px){.phero{min-height:260px}}
 
-  .home{padding:28px 16px 40px;max-width:1180px;margin:0 auto}
-  .extras{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0}
-  .extras a{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 16px;text-decoration:none;color:var(--ink);font:700 14px var(--H)}
-  .extras a svg{width:18px;height:18px;color:var(--teal)}
-  .tipcap{text-transform:uppercase}
-  .newsec{margin:30px 0 0}.newsec h2{font:800 18px var(--H);margin:0 0 10px;display:flex;align-items:center;gap:8px}.newsec h2 i{font-style:normal;background:#C25440;color:#fff;font:800 10.5px var(--H);letter-spacing:1px;text-transform:uppercase;padding:3px 7px;border-radius:999px}
-  .newrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;list-style:none;margin:0}
-  .newrow li{flex:0 0 170px;scroll-snap-align:start}
-  .newrow a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;text-decoration:none;color:var(--ink)}
-  .newrow .lg{width:84px;height:84px;margin:14px auto 4px}
-  .newrow b{display:block;font:700 14.5px/1.25 var(--H);padding:9px 10px 2px;text-align:center}
-  .newrow span.k{display:block;font-size:12.5px;color:var(--sub);padding:0 10px 12px;text-align:center}
-  .alerts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:28px 0 0;background:#fff;border:1px solid var(--line);border-left:4px solid #176B87;border-radius:12px;padding:16px 18px;scroll-margin-top:90px}
+  .home{padding:28px 16px;max-width:1180px;margin:0 auto}
+  .home:has(> .alerts[hidden]){display:none}
+  .alerts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid #176B87;border-radius:12px;padding:16px 18px;scroll-margin-top:90px}
   .alerts-ico{color:#176B87;flex:0 0 auto}
   .alerts-txt{flex:1 1 240px}
   .alerts h2{margin:0 0 3px;font:800 17px var(--H)}
   .alerts p{margin:0;color:var(--sub);font-size:14.5px}
   .alerts-btn{border:0;border-radius:999px;background:#C25440;color:#fff;font:700 14px var(--H);padding:11px 18px;cursor:pointer}
   .alerts-btn:disabled{opacity:.6}
-  .biz{margin:30px auto 0;max-width:760px;text-align:center;color:var(--sub);font-size:15px}
-  .biz a{color:var(--teal);font-weight:700}
   .ft{border-top:1px solid var(--line);background:#fff;padding:28px 0;text-align:center;color:var(--sub);font-size:14px}
   .ft img{width:130px;height:auto}
   .ft p{margin:10px 0 0}
@@ -83,25 +71,19 @@
 <section class="street">
   <div class="sun" aria-hidden="true"></div>
   <div class="wrap">
-    <h1>Business and community</h1>
-    <p class="sub1">Real menus, local shops and services, and the people who make your neighborhood feel like home.</p>
+    <h1>Business and Community</h1>
+    <p class="sub1">Explore nearby restaurants, local shops, services and community stories. Join the conversation.</p>
     <div id="shops"><ul class="shops"><li><a href="/menus">Local menus</a></li><li><a href="/nearby">Nearby</a></li><li><a href="/community">Community</a></li><li><a href="/plans">Make Plans</a></li></ul></div>
   </div>
   <div class="road" aria-hidden="true"></div>
 </section>
 <div id="cart"></div>
 <div class="home">
-  <div class="extras">
-    <a href="/menus?map=all"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>View the map</a>
-    <a href="/tip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 19h8"/></svg><span class="tipsy">Get <span class="tipcap">Tip</span>sy</span></a>
-  </div>
-  <section class="newsec" id="newsec" hidden aria-labelledby="new-h"><h2 id="new-h">New on Menu15 <i aria-hidden="true">New</i></h2><ul class="newrow" id="newrow"></ul></section>
   <section class="alerts" id="alerts" aria-labelledby="alerts-title" hidden>
     <svg class="alerts-ico" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
     <div class="alerts-txt"><h2 id="alerts-title">Get Menu15 alerts</h2><p id="alerts-msg">A quick heads-up when new spots join, plus local happenings and new Community stories. A few a month, no spam.</p></div>
     <button type="button" class="alerts-btn" id="alerts-btn">Turn on alerts</button>
   </section>
-  <p class="biz">Own a local business? <a href="/about#restaurants">See how to get listed</a>.</p>
 </div>
 </main>
 
@@ -115,18 +97,6 @@
   document.querySelector('.street').insertAdjacentHTML('afterbegin', S.hills);
   document.getElementById('shops').innerHTML = S.street();
   if (n) document.getElementById('cart').innerHTML = S.cart(n);
-})();
-</script>
-<script>
-(function () {
-  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  var cut = Date.now() - 30 * 864e5, items = [];
-  (window.MENU15_RESTAURANTS || []).forEach(function (r) { if (r.joined && Date.parse(r.joined) >= cut) items.push({ n: r.name, k: 'Menus: ' + r.cuisine, b: r, u: '/r/' + encodeURIComponent(r.id), j: r.joined }); });
-  (window.MENU15_NEARBY || []).forEach(function (b) { if (b.joined && Date.parse(b.joined) >= cut) items.push({ n: b.name, k: 'Nearby: ' + b.category, b: b, u: '/nearby?open=' + encodeURIComponent(b.id), j: b.joined }); });
-  if (!items.length) return;
-  items.sort(function (a, b) { return a.j < b.j ? 1 : -1; });
-  document.getElementById('newrow').innerHTML = items.map(function (x) { return '<li><a href="' + x.u + '">' + M15Street.badge(x.b) + '<b>' + esc(x.n) + '</b><span class="k">' + esc(x.k) + '</span></a></li>'; }).join('');
-  document.getElementById('newsec').hidden = false;
 })();
 </script>
 <script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
