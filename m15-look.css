@@ -90,18 +90,12 @@ body[data-tab=home] .top{background:var(--m-sky);border:0;backdrop-filter:none}
 .street .wrap{position:relative}
 .street h1{margin:0;padding:8px 90px 36px 0;font:800 clamp(28px,5vw,52px)/1.08 var(--m-h);letter-spacing:-.5px;color:var(--m-navy);text-wrap:balance}
 .shops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px;align-items:end;position:relative;z-index:1}
-@media(min-width:760px){.shops{grid-template-columns:repeat(4,minmax(0,1fr));gap:36px}}
+.shops .wide{grid-column:1/-1}.shop span{display:block}.shop .lp{display:none}
+@media(min-width:800px){.shops{gap:30px 28px}.shop .ph{display:none}.shop .lp{display:block}}
 .shop{display:block;transition:transform .15s ease-out}.shop:hover{transform:translateY(-4px)}
 .shop svg{display:block;width:100%;height:auto;overflow:visible}
 .road{height:44px;position:relative;background:linear-gradient(#E8E1D6 0 10px,#B9B2A6 10px 14px,#56636C 14px)}
 .road::after{content:"";position:absolute;inset:27px 0 auto;height:4px;background:repeating-linear-gradient(90deg,#F4E9C8 0 26px,transparent 26px 52px)}
-.m15cart{display:block;background:linear-gradient(#F8EBD2 0 calc(100% - 34px),#E2CFA9 0);color:var(--m-ink);text-decoration:none}
-.m15cart .in{max-width:1180px;margin:0 auto;padding:28px 16px 14px;display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);align-items:center;gap:56px}
-.m15cart svg{display:block;width:100%;height:auto}
-.m15cart .tx{display:block}.m15cart .tx>span{display:block;font-size:18px;margin-top:8px}
-.m15cart strong{display:block;font:800 clamp(25px,3.4vw,38px)/1.12 var(--m-h);color:var(--m-navy);text-wrap:balance}
-.m15cart .tx .go{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;margin-top:18px;border-radius:8px;background:var(--m-navy);color:#fff;font-weight:700;font-size:16px}
-@media(max-width:700px){.m15cart{background:#F8EBD2}.m15cart .in{grid-template-columns:1fr;gap:14px;justify-items:center;text-align:center;padding:24px 16px 32px}.m15cart svg{max-width:330px}}
 .tipsy{white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.shop,.m15door .chev{transition:none}.shop:hover{transform:none}}
 .top .wrap,.m15top .w{padding-top:0!important;padding-bottom:0!important}
@@ -110,3 +104,5 @@ header.top{padding-top:0!important;padding-bottom:0!important}
 .street h1:has(+.sub1){padding-bottom:0}
 .street .sub1{margin:8px 0 30px;max-width:780px;font-size:18px;line-height:1.45;color:var(--m-ink);text-wrap:pretty}
 @media(max-width:720px){.street .sub1{font-size:16.5px;margin-bottom:22px}}
+@media(max-width:1000px){.street .sub1{padding-right:80px}}
+@media(max-width:720px){.street .sub1{padding-right:0}}

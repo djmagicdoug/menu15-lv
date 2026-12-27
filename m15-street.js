@@ -47,20 +47,30 @@ function signLines(name) {
   for (let i = 1; i < w.length; i++) { const g = Math.abs(w.slice(0, i).join(' ').length - w.slice(i).join(' ').length); if (g < gap) { gap = g; best = i; } }
   return [w.slice(0, best).join(' '), w.slice(best).join(' ')];
 }
-function store({ name, look, art = 'goods', plate = '', roof = 0, closed = false, size, logo: badge }) {
-  const [wall, sign, aw] = look, id = 'w' + (++uid), edge = dark(wall, .84);
-  const top = [`<rect x="-3" y="6" width="186" height="12" fill="${edge}"/>`, `<path d="M0 18V8h54V0h72v8h54v10z" fill="${edge}"/>`, `<path d="M0 18V10h32Q90-14 148 10h32v8z" fill="${edge}"/>`][roof % 3];
+// w is the drawing's width: 180 is a narrow shop, anything wider gets a longer window, and very wide shops a middle door
+function store({ name, look, art = 'goods', plate = '', roof = 0, closed = false, size, logo: badge, w = 180 }) {
+  const [wall, sign, aw] = look, edge = dark(wall, .84), mid = w / 2, r = Math.min(58, w * .32);
+  const top = [`<rect x="-3" y="6" width="${w + 6}" height="12" fill="${edge}"/>`, `<path d="M0 18V8h${mid - 36}V0h72v8h${mid - 36}v10z" fill="${edge}"/>`, `<path d="M0 18V10h${mid - r}Q${mid}-14 ${mid + r} 10h${mid - r}v8z" fill="${edge}"/>`][roof % 3];
   const lines = signLines(name), max = Math.max(...lines.map(l => l.length)), fs = size || Math.min(lines.length > 1 ? 22 : 30, 220 / max);
-  const text = lines.map((l, i) => `<text x="90" y="${lines.length > 1 ? 47 + i * 20 : 58}" text-anchor="middle" style="font-family:var(--sign);font-weight:var(--sw)" font-size="${fs.toFixed(1)}" fill="#fff">${esc(l)}</text>`).join('');
-  const awn = [...Array(8)].map((_, i) => { const c = i % 2 ? '#ffffff' : aw, x = 6 + i * 21; return `<path d="M${x} 88h21v22a10.5 10.5 0 0 1-21 0z" fill="${c}"/><path d="M${x} 102h21v8a10.5 10.5 0 0 1-21 0z" fill="${dark(c, .88)}"/>`; }).join('');
-  const blinds = closed ? [0,1,2,3,4,5].map(i => `<rect x="16" y="${122 + i * 9}" width="96" height="6" fill="#EAF0F2" opacity=".85"/>`).join('') : '';
-  const pl = plate ? `<rect x="19" y="192" width="${plate.length * 6.3 + 12}" height="20" rx="4" fill="#fff"/><text x="25" y="206" font-family="Lato,sans-serif" font-weight="700" font-size="12" fill="${INK}">${esc(plate)}</text>` : '';
-  return `<svg viewBox="0 0 180 240" aria-hidden="true"><rect y="16" width="180" height="224" fill="${wall}"/><rect x="170" y="16" width="10" height="224" fill="${edge}"/>${top}
-<rect x="10" y="26" width="160" height="54" rx="4" fill="${sign}"/><rect x="10" y="75" width="160" height="5" rx="2" fill="${dark(sign, .8)}"/>${text}
-<clipPath id="${id}"><rect x="14" y="102" width="100" height="116"/></clipPath><rect x="14" y="102" width="100" height="116" fill="${closed ? '#40525D' : '#6E6A58'}"/><g clip-path="url(#${id})">${closed ? '' : '<rect x="14" y="102" width="100" height="70" fill="#8F8259"/>'}<g${closed ? ' opacity=".35"' : ''}>${ART[art]}</g>${blinds}<path d="M30 218L78 102h16L46 218zM58 218l48-116h6L64 218z" fill="#DDF0F4" opacity=".2"/>${badge ? `<image href="${badge}" x="33" y="130" width="62" height="62"/>` : ''}</g><rect x="14" y="102" width="100" height="116" fill="none" stroke="${INK}" stroke-width="3"/>
-<rect x="122" y="102" width="44" height="138" fill="${dark(aw, .78)}"/><rect x="129" y="118" width="30" height="58" fill="${closed ? '#8FA3AC' : '#FBE7B2'}"/><circle cx="130" cy="192" r="3" fill="#FFD98A"/>
-<rect y="230" width="180" height="10" fill="${dark(wall, .7)}"/><rect x="122" y="102" width="44" height="138" fill="none"/>${awn}${pl}</svg>`;
+  const text = lines.map((l, i) => `<text x="${mid}" y="${lines.length > 1 ? 47 + i * 20 : 58}" text-anchor="middle" style="font-family:var(--sign);font-weight:var(--sw)" font-size="${fs.toFixed(1)}" fill="#fff">${esc(l)}</text>`).join('');
+  const n = w === 180 ? 8 : Math.round((w - 12) / 42) * 2 + 1, sw = w === 180 ? 21 : (w - 12) / n;
+  const awn = [...Array(n)].map((_, i) => { const c = i % 2 ? '#ffffff' : aw, x = +(6 + i * sw).toFixed(2), h = +(sw / 2).toFixed(2), W = +sw.toFixed(2); return `<path d="M${x} 88h${W}v22a${h} ${h} 0 0 1-${W} 0z" fill="${c}"/><path d="M${x} 102h${W}v8a${h} ${h} 0 0 1-${W} 0z" fill="${dark(c, .88)}"/>`; }).join('');
+  const pane = (x, pw) => {
+    const id = 'w' + (++uid), k = Math.max(1, Math.round(pw / 104)), step = pw / k;
+    const blinds = closed ? [0,1,2,3,4,5].map(i => `<rect x="${x + 2}" y="${122 + i * 9}" width="${pw - 4}" height="6" fill="#EAF0F2" opacity=".85"/>`).join('') : '';
+    const rooms = [...Array(k)].map((_, i) => { const c = x + step * (i + .5); return `<g transform="${i % 2 ? `translate(${c + 64} 0) scale(-1 1)` : `translate(${c - 64} 0)`}">${ART[art]}</g>`; }).join('');
+    const glare = [...Array(k)].map((_, i) => `<path transform="translate(${x + step * (i + .5) - 64} 0)" d="M30 218L78 102h16L46 218zM58 218l48-116h6L64 218z" fill="#DDF0F4" opacity=".2"/>`).join('');
+    const bars = [...Array(k - 1)].map((_, i) => `<path d="M${x + step * (i + 1)} 102v116" stroke="${INK}" stroke-width="2.5"/>`).join('');
+    return `<clipPath id="${id}"><rect x="${x}" y="102" width="${pw}" height="116"/></clipPath><rect x="${x}" y="102" width="${pw}" height="116" fill="${closed ? '#40525D' : '#6E6A58'}"/><g clip-path="url(#${id})">${closed ? '' : `<rect x="${x}" y="102" width="${pw}" height="70" fill="#8F8259"/>`}<g${closed ? ' opacity=".35"' : ''}>${rooms}</g>${blinds}${glare}${bars}${badge ? `<image href="${badge}" x="${x + pw / 2 - 31}" y="130" width="62" height="62"/>` : ''}</g><rect x="${x}" y="102" width="${pw}" height="116" fill="none" stroke="${INK}" stroke-width="3"/>`;
+  };
+  const middle = w > 700, dx = middle ? mid - 27 : w - 58;
+  const panes = middle ? pane(14, dx - 24) + pane(dx + 54, w - 24 - dx - 54) : pane(14, dx - 22);
+  const doorArt = `<rect x="${dx}" y="102" width="44" height="138" fill="${dark(aw, .78)}"/><rect x="${dx + 7}" y="118" width="30" height="58" fill="${closed ? '#8FA3AC' : '#FBE7B2'}"/><circle cx="${dx + 8}" cy="192" r="3" fill="#FFD98A"/>`;
+  return `<svg viewBox="0 0 ${w} 240" aria-hidden="true"><rect y="16" width="${w}" height="224" fill="${wall}"/><rect x="${w - 10}" y="16" width="10" height="224" fill="${edge}"/>${top}
+<rect x="10" y="26" width="${w - 20}" height="54" rx="4" fill="${sign}"/><rect x="10" y="75" width="${w - 20}" height="5" rx="2" fill="${dark(sign, .8)}"/>${text}
+${panes}${doorArt}<rect y="230" width="${w}" height="10" fill="${dark(wall, .7)}"/>${awn}${plate ? note(19, 192, plate) : ''}</svg>`;
 }
+const note = (x, y, t) => `<rect x="${x}" y="${y}" width="${t.length * 6.3 + 12}" height="20" rx="4" fill="#fff"/><text x="${x + 6}" y="${y + 14}" font-family="Lato,sans-serif" font-weight="700" font-size="12" fill="${INK}">${esc(t)}</text>`;
 const mini = ({ look: [w, s, a], logo }) => logo ? `<img src="${logo}" alt="" width="40" height="40">` : `<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="4" width="28" height="28" fill="${w}"/><rect x="2" y="4" width="28" height="7" fill="${s}"/><rect x="6" y="18" width="12" height="9" fill="#FBE7B2"/><rect x="21" y="18" width="6" height="14" fill="${dark(a, .8)}"/>${[0,1,2,3,4].map(i => `<path d="M${1 + i * 6} 11h6v4a3 3 0 0 1-6 0z" fill="${i % 2 ? '#fff' : a}"/>`).join('')}</svg>`;
 const hills = `<svg class="hills" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 300V120L150 40 300 120 480 0 680 130 860 50 1040 130 1200 70V300z" fill="#A9CBD6"/><path d="M0 300V190L240 100 430 190 640 90 880 190 1200 110V300z" fill="#8DB6C5"/></svg>`;
 // Little treats that stand for the perks: a coffee, cookies, a present and flowers, each drawn standing on y = 0
@@ -71,11 +81,18 @@ const TREAT = {
   flowers: '<g stroke="#2F5D50" stroke-width="3" fill="none"><path d="M0-18v-22M-3-18-11-34M3-18 12-33"/></g><circle cx="0" cy="-44" r="8" fill="#E9B44C"/><circle cx="-13" cy="-37" r="7" fill="#D98C7A"/><circle cx="14" cy="-36" r="7" fill="#fff"/><g fill="#23303A"><circle cx="0" cy="-44" r="2.5"/><circle cx="-13" cy="-37" r="2"/><circle cx="14" cy="-36" r="2"/></g><path d="M-14-20h28L10 0h-20z" fill="#B4442F"/>'
 };
 const treat = (k, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${TREAT[k]}</g>`;
-const cartArt = () => `<svg class="art" viewBox="0 0 330 262" aria-hidden="true"><ellipse cx="160" cy="250" rx="150" ry="8" fill="#23303A" opacity=".16"/><rect x="38" y="60" width="7" height="90" fill="#7A5230"/><rect x="275" y="60" width="7" height="90" fill="#7A5230"/>
-${treat('coffee', 76, 142, 1.15)}${treat('cookies', 126, 142, 1.15)}${treat('flowers', 184, 142, 1.15)}${treat('gift', 242, 142, 1.1)}
-<path d="M290 158h26a7 7 0 0 1 0 0" stroke="#7A5230" stroke-width="8" stroke-linecap="round"/><rect x="24" y="140" width="272" height="10" rx="3" fill="#7A5230"/><rect x="32" y="150" width="256" height="66" fill="#E9B44C"/><rect x="32" y="206" width="256" height="10" fill="#C99536"/><rect x="50" y="159" width="220" height="38" rx="5" fill="#B4442F"/><text x="160" y="185" text-anchor="middle" font-size="21" fill="#fff" style="font-family:var(--sign);font-weight:var(--sw)">Perks for locals</text>
-${[84, 236].map(x => `<circle cx="${x}" cy="222" r="25" fill="#F6E3C5" stroke="#23303A" stroke-width="6"/><path d="M${x} 200v44M${x - 22} 222h44M${x - 15.5} 206.5l31 31M${x - 15.5} 237.5l31-31" stroke="#23303A" stroke-width="3"/><circle cx="${x}" cy="222" r="6" fill="#B4442F"/>`).join('')}
-${[...Array(9)].map((_, i) => { const c = i % 2 ? '#ffffff' : '#C25440', x = 16 + i * 32, t = 34 + i * 28; return `<path d="M${t} 14h28L${x + 32} 54H${x}z" fill="${c}"/><path d="M${x} 54h32v8a16 16 0 0 1-32 0z" fill="${i % 2 ? '#DFE3E4' : dark(c, .86)}"/>`; }).join('')}</svg>`;
+// The perks cart, as wide and as tall as a shop of the same width
+function cartArt(w, plate) {
+  const n = Math.round((w - 12) / 64) * 2 + 1, sw = (w - 12) / n, inset = 24, tw = (w - 12 - inset * 2) / n, f = v => +v.toFixed(2);
+  const awn = [...Array(n)].map((_, i) => { const c = i % 2 ? '#ffffff' : '#C25440', x = 6 + i * sw, t = 6 + inset + i * tw; return `<path d="M${f(t)} 4h${f(tw)}L${f(x + sw)} 44H${f(x)}z" fill="${c}"/><path d="M${f(x)} 44h${f(sw)}v6a${f(sw / 2)} ${f(sw / 2)} 0 0 1-${f(sw)} 0z" fill="${i % 2 ? '#DFE3E4' : dark(c, .86)}"/>`; }).join('');
+  const k = Math.max(4, Math.round((w - 60) / 78)), kinds = ['coffee', 'cookies', 'flowers', 'gift'], gap = (w - 60) / k;
+  const goods = [...Array(k)].map((_, i) => treat(kinds[i % 4], f(30 + gap * (i + .5)), 134, 1.15)).join('');
+  const wheels = [62, w - 62].map(x => `<circle cx="${x}" cy="212" r="24" fill="#F6E3C5" stroke="${INK}" stroke-width="6"/><path d="M${x} 191v42M${x - 21} 212h42M${x - 15} 197l30 30M${x - 15} 227l30-30" stroke="${INK}" stroke-width="3"/><circle cx="${x}" cy="212" r="6" fill="#B4442F"/>`).join('');
+  const pw = plate.length * 6.3 + 12;
+  return `<svg viewBox="0 0 ${w} 240" aria-hidden="true"><ellipse cx="${w / 2}" cy="237" rx="${w / 2 - 14}" ry="5" fill="${INK}" opacity=".2"/><rect x="20" y="50" width="7" height="90" fill="#7A5230"/><rect x="${w - 27}" y="50" width="7" height="90" fill="#7A5230"/>${goods}
+<rect x="6" y="132" width="${w - 12}" height="10" rx="3" fill="#7A5230"/><rect x="14" y="142" width="${w - 28}" height="66" fill="#E9B44C"/><rect x="14" y="198" width="${w - 28}" height="10" fill="#C99536"/><rect x="28" y="149" width="${w - 56}" height="40" rx="4" fill="#B4442F"/><text x="${w / 2}" y="176" text-anchor="middle" font-size="20" fill="#fff" style="font-family:var(--sign);font-weight:var(--sw)">Perks for locals</text>
+${wheels}${note(f(w / 2 - pw / 2), 204, plate)}${awn}</svg>`;
+}
 
 // Wall, sign and awning colors. A business can set its own with "colors": ["#wall", "#sign", "#awning"].
 const LOOKS = [['#F6E3C5', RED, TEAL], [GOLD, GREEN, NAVY], ['#7FA58B', NAVY, RED], ['#D98C7A', PLUM, RED], ['#CFE0E3', TEAL, RED], [GOLD, TEAL, GREEN]];
@@ -108,11 +125,12 @@ const dishes = b => (b.menu || []).map(s => s.items[0]).filter(Boolean).slice(0,
 function perks() {
   return [...(window.MENU15_RESTAURANTS || []).map(r => ({ b: r, perk: r.perk, to: '/r/' + encodeURIComponent(r.id) })), ...(window.MENU15_NEARBY || []).map(b => ({ b, perk: b.offer, to: '/nearby?open=' + encodeURIComponent(b.id) }))].filter(x => x.perk);
 }
-const cart = n => `<a class="m15cart" href="/perks"><span class="in">${cartArt()}<span class="tx"><strong>Little extras for the neighbors</strong><span>${n} ${n === 1 ? 'offer' : 'offers'} from businesses around town.</span><span class="go">${n === 1 ? 'See the perk' : 'See all ' + n + ' perks'}</span></span></span></a>`;
-const shop = (href, label, o) => `<li><a class="shop" href="${href}" aria-label="${esc(label)}">${store(o)}</a></li>`;
+// Each spot is drawn twice, for phones and for laptops, so signs and doors keep their size; the stylesheet shows one
+const spot = (href, label, wide, art) => `<li${wide ? ' class="wide"' : ''}><a class="shop" href="${href}" aria-label="${esc(label)}"><span class="ph">${art(wide ? 374 : 180)}</span><span class="lp">${art(wide ? 960 : 468)}</span></a></li>`;
 function street() {
-  const open = a => { const n = (a || []).filter(b => status(b).open).length; return n ? n + ' open now' : 'Closed now'; };
-  return `<ul class="shops">${shop('/menus', 'Local menus', { name: 'Local menus', look: ['#F6E3C5', RED, RED], art: 'plate', size: 20, plate: open(window.MENU15_RESTAURANTS) })}${shop('/nearby', 'Nearby shops and services', { name: 'Nearby', look: [GOLD, TEAL, TEAL], art: 'goods', size: 20, plate: open(window.MENU15_NEARBY), roof: 1 })}${shop('/community', 'Community stories', { name: 'Community', look: ['#7FA58B', GREEN, GOLD], art: 'hall', size: 20, plate: 'Join in', roof: 2 })}${shop('/plans', 'Make Plans', { name: 'Make plans', look: ['#D98C7A', PLUM, PLUM], art: 'plate', size: 20, plate: 'Share it' })}</ul>`;
+  const open = (window.MENU15_RESTAURANTS || []).filter(b => status(b).open).length, n = perks().length;
+  const shop = (href, label, wide, o) => spot(href, label, wide, w => store({ ...o, size: 20, w }));
+  return `<ul class="shops">${shop('/menus', 'Local menus', true, { name: 'Local menus', look: ['#F6E3C5', RED, RED], art: 'plate', plate: open ? open + ' open now' : 'Closed now' })}${shop('/community', 'Community stories', false, { name: 'Community', look: ['#7FA58B', GREEN, GOLD], art: 'hall', plate: 'Join in', roof: 2 })}${shop('/plans', 'Make Plans', false, { name: 'Make plans', look: ['#D98C7A', PLUM, PLUM], art: 'plate', plate: 'Share it' })}${n ? spot('/perks', `Perks for locals, ${n} ${n === 1 ? 'offer' : 'offers'}`, true, w => cartArt(w, n + (n === 1 ? ' perk' : ' perks'))) : ''}</ul>`;
 }
-return { status, badge, front, drawn, tag, door, dishes, perks, cart, street, hills };
+return { status, badge, front, drawn, tag, door, dishes, perks, street, hills };
 })();
