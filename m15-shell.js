@@ -22,15 +22,15 @@ window.M15Loc = (function () {
   };
 })();
 
-/* Menu15 shell: phone tab bar (Menus, Nearby, Community, Map, More), a More menu on laptops, and tap counts.
-   Set <body data-tab="menus|nearby|community|map|more"> to highlight the current tab. */
+/* Menu15 shell: phone tab bar (Home, Menus, Community, More), a More menu on laptops, and tap counts.
+   Set <body data-tab="home|menus|community|map|more"> to highlight the current tab. */
+/* Nearby is moving to its own site, so no menu lists it. /nearby itself keeps working until then. */
 (function () {
   var cur = document.body.getAttribute('data-tab') || '';
   if (cur === 'plans' || cur === 'about' || cur === 'tip' || cur === 'map' || cur === 'perks') cur = 'more';
   var I = {
     home: '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
     menus: '<path d="M4 4h7a2 2 0 0 1 2 2v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-7a2 2 0 0 0-2 2v14a2 2 0 0 1 2-2h7z"/>',
-    nearby: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>',
     community: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/>',
     map: '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
@@ -43,17 +43,16 @@ window.M15Loc = (function () {
     ['Gallery', '/gallery', 'Photos from local restaurants'],
     ['About Menu15', '/about', 'What Menu15 is and how it works'],
     ['List your restaurant', '/about#restaurants', 'Put your menu in front of locals'],
-    ['List your business on Nearby', '/about#nearby', 'For local shops and services'],
     ['Share with Community', '/about#community', 'Stories, pets, book picks and recipes'],
     ['Turn on alerts', '/#alerts', 'A heads-up when new spots join'],
     ['Contact us', '/about#contact', 'support@sixcrd.com']
   ];
-  var T = [['home', 'Home', '/'], ['menus', 'Menus', '/menus'], ['nearby', 'Nearby', '/nearby'], ['community', 'Community', '/community'], ['more', 'More', '#']];
+  var T = [['home', 'Home', '/'], ['menus', 'Menus', '/menus'], ['community', 'Community', '/community'], ['more', 'More', '#']];
   function svg(k, w) { return '<svg aria-hidden="true" focusable="false" width="' + w + '" height="' + w + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + I[k] + '</svg>'; }
   function esc(s) { s = String(s); return s === 'Get Tipsy' ? '<span class="tipsy">Get <span class="tipcap">Tip</span>sy</span>' : s.replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
   var F = 'Montserrat,system-ui,sans-serif';
   var css =
-    '.m15tabs{display:none}@media(max-width:720px){.m15tabs{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid #D5DFE5;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(30,41,48,.06)}' +
+    '.m15tabs{display:none}@media(max-width:720px){.m15tabs{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.97);backdrop-filter:blur(10px);border-top:1px solid #D5DFE5;padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(30,41,48,.06)}' +
     '.m15tabs a,.m15tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 5px;color:#566570;text-decoration:none;font:700 11px ' + F + ';background:none;border:0;cursor:pointer}' +
     '.m15tabs [aria-current="page"]{color:#176B87}.m15tabs [aria-current="page"]::after{content:"";width:18px;height:3px;border-radius:2px;background:#C25440;margin-top:2px}' +
     'body{padding-bottom:calc(70px + env(safe-area-inset-bottom))!important}.mapbtn{display:none!important}}' +
