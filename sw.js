@@ -2,7 +2,7 @@
 // Push alerts (OneSignal) run inside this same service worker
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (err) {}
 
-const VERSION = 'menu15-v21';
+const VERSION = 'menu15-v22';
 const SHELL = ['/', '/menus', '/offline.html', '/m15-shell.js', '/m15-perk.js', '/m15-street.js', '/m15-look.css', '/img/menu15-awning.svg', '/img/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

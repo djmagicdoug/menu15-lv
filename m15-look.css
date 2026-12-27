@@ -108,5 +108,5 @@ body[data-tab=home] .top{background:var(--m-sky);border:0;backdrop-filter:none}
 .mini[hidden]{display:none!important}
 header.top{padding-top:0!important;padding-bottom:0!important}
 .street h1:has(+.sub1){padding-bottom:0}
-.street .sub1{margin:8px 0 30px;max-width:620px;font-size:18px;line-height:1.45;color:var(--m-ink);text-wrap:pretty}
+.street .sub1{margin:8px 0 30px;max-width:780px;font-size:18px;line-height:1.45;color:var(--m-ink);text-wrap:pretty}
 @media(max-width:720px){.street .sub1{font-size:16.5px;margin-bottom:22px}}
