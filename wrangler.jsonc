@@ -1,18 +1,12 @@
 {
   "name": "menu15-lv",
-  "main": "worker.js",
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
-  // Storage for limited-offer emails, off until the privacy policy covers them. To turn it on, uncomment the next
-  // line (Cloudflare creates the storage on the next live deploy) and set SAVING to true in m15-perk.js.
-  // "kv_namespaces": [{ "binding": "PERK_EMAILS" }],
   "previews": {},
   "assets": {
     "directory": "./",
-    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash",
-    "run_worker_first": ["/r/*", "/gallery/*", "/api/*"]
+    "html_handling": "auto-trailing-slash"
   }
 }

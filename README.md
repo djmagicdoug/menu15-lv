@@ -1,12 +1,14 @@
 # Menu15 Las Vegas
 
-Real menus from the kitchens around you. Plain HTML site on Cloudflare Pages (no build step).
+Menus, Nearby, Local Pros and Community in one app at lv.menu15.com, with Make Plans and a tip calculator. Plain HTML, CSS and JavaScript on Cloudflare, no build step.
 
-- `/` all menus and happy hour today (`index.html`)
-- `/r/<id>` a restaurant's full menu page (`menu.html`, routed by `_redirects`)
-- `/nearby` shops and services around partner restaurants
-- `/plans` Make Plans
-- `/perks` every Perks for locals offer on one page
-- Data: `data/restaurants.js` and `data/nearby.js`. Each business needs a `logo` (shown in lists) and a hero photo (shown when its page opens)
-- Look: `m15-look.css` (signs, awnings, lists) and `m15-street.js` (drawn storefronts, door sign, perks cart)
-- Perks: everyday perks show their code; `"limited": true` asks for an email first. Saving emails is off until the privacy policy covers it, so the live site shows those codes without asking. See `SAVING` in `m15-perk.js` and the note in `wrangler.jsonc`
+- **Listings:** restaurants are in `data/menus.js`, shops and services in `data/places.js`, pros' cards in `data/pros.js`, stories and recipes in `data/community.js`. The notes at the top of each file explain its parts.
+- **Photos and logos:** `img/photos` and `img/logos` for restaurants, `img/nearby` for shops, `img/pros` for pros.
+- `app-data.js` joins the listings, `app.js` holds what the pages share (including the open listing), `list.js` runs both Menus and Nearby, `lp.js`, `cards.js` and `pros.css` run Local Pros.
+- `more.js` builds the More menu; its order is the list at the top of that file. `small-print.js` is the wording added to specials for new customers.
+- `site.js` registers the offline copy and counts taps. After changing which files exist, update the list in `sw.js` and raise its version.
+- `_redirects` sends the earlier site's addresses (`/r/<id>`, `/perks`, `/gallery`) to their new places.
+
+The earlier restaurant-only site is commit `8525043`. To go back, revert the pull request that added this version.
+
+At launch, remove the `noindex` line from each page and open up `robots.txt`.

@@ -1,0 +1,20 @@
+/* Make Plans and the tip calculator: plain sections, one kind of field, one kind of button */
+.tool{max-width:680px;margin:0 auto;padding:6px 0 40px}.tool>section{padding:24px 0;border-bottom:1px solid var(--rule)}.tool h2{font-size:22px;font-weight:800;margin-bottom:14px}.tool p{margin-bottom:12px}
+.tool label,.tool legend,.field-label{display:block;font-weight:700;margin-bottom:6px;padding:0}.field{margin-bottom:16px}.tool fieldset{border:0;margin:0 0 16px;padding:0}
+.tool input:not([type=radio],[type=checkbox]),.tool textarea{display:block;width:100%;min-height:50px;padding:11px 12px;border:1px solid #7d8d97;border-radius:8px;background:#fff;color:var(--ink);font:inherit}.tool textarea{min-height:112px;resize:vertical}.tool ::placeholder{color:#64737d;opacity:1}
+.tool input:is([type=radio],[type=checkbox]){flex:none;width:24px;height:24px;margin:0;accent-color:var(--teal)}
+.tool button{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border:1.5px solid var(--teal);border-radius:8px;background:var(--teal);color:#fff;font:700 15px/1.2 var(--h)}
+.tool :is(button.secondary,.remove,[data-clear],.rates [aria-pressed=false]){background:#fff;color:var(--teal)}.tool button:disabled{opacity:.5}
+.notes-helper,.section-copy,.note,.fine-print,.empty-list{color:var(--sub);font-size:15.5px}.status:empty,.feedback:empty,.error:empty{display:none}.error{color:#8b3025;font-weight:700;margin:6px 0 0!important}.status,.feedback{margin:12px 0 0!important}
+.actions,.start-actions,.ride-links,.rates{display:flex;flex-wrap:wrap;gap:10px}.actions{margin-top:16px}.actions>*,.ride-links>*,.rates>*{flex:1 1 130px}.rates{margin-bottom:16px}.rates>*{flex-basis:70px}
+.start-card{background:#eef5f7;border:0!important;border-radius:12px;padding:16px 18px!important;margin:16px 0 0}.start-label{color:var(--teal);font-weight:700;margin:0!important}.start-name{font:800 22px/1.25 var(--h);margin:0!important}.start-actions{margin-top:12px}.conflict{border-top:1px solid var(--rule);margin-top:14px;padding-top:14px}
+.date-time-grid,.guest-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0 14px}
+.reservation-options{display:flex;gap:8px}.tool .reservation-option{display:flex;align-items:center;gap:9px;min-height:46px;margin:0;padding:0 14px;border:1px solid #7d8d97;border-radius:8px}.reservation-option:has(:checked){border-color:var(--teal);background:#eef5f7}
+.form-row{display:flex;gap:10px;align-items:end}.form-row .field{flex:1;margin:0}.form-row button{flex:none}@media(max-width:400px){.form-row{flex-wrap:wrap}.form-row>*{flex:1 0 100%!important}}
+.people-list,.checklist{margin:10px 0 14px}.people-list li,.checklist li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;border-bottom:1px solid #e3eaed;overflow-wrap:anywhere}
+.tool .check-label,.tool .tax-options label{display:flex;align-items:center;gap:12px;min-height:46px;margin:0;font-weight:400;cursor:pointer}
+.fine-print{margin-top:14px}.storage-warning{padding:12px;border-radius:8px;background:#fff1d2}.copybox{margin-top:14px}.next{padding-top:22px;text-align:center;font-size:17px}.next a{font-weight:700}
+.tipcap{text-transform:uppercase}.guest{padding:16px 0;border-top:1px solid #e3eaed}.guest-head{display:flex;align-items:center;justify-content:space-between;min-height:46px}.guest h3{font-size:18px}.tool .guest .field{margin-bottom:10px}
+.tool .result{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 0;font-weight:700}.result strong{font:800 22px var(--h);color:var(--teal)}
+.bill-details{background:#f1f5f7;border-radius:12px;padding:16px}.breakdown-person{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:12px}.breakdown-person h3{font-size:17px;margin-bottom:4px;overflow-wrap:anywhere}
+.breakdown-line,.summary .line{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.summary .line span{font-weight:400}.summary .total{border-top:1px solid var(--rule);margin-top:8px;padding-top:12px;font:800 21px var(--h);color:var(--teal)}.total span{font-weight:800!important}.bottom-note{margin-top:20px}
