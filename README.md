@@ -2,12 +2,12 @@
 
 Menus, Nearby, Local Pros and Community in one app at lv.menu15.com, with Make Plans and a tip calculator. Plain HTML, CSS and JavaScript on Cloudflare, no build step.
 
-- **Listings:** restaurants are in `data/menus.js`, shops and services in `data/places.js`, pros' cards in `data/pros.js`, stories and recipes in `data/community.js`, apartment communities in `data/apartments.js`. The notes at the top of each file explain its parts.
-- **Photos and logos:** `img/photos` and `img/logos` for restaurants, `img/nearby` for shops, `img/pros` for pros, `img/apartments` for apartment communities (the sample photos are free ones from Unsplash).
+- **Listings:** restaurants are in `data/menus.js`, shops and services in `data/places.js`, pros' cards in `data/pros.js`, stories and recipes in `data/community.js`, apartment communities in `data/apartments.js`, the Gallery's photos in `data/gallery.js` (up to 5 for each business). The notes at the top of each file explain its parts.
+- **Photos and logos:** `img/photos` and `img/logos` for restaurants, `img/nearby` for shops, `img/pros` for pros, `img/apartments` for apartment communities, `img/gallery` for the Gallery (the sample photos are free ones from Unsplash).
 - `app-data.js` joins the listings, `app.js` holds what the pages share (including the open listing), `list.js` runs both Menus and Nearby, `lp.js`, `cards.js` and `pros.css` run Local Pros.
 - `more.js` builds the More menu; its order is the list at the top of that file. `small-print.js` is the wording added to specials for new customers.
 - `site.js` registers the offline copy and counts taps. After changing which files exist, update the list in `sw.js` and raise its version.
-- `_redirects` sends the earlier site's addresses (`/r/<id>`, `/perks`, `/gallery`) to their new places.
+- `_redirects` sends the earlier site's addresses (`/r/<id>`, `/perks`, `/gallery/<id>`) to their new places.
 
 The earlier restaurant-only site is commit `8525043`. To go back, revert the pull request that added this version.
 

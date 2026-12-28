@@ -2,9 +2,9 @@
 // Phones that turned on alerts in the earlier site still get them through OneSignal
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (err) {}
 
-const VERSION = 'menu15-v26';
-const SHELL = ['/', '/menus', '/nearby', '/pros', '/offers', '/community', '/apartments', '/story', '/plans', '/tip', '/about', '/map', '/saved', '/offline',
-  '/about.js', '/apartments.js', '/app-data.js', '/app.css', '/app.js', '/cards.js', '/community.js', '/data/apartments.js', '/data/community.js', '/data/menus.js', '/data/places.js', '/data/pros.js', '/home.js', '/list.js', '/lp.js', '/map.js', '/more.js', '/offers.js', '/plans.js', '/pros.css', '/saved.js', '/site.js', '/small-print.js', '/story.js', '/street.js', '/tip.js', '/tools.css',
+const VERSION = 'menu15-v27';
+const SHELL = ['/', '/menus', '/nearby', '/pros', '/offers', '/community', '/gallery', '/apartments', '/story', '/plans', '/tip', '/about', '/map', '/saved', '/offline',
+  '/about.js', '/apartments.js', '/app-data.js', '/app.css', '/app.js', '/cards.js', '/community.js', '/data/apartments.js', '/data/community.js', '/data/gallery.js', '/data/menus.js', '/data/places.js', '/data/pros.js', '/gallery.js', '/home.js', '/list.js', '/lp.js', '/map.js', '/more.js', '/offers.js', '/plans.js', '/pros.css', '/saved.js', '/site.js', '/small-print.js', '/story.js', '/street.js', '/tip.js', '/tools.css',
   '/img/menu15.svg', '/img/menu15-awning.svg', '/img/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
