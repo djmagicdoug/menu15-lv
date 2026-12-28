@@ -2,14 +2,14 @@
 (() => {
 if (new URLSearchParams(location.search).has('map')) location.replace('map'); // links from the earlier site
 const { esc, Here } = NB, $ = id => document.getElementById(id), qs = new URLSearchParams(location.search);
-const sec = document.body.dataset.section, ALL = NB.PLACES.filter(b => b.sec === sec), sheet = $('filter');
+const sec = document.body.dataset.section, ALL = NB.PLACES.filter(b => b.sec === sec), SHUFFLED = daily(ALL), sheet = $('filter');
 const state = { cat: '', where: '', open: false, q: qs.get('q') || '' };
 let me = null;
 $('where').innerHTML = `<option value="">All of Las Vegas</option><option value="me">Near me</option><optgroup label="Neighborhoods">${[...new Set(ALL.map(b => b.area))].sort().map(a => `<option>${esc(a)}</option>`).join('')}</optgroup>`;
 
 function render() {
   const { where: w } = state, wait = b => Street.status(b).wait;
-  let list = NB.find(state.q, ALL).filter(b => !state.cat || b.category === state.cat), next = [];
+  let list = NB.find(state.q, SHUFFLED).filter(b => !state.cat || b.category === state.cat), next = [];
   if (w && w !== 'me') list = list.filter(b => b.area === w);
   if (w === 'me') list.sort((a, b) => Here.miles(me, a) - Here.miles(me, b));
   if (state.open) { // the closed ones wait below, the soonest to open first

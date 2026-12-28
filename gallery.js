@@ -11,7 +11,7 @@ if (!SECTIONS[sec]) sec = '';
 function render() {
   $('cats').innerHTML = [['', 'All'], ...Object.entries(SECTIONS).map(([k, s]) => [k, s[0]])].map(([k, name]) => `<button type="button" data-sec="${k}" aria-pressed="${k === sec}">${name}</button>`).join('');
   $('rooms').innerHTML = Object.keys(SECTIONS).filter(k => !sec || k === sec).map(k => {
-    const list = SHOWN.filter(g => g.b.sec === k);
+    const list = daily(SHOWN.filter(g => g.b.sec === k), g => g.b.id);
     return !list.length ? '' : `<section class="room"><h2>${SECTIONS[k][0]}</h2><ul>${list.map(({ b, photos }) => `<li><div class="room-hd"><div><h3>${esc(b.name)}</h3>${NB.sample(b)}</div>${link(b)}</div>
 <div class="wall n${photos.length}">${photos.map(([file, alt], i) => `<button type="button" data-of="${b.id}" data-i="${i}"><img src="${esc(src(file))}" alt="${esc(alt)}" loading="lazy"></button>`).join('')}</div></li>`).join('')}</ul></section>`;
   }).join('');

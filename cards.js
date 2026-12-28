@@ -21,14 +21,15 @@ const cardHtml = (p, i) => `<article class="card ${p.look.layout}" data-card="${
   <div class="ft">${reachLinks(p).map((l) => `<a class="ib ${l.k}" ${l.attrs} aria-label="${l.label} ${esc(p.name)}">${icon(l.k)}</a>`).join('')}
   <button class="ib sv" data-save="${p.id}" aria-pressed="${isSaved(p.id)}" aria-label="Save ${esc(p.name)}">${icon('mark')}</button></div></article>`;
 
+const BOARD = daily(PROS);
 const drawCards = () => {
   const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = PROS.filter((p) => {
+  const list = BOARD.filter((p) => {
     const text = [p.name, p.person, p.trade, p.area, p.about, p.category, ...p.services, tagOf(p)?.headline, tagOf(p)?.sub].join(' ').toLowerCase();
     return (!category || p.category === category) && words.every((w) => text.includes(w));
   });
   $('#count').textContent = `${list.length} card${list.length === 1 ? '' : 's'}`;
-  $('#board').innerHTML = list.map((p) => cardHtml(p, PROS.indexOf(p))).join('') || '<p class="none">No card for that yet. Try another word, or check back next week.</p>';
+  $('#board').innerHTML = list.map((p) => cardHtml(p, BOARD.indexOf(p))).join('') || '<p class="none">No card for that yet. Try another word, or check back next week.</p>';
 };
 
 const dealBox = (d) => `<div class="deal"><p class="till"><span>${esc(kindOf(d))}</span><span>${esc(until(d))}</span></p><p><b>${esc(d.headline)}</b> ${esc(d.sub)}</p>${d.who ? `<p class="newonly">${NEW_ONLY.line}</p>` : ''}${d.details ? `<p>${esc(d.details)}</p>` : ''}${d.who ? `<p class="print">${NEW_ONLY.print}</p>` : ''}</div>`;

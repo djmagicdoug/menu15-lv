@@ -3,8 +3,10 @@
 const $ = id => document.getElementById(id), box = $('q');
 document.querySelector('.street').insertAdjacentHTML('afterbegin', Street.hills);
 $('shops').innerHTML = Street.street(NB.PLACES, NB.pins().length + NB.offers().length);
+// Businesses come up in the same daily order as on their own pages
+const ALL = [...Object.keys(APP_SECTIONS).flatMap(sec => daily(NB.PLACES.filter(b => b.sec === sec))), ...APP_COMMUNITY, ...daily(APP_APARTMENTS)];
 function search() {
-  const q = box.value.trim(), found = q ? NB.find(q, [...NB.PLACES, ...APP_COMMUNITY, ...APP_APARTMENTS]) : [];
+  const q = box.value.trim(), found = q ? NB.find(q, ALL) : [];
   document.querySelector('.road').hidden = $('street-shops').hidden = !!q; $('results').hidden = !q;
   history.replaceState(null, '', q ? '?q=' + encodeURIComponent(q) : location.pathname);
   $('say').textContent = !q ? '' : found.length ? `${found.length} found for \u201c${q}\u201d` : `Nothing for \u201c${q}\u201d yet. Try another word.`;
