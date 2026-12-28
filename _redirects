@@ -1,7 +1,6 @@
 /home /  301
 /r/* /menus?open=:splat 302
-/gallery /menus 302
-/gallery/* /menus?open=:splat 302
+/gallery/* /gallery 302
 /menu /menus 302
 /perks /offers 302
 /one-app/* /:splat 302
