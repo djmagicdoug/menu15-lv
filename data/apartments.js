@@ -1,14 +1,14 @@
-/* Apartment communities that share Menu15 with their residents. This is the only file to edit to add, change or remove one.
+/* Apartment complexes that share Menu15 with their residents. This is the only file to edit to add, change or remove one.
    Copy a block, change the details, and give it its own id (small letters and dashes).
 
-   sample     true shows the "Sample" tag, and Call doesn't go anywhere. Leave it out for a real community.
+   sample     true shows the "Sample" tag, and Call doesn't go anywhere. Leave it out for a real complex.
    desc       One short line, shown under the name.
    photo      The big picture, about 960 by 720. The outside of the building works best.
    gallery    Optional: up to 10 photos, such as the pool, the gym or a living room. Start with the big picture.
    lat, lng   Where Directions goes. In Google Maps, right-click the building to copy them.
    amenities  About six short ones.
    about      Two or three sentences.
-   buttons    Optional: up to two, each with a label and a url, such as the community's website. */
+   buttons    Optional: up to two, each with a label and a url, such as the complex's website. */
 window.MENU15_APARTMENTS = [
   {
     id: "copper-wren",
@@ -38,7 +38,7 @@ window.MENU15_APARTMENTS = [
     lng: -115.0995,
     phone: "+17025550123",
     amenities: ["Olympic-size pool", "Garden walking paths", "Gym", "Clubhouse", "Grill and picnic area", "Gated entry"],
-    about: "A quiet, green community in Henderson. The buildings wrap around the pool and gardens, and the clubhouse is open to every resident."
+    about: "A quiet, green complex in Henderson. The buildings wrap around the pool and gardens, and the clubhouse is open to every resident."
   },
   {
     id: "marigold-flats",

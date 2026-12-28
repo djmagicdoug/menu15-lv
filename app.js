@@ -147,7 +147,7 @@ pop.addEventListener('click', e => {
   if (e.target === pop || e.target.closest('.x')) return pop.close();
   const s = e.target.closest('.save');
   if (s) { const on = toggleSave(current); s.setAttribute('aria-pressed', on); s.querySelector('span').textContent = on ? 'Saved' : 'Save'; return; }
-  if (e.target.closest('[data-sample]')) { e.preventDefault(); return toast(`This is a sample ${current.sec === 'apartments' ? 'community' : 'business'}, so this button doesn\u2019t go anywhere yet.`); }
+  if (e.target.closest('[data-sample]')) { e.preventDefault(); return toast(`This is a sample ${current.sec === 'apartments' ? 'complex' : 'business'}, so this button doesn\u2019t go anywhere yet.`); }
   const t = e.target.closest('[data-st]'); if (t) pickTab(+t.dataset.st);
 });
 pop.addEventListener('keydown', e => {

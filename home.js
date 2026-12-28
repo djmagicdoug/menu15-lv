@@ -1,4 +1,4 @@
-/* The street, and one search across restaurants, shops, services, pros, community stories and apartments. */
+/* The street, and one search across restaurants, shops, services, pros, community stories and apartment complexes. */
 (() => {
 const $ = id => document.getElementById(id), box = $('q');
 document.querySelector('.street').insertAdjacentHTML('afterbegin', Street.hills);
