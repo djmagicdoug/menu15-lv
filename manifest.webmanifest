@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Menu15 Las Vegas",
   "short_name": "Menu15",
-  "description": "The menu for your neighborhood. Eat. Shop. Hire. Meet up.",
+  "description": "The menu for your neighborhood. Eat. Shop. Save. Contribute. Discover.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
