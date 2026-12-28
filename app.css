@@ -147,3 +147,10 @@ span.lg.ini:is(.team,.reading,.pets,.cooking){border-radius:50%;box-shadow:none;
 .menu-rest{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;border-top:1px solid var(--rule);padding-top:8px}.menu-rest a{min-height:46px;font-weight:700}
 .street .eat{margin:6px 0 0;font:700 clamp(18px,2.4vw,24px)/1.3 var(--h);color:var(--teal)}
 .newonly{font-weight:700}.print{margin-top:8px;font-size:14px;line-height:1.4;color:var(--sub)}
+
+/* Home Sweet Home: apartment communities, picture first */
+.homes{padding:12px 0 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:34px 32px}
+.home-card{display:block;width:100%;line-height:1.45}.home-card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:12px;background:#e9eff2;margin-bottom:12px}
+.home-card .txt{display:block;margin-top:2px}.home-card .hd{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px}.home-card:hover .hd b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+.front:not(.drawn):not(:has(.badge)){margin-bottom:14px}
+.menu-main small{display:block;font:400 15px/1.3 Lato,system-ui,sans-serif;color:var(--sub);padding-bottom:8px}.menu-main span{padding-top:8px}

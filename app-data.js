@@ -21,5 +21,7 @@ window.APP_COMMUNITY = [
   ...(window.MENU15_STORIES || []).map(s => ({ id: s.id, sec: 'community', kind: s.category, name: s.title, who: s.name, by: s.byline, photo: s.photo, category: s.type, area: s.area, desc: line(s), highlights: s.tags, story: s })),
   ...(window.MENU15_RECIPES || []).map(r => ({ id: r.id, sec: 'community', kind: 'cooking', name: r.name, who: r.by, by: 'By ' + r.by, photo: r.photo, category: r.cat, desc: r.story, highlights: r.ingredients, recipe: r }))
 ];
+// Apartment communities that share the app. They stay out of the Menus and Nearby lists, the map and Saved
+window.APP_APARTMENTS = (window.MENU15_APARTMENTS || []).map(b => ({ ...b, sec: 'apartments', category: 'Apartments' }));
 window.APP_SECTIONS = { menus: 'Menus', nearby: 'Nearby', pros: 'Local Pros' };
 })();
