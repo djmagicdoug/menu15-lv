@@ -2,146 +2,55 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Menu15 Las Vegas | Local menus, shops, services and community</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Your local guide to Las Vegas: real restaurant menus, nearby shops and services, community stories and easy plans.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menu15 Las Vegas: the menu for your neighborhood</title>
+<meta name="description" content="Menus, shops, services and local pros around Las Vegas, in one place.">
+<meta name="robots" content="noindex"><!-- Remove at launch, with robots.txt -->
+<meta name="theme-color" content="#cde9ee">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Menu15 Las Vegas">
-<meta property="og:title" content="Menu15 Las Vegas">
-<meta property="og:description" content="Your local guide to Las Vegas: real restaurant menus, nearby shops and services, community stories and easy plans.">
-<meta property="og:image" content="https://lv.menu15.com/img/og-menu15.jpg">
-<meta name="theme-color" content="#176B87">
-<link rel="icon" href="/img/icon-192.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:title" content="The menu for your neighborhood">
+<meta property="og:description" content="Menus, shops, services and local pros around Las Vegas, in one place.">
+<meta property="og:image" content="https://lv.menu15.com/img/og-neighborhood.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JETN2H1LY2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JETN2H1LY2',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{--ink:#1E2930;--sub:#566570;--line:#D5DFE5;--soft:#E9EFF2;--bg:#F7F9FA;--teal:#176B87;--coral:#C25440;--H:Montserrat,system-ui,sans-serif;--F:Montserrat,system-ui,sans-serif}
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{background:var(--bg);color:var(--ink);font:16px/1.6 Lato,system-ui,sans-serif}
-  button,input{font:inherit}
-  button{cursor:pointer}
-  a{color:inherit}
-  [hidden]{display:none!important}
-  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .top .wrap{display:flex;align-items:center;height:96px;gap:14px}
-  .top img{display:block;height:78px;width:auto}@media(max-width:720px){.top img{height:60px}}
-  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:var(--ink);text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
-  .tnav a[aria-current="page"]{color:var(--teal)}
-  @media(max-width:720px){.tnav{display:none}}
-  .phero{position:relative;min-height:320px;display:flex;align-items:flex-end;color:#fff;background:#3a2f28 center/cover no-repeat;isolation:isolate}
-  .phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.45) 0%,rgba(20,16,12,.3) 40%,rgba(20,16,12,.85) 100%)}
-  .phero .wrap{width:100%;padding-top:70px;padding-bottom:32px}
-  .pkick{margin:0 0 10px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#f3e7dc}
-  .phero h1{margin:0;font-family:var(--F);font-weight:700;font-size:clamp(40px,6vw,68px);line-height:1;letter-spacing:-.6px}
-  .plede{margin:12px 0 0;font-size:17px;color:#efe6dd;max-width:600px}
-  @media(max-width:720px){.phero{min-height:260px}}
-
-  .home{padding:28px 16px;max-width:1180px;margin:0 auto}
-  .home:has(> .alerts[hidden]){display:none}
-  .alerts{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0;background:#fff;border:1px solid var(--line);border-left:4px solid #176B87;border-radius:12px;padding:16px 18px;scroll-margin-top:90px}
-  .alerts-ico{color:#176B87;flex:0 0 auto}
-  .alerts-txt{flex:1 1 240px}
-  .alerts h2{margin:0 0 3px;font:800 17px var(--H)}
-  .alerts p{margin:0;color:var(--sub);font-size:14.5px}
-  .alerts-btn{border:0;border-radius:999px;background:#C25440;color:#fff;font:700 14px var(--H);padding:11px 18px;cursor:pointer}
-  .alerts-btn:disabled{opacity:.6}
-  .ft{border-top:1px solid var(--line);background:#fff;padding:28px 0;text-align:center;color:var(--sub);font-size:14px}
-  .ft img{width:130px;height:auto}
-  .ft p{margin:10px 0 0}
-</style>
-<link rel="stylesheet" href="/m15-look.css">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:wght@700&family=Montserrat:wght@700;800&display=swap">
+<link rel="stylesheet" href="app.css">
 </head>
-<body data-tab="home">
-<header class="top"><div class="wrap">
-  <a href="/"><img src="/img/menu15-awning.svg" alt="Menu15 home" width="148" height="70"></a>
-  <nav class="tnav" aria-label="Main"><a href="/menus">Menus</a><a href="/community">Community</a><a href="/menus?map=all">Map</a></nav>
-</div></header>
-
-<main id="main">
-<section class="street">
-  <div class="sun" aria-hidden="true"></div>
-  <div class="wrap">
-    <h1>Business and Community</h1>
-    <p class="sub1">Explore nearby restaurants, local shops, services and community stories. Join the conversation.</p>
-    <div id="shops"><ul class="shops"><li><a href="/menus">Local menus</a></li><li><a href="/community">Community</a></li><li><a href="/plans">Make Plans</a></li><li><a href="/perks">Perks for locals</a></li></ul></div>
-  </div>
-  <div class="road" aria-hidden="true"></div>
-</section>
-<div class="home">
-  <section class="alerts" id="alerts" aria-labelledby="alerts-title" hidden>
-    <svg class="alerts-ico" aria-hidden="true" focusable="false" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
-    <div class="alerts-txt"><h2 id="alerts-title">Get Menu15 alerts</h2><p id="alerts-msg">A quick heads-up when new spots join, plus local happenings and new Community stories. A few a month, no spam.</p></div>
-    <button type="button" class="alerts-btn" id="alerts-btn">Turn on alerts</button>
-  </section>
-</div>
+<body class="home">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a href="./"><img src="img/menu15.svg" alt="Menu15 home" width="114" height="54"></a>
+<nav class="tnav" aria-label="Main"><a href="menus">Menus</a><a href="nearby">Nearby</a><a href="pros">Local Pros</a><a href="offers">Specials</a><a href="community">Community</a><button type="button" class="more-open" aria-haspopup="dialog">More</button></nav><a class="finder" href="./#search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.700" cy="10.700" r="7"/><path d="m16 16 5 5"/></svg>Search</a></div></header>
+<main id="main" tabindex="-1">
+<section class="street"><div class="sun" aria-hidden="true"></div><div class="wrap">
+<h1>The menu for your neighborhood</h1><!-- was: Find it in your neighborhood -->
+<p class="eat">Eat. Shop. Hire. Meet up.</p>
+<form class="find" id="find" role="search"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.700" cy="10.700" r="7"/><path d="m16 16 5 5"/></svg><input id="q" type="search" placeholder="Tacos, a haircut, a handyman" aria-label="Search menus, shops, services, pros and stories" autocomplete="off" enterkeyhint="search"></form>
+<div id="street-shops"><div id="shops"><ul><li><a href="menus">Menus</a></li><li><a href="nearby">Nearby</a></li><li><a href="pros">Local Pros</a></li><li><a href="community">Community</a></li><li><a href="plans">Make Plans</a></li><li><a href="offers">Specials and announcements</a></li></ul></div></div>
+</div><div class="road" aria-hidden="true"></div></section>
+<div class="wrap" id="results" hidden><p class="count" id="say" role="status"></p><div class="groups" id="groups"></div></div>
 </main>
-
-<footer class="ft"><div class="wrap"><img src="/img/menu15-awning.svg" alt="Menu15, Discover Local" width="136" height="64"><p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV <span aria-hidden="true">&middot;</span> <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p></div></footer>
-<script src="/data/restaurants.js"></script>
-<script src="/data/nearby.js"></script>
-<script src="/m15-street.js"></script>
-<script>
-(function () {
-  var S = window.M15Street;
-  document.querySelector('.street').insertAdjacentHTML('afterbegin', S.hills);
-  document.getElementById('shops').innerHTML = S.street();
-})();
-</script>
-<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
-<script>
-window.OneSignalDeferred=window.OneSignalDeferred||[];
-OneSignalDeferred.push(function(OneSignal){
-  return OneSignal.init({
-    appId:"44bf11be-740b-4405-b49b-f54961a981c7",
-    serviceWorkerPath:"sw.js",
-    serviceWorkerParam:{scope:"/"},
-    notifyButton:{enable:false},
-    promptOptions:{slidedown:{prompts:[{type:"push",autoPrompt:false,text:{actionMessage:"Get a heads-up when new spots join Menu15.",acceptButton:"Allow",cancelButton:"No thanks"}}]}}
-  }).then(function(){window.dispatchEvent(new Event("menu15-onesignal-ready"))});
-});
-</script>
-<script>
-(function () {
-  var box = document.getElementById('alerts'), btn = document.getElementById('alerts-btn'), title = document.getElementById('alerts-title'), msg = document.getElementById('alerts-msg');
-  function track(n) { try { if (window.gtag) gtag('event', n); } catch (e) {} }
-  var isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
-  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
-  function on() { title.textContent = 'Alerts are on'; msg.textContent = 'You\u2019ll get a heads-up when new spots join. You can turn alerts off anytime in your phone or browser settings.'; btn.hidden = true; box.hidden = false; }
-  function blocked() { title.textContent = 'Alerts are turned off'; msg.textContent = 'Notifications for Menu15 are blocked on this device. To turn them on, allow notifications for lv.menu15.com in your browser or phone settings.'; btn.hidden = true; box.hidden = false; }
-  if (isIOS && !standalone) { msg.textContent = 'On iPhone, add Menu15 to your Home Screen first (tap Share, then Add to Home Screen), then open it from there to turn on alerts.'; btn.hidden = true; box.hidden = false; return; }
-  function ready() {
-    var OS = window.OneSignal;
-    if (!OS || !OS.Notifications || !OS.Notifications.isPushSupported()) return;
-    if (OS.User && OS.User.PushSubscription && OS.User.PushSubscription.optedIn) { on(); return; }
-    if (OS.Notifications.permissionNative === 'denied') { blocked(); return; }
-    box.hidden = false;
-    btn.addEventListener('click', function () {
-      track('alerts_click'); btn.disabled = true;
-      var p = OS.User && OS.User.PushSubscription && OS.Notifications.permission ? OS.User.PushSubscription.optIn() : OS.Notifications.requestPermission();
-      Promise.resolve(p).then(function () {
-        setTimeout(function () {
-          if (OS.User.PushSubscription.optedIn) { track('alerts_on'); on(); }
-          else if (OS.Notifications.permissionNative === 'denied') blocked();
-          else btn.disabled = false;
-        }, 600);
-      }).catch(function () { btn.disabled = false; });
-    });
-    OS.User.PushSubscription.addEventListener('change', function (ev) { if (ev && ev.current && ev.current.optedIn) on(); });
-  }
-  if (window.OneSignal && window.OneSignal.Notifications) ready(); else addEventListener('menu15-onesignal-ready', ready, { once: true });
-})();
-</script>
-<script src="/m15-shell.js"></script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<footer class="foot">
+<p>SixCrd presents</p><img src="img/menu15.svg" alt="Menu15" width="114" height="54">
+<nav aria-label="More"><a href="community">Community</a><a href="plans">Make Plans</a><a href="tip">Tip calculator</a><a href="offers">Specials</a><a href="map">Map</a><a href="about">About</a><a href="about#business">Get listed</a><a href="about#contact">Contact</a></nav>
+<p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV <span aria-hidden="true">&middot;</span> <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p>
+</footer>
+<nav class="tabs" aria-label="App pages"><a href="./" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a href="menus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a3 3 0 0 0 3 0V3M8.500 11v10M17 3c-2 1-3 4-3 8h3zM17 3v18"/></svg><span>Menus</span></a><a href="nearby"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M14 20v-5h3v5"/></svg><span>Nearby</span></a><a href="pros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.500"/><path d="M13 10h5M13 14h3"/></svg><span>Pros</span></a><button type="button" class="more-open" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button></nav>
+<script src="data/menus.js"></script>
+<script src="data/places.js"></script>
+<script src="data/pros.js"></script>
+<script src="data/community.js"></script>
+<script src="small-print.js"></script>
+<script src="app-data.js"></script>
+<script src="street.js"></script>
+<script src="app.js"></script>
+<script src="home.js"></script>
+<script src="more.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

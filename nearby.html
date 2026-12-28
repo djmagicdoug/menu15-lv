@@ -2,239 +2,56 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Nearby | Menu15 Las Vegas</title>
-<meta name="robots" content="noindex">
-<meta name="description" content="Local shops and services in your part of Las Vegas.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nearby, Menu15 Las Vegas</title>
+<meta name="description" content="Menus, shops, services and local pros around Las Vegas, in one place.">
+<meta name="robots" content="noindex"><!-- Remove at launch, with robots.txt -->
+<meta name="theme-color" content="#cde9ee">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Menu15 Las Vegas">
-<meta property="og:title" content="Nearby | Menu15 Las Vegas">
-<meta property="og:description" content="Local shops and services in your part of Las Vegas.">
-<meta property="og:image" content="https://lv.menu15.com/img/og-menu15.jpg">
-<meta name="theme-color" content="#176B87">
-<link rel="icon" href="/img/icon-192.png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="manifest" href="/manifest.webmanifest">
+<meta property="og:title" content="Nearby, Menu15 Las Vegas">
+<meta property="og:description" content="Menus, shops, services and local pros around Las Vegas, in one place.">
+<meta property="og:image" content="https://lv.menu15.com/img/og-neighborhood.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-JETN2H1LY2"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-JETN2H1LY2',{allow_google_signals:false,allow_ad_personalization_signals:false});</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root{--ink:#1E2930;--sub:#566570;--line:#D5DFE5;--soft:#E9EFF2;--bg:#F7F9FA;--teal:#176B87;--coral:#C25440;--H:Montserrat,system-ui,sans-serif;--F:Montserrat,system-ui,sans-serif}
-  *{box-sizing:border-box}
-  html,body{margin:0}
-  body{background:var(--bg);color:var(--ink);font:16px/1.5 Lato,system-ui,sans-serif}
-  button,select{font:inherit}
-  a{color:inherit}
-  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
-  .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-  .top .wrap{display:flex;align-items:center;height:96px;gap:14px}
-  .top img{display:block;height:78px;width:auto}@media(max-width:720px){.top img{height:60px}}
-  .top .back{margin-left:auto;color:var(--teal);text-decoration:none;font:700 13px var(--H);letter-spacing:1.2px;text-transform:uppercase}
-
-  .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0 10px}
-  .anchor{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:0 0 0 12px}
-  .anchor span{font:700 13px var(--H);color:var(--sub);white-space:nowrap}
-  .anchor select{border:0;background:none;height:44px;padding:0 10px;font-weight:700;color:var(--ink);cursor:pointer;max-width:220px}
-  .count{color:var(--sub);font-size:14px;margin:8px 0 12px}
-
-  /* Pop-up */
-  dialog{border:0;padding:0;color:var(--ink)}
-  .pop{width:min(480px,calc(100% - 20px));max-height:calc(100% - 20px);border-radius:12px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto}
-  .pop::backdrop{background:rgba(10,22,40,.55)}
-  .x{position:absolute;right:10px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
-  .pfr{padding:0 6px}.pfr .photo{border-radius:0}.pfr .badge{left:12px}.pfr .m15front{margin-bottom:38px}.pfr .drawn{padding-top:26px;margin-bottom:8px;max-width:230px}
-  .pb{padding:4px 18px 18px}
-  .pb .cat2{font:800 11px var(--H);letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
-  .pb h2{margin:2px 0 2px;font:800 22px/1.2 var(--H)}
-  .pb .ds{color:var(--sub);font-size:14.5px}
-  .about{margin:0 0 10px;font-size:15px}
-  .hl{margin:0 0 12px;padding-left:18px;font-size:14.5px}
-  .near{font-size:14px;color:var(--sub);margin:0 0 12px}
-  .b2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-  .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 8px;border-radius:8px;text-decoration:none;text-align:center;font:700 14px var(--H);border:1.5px solid var(--teal);background:#fff;color:var(--teal)}
-  .btn.solid{background:var(--teal);color:#fff}
-  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:#1E2930;text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
-  @media(max-width:720px){.tnav{display:none}}
-
-  @media(max-width:720px){.top .wrap,.m15top .w{height:76px!important}}
-  .pop.wide{width:min(560px,calc(100% - 20px))}
-  .svc{margin:4px 0 14px;border-top:1px solid var(--line);padding-top:12px}
-  .svc h3{margin:0 0 8px;font:800 12.5px var(--H);letter-spacing:2px;text-transform:uppercase;color:var(--teal)}
-  .stabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-  .stabs button{border:1px solid var(--line);background:#fff;color:var(--teal);border-radius:999px;padding:6px 12px;font:700 13px var(--H);cursor:pointer}
-  .stabs button[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
-  .spanel ul{list-style:none;margin:0;padding:0}
-  .spanel li{padding:7px 0;border-bottom:1px dashed var(--line)}
-  .spanel li:last-child{border-bottom:0}
-  .sr1{display:flex;align-items:baseline;gap:6px}
-  .sn{font-weight:700;font-size:15px}
-  .sr1 .lead{flex:1;border-bottom:1px dotted #b8c4cc;transform:translateY(-4px);min-width:12px}
-  .sp{font:800 14.5px var(--H);color:#C25440;white-space:nowrap}
-  .sd{font-size:13.5px;color:var(--sub);margin-top:1px}
-  .supd{font-size:12.5px;color:var(--sub);margin:8px 0 0}
-  .gbtn{width:100%;margin-top:8px}
-</style>
-<link rel="stylesheet" href="/m15-look.css">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Lora:wght@700&family=Montserrat:wght@700;800&display=swap">
+<link rel="stylesheet" href="app.css">
 </head>
-<body data-tab="nearby">
-<header class="top"><div class="wrap">
-  <a href="/"><img src="/img/menu15-awning.svg" alt="Menu15 home" width="148" height="70"></a>
-  <nav class="tnav" aria-label="Main"><a href="/menus">Menus</a><a href="/community">Community</a><a href="/menus?map=all">Map</a></nav>
-</div></header>
-
-
-<section class="phero sign-teal" aria-labelledby="nb-h1">
-  <div class="wrap">
-    <h1 id="nb-h1">Nearby</h1>
-    <p class="plede">Local shops and services where you live and work. Find what&rsquo;s close, see what&rsquo;s open, and support the businesses in your neighborhood.</p>
-  </div>
-</section>
-<main class="wrap">
-  <div class="tools">
-    <label class="anchor"><span>Show</span><select id="anchor"></select></label>
-  </div>
-  <div class="m15pills" id="cats" role="group" aria-label="Filter by category"></div>
-  <p class="count" id="count" aria-live="polite"></p>
-  <ul id="out" class="m15list"></ul>
+<body data-section="nearby">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top"><div class="wrap"><a href="./"><img src="img/menu15.svg" alt="Menu15 home" width="114" height="54"></a>
+<nav class="tnav" aria-label="Main"><a href="menus">Menus</a><a href="nearby" aria-current="page">Nearby</a><a href="pros">Local Pros</a><a href="offers">Specials</a><a href="community">Community</a><button type="button" class="more-open" aria-haspopup="dialog">More</button></nav><a class="finder" href="./#search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.700" cy="10.700" r="7"/><path d="m16 16 5 5"/></svg>Search</a></div></header>
+<main id="main" tabindex="-1">
+<section class="sign "><div class="wrap"><h1>Nearby</h1><p>Get to know the shops and services in your neighborhood.</p></div></section>
+<div class="wrap">
+<div class="bar"><p class="count" id="count" role="status"></p><button type="button" id="clear" hidden>Clear</button><button type="button" class="btn" id="filter-open" aria-haspopup="dialog"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span>Filter<span id="filter-n"></span></span></button><a class="btn" href="map?show=nearby"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-2-5-7-7-7-12a7 7 0 0 1 14 0c0 5-5 7-7 12z"/><circle cx="12" cy="9" r="2.500"/></svg>Map</a></div>
+<div class="pills" id="cats" role="group" aria-label="Kind of place"></div>
+<button type="button" class="far" data-far>Show how far away each one is</button>
+<ul class="list" id="list"></ul>
+<section id="next" aria-labelledby="next-h" hidden><h2 id="next-h">Opens next</h2><ul class="list" id="next-list"></ul></section>
+</div>
+<dialog id="filter" aria-labelledby="filter-h"><h2 id="filter-h">Filter</h2><label>Where<select id="where"></select></label><label class="check"><input type="checkbox" id="only-open">Only places open now</label><button type="button" class="btn solid" data-done>Show places</button></dialog>
 </main>
-<dialog class="pop" id="pop" aria-labelledby="p-name"></dialog>
-
-<footer class="ft" style="border-top:1px solid #D5DFE5;background:#fff;padding:28px 16px;text-align:center;color:#566570;font:14px/1.5 Lato,system-ui,sans-serif;margin-top:32px"><img src="/img/menu15-awning.svg" alt="Menu15, Discover Local" width="136" height="64" ><p style="margin:10px 0 0">Demo listings shown while Menu15 Las Vegas gets set up. <a href="https://sixcrdpolicies.sixcrd.com/" style="color:#176B87">Terms and Privacy</a></p></footer>
-
-<script src="/data/restaurants.js"></script>
-<script src="/data/nearby.js"></script>
-<script src="/m15-perk.js"></script>
-<script src="/m15-street.js"></script>
-<script>
-(function () {
-  var N = (window.MENU15_NEARBY || []).slice(), R = window.MENU15_RESTAURANTS || [];
-  var CAT = ['Shopping', 'Personal Care', 'Pet Services', 'Fitness', 'Services'];
-  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function miles(a, b) { var t = Math.PI / 180, dl = (b.lat - a.lat) * t, dg = (b.lng - a.lng) * t;
-    var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * 3958.8 * Math.asin(Math.sqrt(x)); }
-  function mi(d) { return d < 0.1 ? 'Right here' : d.toFixed(1) + ' mi'; }
-
-  var qs = new URLSearchParams(location.search);
-  var state = { cat: '', where: qs.get('near') ? 'r:' + qs.get('near') : (qs.get('area') ? 'area:' + qs.get('area') : '') }, me = null;
-  var anchorSel = document.getElementById('anchor');
-  var AREAS = N.map(function (b) { return b.area; }).filter(function (a, i, arr) { return a && arr.indexOf(a) === i; }).sort();
-  function fillSel() {
-    var rq = state.where.indexOf('r:') === 0 ? R.filter(function (r) { return 'r:' + r.id === state.where; })[0] : null;
-    anchorSel.innerHTML = '<option value="">All of Las Vegas</option><option value="me">Near me</option>' +
-      '<optgroup label="Neighborhoods">' + AREAS.map(function (a) { return '<option value="area:' + esc(a) + '">' + esc(a) + '</option>'; }).join('') + '</optgroup>' +
-      (rq ? '<option value="r:' + esc(rq.id) + '">Around ' + esc(rq.name) + '</option>' : '');
-    anchorSel.value = state.where;
-  }
-  fillSel();
-
-  function anchorPt() {
-    if (state.where === 'me') return me;
-    if (state.where.indexOf('r:') === 0) return R.filter(function (r) { return 'r:' + r.id === state.where; })[0] || null;
-    return null;
-  }
-  function list() {
-    var a = anchorPt();
-    N.forEach(function (b) { b.d = a && b.lat != null ? miles(a, b) : null; });
-    var l = N.filter(function (b) { return !state.cat || b.category === state.cat; });
-    if (state.where.indexOf('area:') === 0) { var ar = state.where.slice(5); l = l.filter(function (b) { return b.area === ar; }); }
-    if (state.where.indexOf('r:') === 0 && a) l = l.filter(function (b) { return b.d != null && b.d <= 3; });
-    if (a) l = l.slice().sort(function (x, y) { return (x.d == null ? 1e9 : x.d) - (y.d == null ? 1e9 : y.d); });
-    return { items: l, anchor: a };
-  }
-  function row(b, i) {
-    var dishes = M15Street.dishes(b);
-    return '<li><button type="button" class="m15item" data-n="' + i + '">' + M15Street.badge(b) +
-      '<span class="bd2"><span class="hd2"><b>' + esc(b.name) + '</b>' + (b.joined && Date.parse(b.joined) >= Date.now() - 30 * 864e5 ? '<span class="m15new">New</span>' : '') + '</span>' +
-      '<span class="meta">' + esc(b.category) + ', ' + esc(b.area) + (b.d != null ? ', ' + mi(b.d) : '') + '</span>' +
-      M15Street.tag(b) + (dishes || '<span class="txt">' + esc(b.desc) + '</span>') +
-      (b.offer ? '<span class="pk">Perk: ' + esc(b.offer.title || b.offer) + '</span>' : '') + '</span></button></li>';
-  }
-  function render() {
-    var res = list(), out = document.getElementById('out');
-    var present = {}; N.forEach(function (b) { present[b.category] = 1; });
-    document.getElementById('cats').innerHTML = ['All'].concat(CAT.filter(function (k) { return present[k]; }), Object.keys(present).filter(function (k) { return CAT.indexOf(k) < 0; }).sort()).map(function (k) {
-      var v = k === 'All' ? '' : k; return '<button type="button" class="cat" data-cat="' + esc(v) + '" aria-pressed="' + (state.cat === v) + '">' + esc(k) + '</button>';
-    }).join('');
-    out.innerHTML = res.items.map(function (b) { var i = N.indexOf(b); return row(b, i); }).join('') ||
-      '<li style="grid-column:1/-1;color:var(--sub)">Nothing in this category near here yet.</li>';
-    document.getElementById('count').textContent = res.items.length + (res.items.length === 1 ? ' place' : ' places') + (state.where === 'me' && res.anchor ? ' near you, closest first' : state.where.indexOf('r:') === 0 && res.anchor ? ' within 3 miles of ' + res.anchor.name + ', closest first' : state.where.indexOf('area:') === 0 ? ' in ' + state.where.slice(5) : ' across Las Vegas');
-  }
-  var pop = document.getElementById('pop'), opener = null;
-  function bpics(b) { return (b.gallery && b.gallery.length ? b.gallery : (b.photo ? [b.photo] : [])).slice(0, 10); }
-  function svcMenu(b) {
-    if (!b.menu || !b.menu.length) return '';
-    var label = b.category === 'Shopping' ? 'Products & prices' : 'Services & prices';
-    var tabs = b.menu.length > 1 ? '<div class="stabs" role="tablist" aria-label="' + esc(label) + '">' + b.menu.map(function (s, k) { return '<button type="button" role="tab" id="st-' + k + '" aria-controls="sp-' + k + '" aria-selected="' + (k ? 'false' : 'true') + '" tabindex="' + (k ? -1 : 0) + '" data-st="' + k + '">' + esc(s.title) + '</button>'; }).join('') + '</div>' : '';
-    return '<section class="svc" aria-labelledby="svc-h"><h3 id="svc-h">' + label + '</h3>' + tabs +
-      b.menu.map(function (s, k) {
-        return '<div class="spanel" id="sp-' + k + '"' + (b.menu.length > 1 ? ' role="tabpanel" aria-labelledby="st-' + k + '"' : '') + (k ? ' hidden' : '') + '><ul>' + s.items.map(function (it) {
-          return '<li><div class="sr1"><span class="sn">' + esc(it[0]) + '</span><span class="lead" aria-hidden="true"></span><span class="sp">' + esc(it[1]) + '</span></div>' + (it[2] ? '<div class="sd">' + esc(it[2]) + '</div>' : '') + '</li>';
-        }).join('') + '</ul></div>';
-      }).join('') +
-      (b.updated ? '<p class="supd">Prices updated ' + new Date(b.updated + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) + '. Confirm with the business.</p>' : '') + '</section>';
-  }
-  function openBiz(i, from) {
-    var b = N[i], a = anchorPt();
-    opener = from || document.activeElement;
-    pop.innerHTML = '<button type="button" class="x" data-close aria-label="Close"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
-      '<div class="pfr">' + M15Street.front(b, false) + '</div>' +
-      '<div class="pb"><div class="cat2">' + esc(b.category) + '</div><h2 id="p-name">' + esc(b.name) + '</h2><div class="ds">' + esc(b.desc) + '</div>' +
-      M15Street.door(b) +
-      M15Perk(b.offer) +
-      (a && b.lat != null ? '<p class="near">' + (state.where === 'me' ? mi(miles(a, b)) + ' from you' : mi(miles(a, b)) + ' from ' + esc(a.name)) + '</p>' : '') +
-      svcMenu(b) +
-      (b.about ? '<p class="about">' + esc(b.about) + '</p>' : '') +
-      (b.highlights && b.highlights.length ? '<ul class="hl">' + b.highlights.slice(0, 4).map(function (h) { return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
-      '<div class="b2">' + (b.buttons || []).slice(0, 2).map(function (x, n) { return '<a class="btn' + (n ? '' : ' solid') + '" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer">' + esc(x.label) + '<span class="sr"> (opens in a new tab)</span></a>'; }).join('') + '</div>' +
-      (bpics(b).length ? '<a class="btn gbtn" href="/gallery/' + encodeURIComponent(b.id) + '"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg>Gallery' + (bpics(b).length > 1 ? ' (' + bpics(b).length + ' photos)' : '') + '</a>' : '') +
-      '<div class="b2"><a class="btn" href="tel:' + esc(b.phone) + '" aria-label="Call ' + esc(b.name) + '">Call</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=' + b.lat + ',' + b.lng + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a></div>' +
-      '</div>';
-    pop.classList.toggle('wide', !!(b.menu && b.menu.length));
-    var ph = pop.querySelector('.photo');
-    if (ph) ph.addEventListener('error', function () { pop.querySelector('.pfr').innerHTML = M15Street.drawn(b, false); });
-    pop.showModal(); pop.querySelector('.x').focus();
-    try { if (window.gtag && b.menu) gtag('event', 'services_menu_view', { business: b.id }); } catch (e) {}
-  }
-  pop.addEventListener('click', function (e) {
-    if (e.target === pop || e.target.closest('[data-close]')) { pop.close(); return; }
-    var t = e.target.closest('[data-st]'); if (t) selTab(+t.getAttribute('data-st'));
-  });
-  function selTab(k) {
-    pop.querySelectorAll('[data-st]').forEach(function (b2, j) { b2.setAttribute('aria-selected', String(j === k)); b2.tabIndex = j === k ? 0 : -1; if (j === k) b2.focus(); });
-    pop.querySelectorAll('.spanel').forEach(function (p, j) { p.hidden = j !== k; });
-  }
-  pop.addEventListener('keydown', function (e) {
-    var t = e.target.closest('[data-st]'); if (!t || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
-    var all = pop.querySelectorAll('[data-st]'), k = (+t.getAttribute('data-st') + (e.key === 'ArrowRight' ? 1 : -1) + all.length) % all.length; e.preventDefault(); selTab(k);
-  });
-  pop.addEventListener('close', function () { pop.innerHTML = ''; if (opener && opener.isConnected) opener.focus(); });
-  document.addEventListener('click', function (e) {
-    var c = e.target.closest('[data-cat]'); if (c) {
-      var box = document.getElementById('cats'), x = box.scrollLeft; state.cat = c.getAttribute('data-cat'); render(); box.scrollLeft = x;
-      var again = box.querySelector('[aria-pressed="true"]'); if (again) again.focus({ preventScroll: true }); return;
-    }
-    var n = e.target.closest('[data-n]'); if (n) openBiz(+n.getAttribute('data-n'), n);
-  });
-  anchorSel.addEventListener('change', function () {
-    var v = anchorSel.value;
-    if (v === 'me') {
-      if (!window.M15Loc) { anchorSel.value = state.where; return; }
-      document.getElementById('count').textContent = 'Finding you\u2026';
-      M15Loc.get(true, function (p) { me = p; state.where = 'me'; fillSel(); render(); }, function () { anchorSel.value = state.where; render(); });
-      return;
-    }
-    state.where = v; render();
-  });
-  addEventListener('load', function () { if (!state.where && window.M15Loc) M15Loc.get(false, function (p) { me = p; state.where = 'me'; fillSel(); render(); }); });
-  render();
-  var o = qs.get('open'); if (o) { var oi = N.map(function (b) { return b.id; }).indexOf(o); if (oi > -1) openBiz(oi); }
-})();
-</script>
-<script src="/m15-shell.js"></script>
-<script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
+<footer class="foot">
+<p>SixCrd presents</p><img src="img/menu15.svg" alt="Menu15" width="114" height="54">
+<nav aria-label="More"><a href="community">Community</a><a href="plans">Make Plans</a><a href="tip">Tip calculator</a><a href="offers">Specials</a><a href="map">Map</a><a href="about">About</a><a href="about#business">Get listed</a><a href="about#contact">Contact</a></nav>
+<p>&copy; 2026 SixCrd <span aria-hidden="true">&middot;</span> Las Vegas, NV <span aria-hidden="true">&middot;</span> <a href="https://sixcrdpolicies.sixcrd.com/">Terms and Privacy</a></p>
+</footer>
+<nav class="tabs" aria-label="App pages"><a href="./"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg><span>Home</span></a><a href="menus"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a3 3 0 0 0 3 0V3M8.500 11v10M17 3c-2 1-3 4-3 8h3zM17 3v18"/></svg><span>Menus</span></a><a href="nearby" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M14 20v-5h3v5"/></svg><span>Nearby</span></a><a href="pros"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="12" r="2.500"/><path d="M13 10h5M13 14h3"/></svg><span>Pros</span></a><button type="button" class="more-open" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button></nav>
+<script src="data/menus.js"></script>
+<script src="data/places.js"></script>
+<script src="data/pros.js"></script>
+<script src="small-print.js"></script>
+<script src="app-data.js"></script>
+<script src="street.js"></script>
+<script src="app.js"></script>
+<script src="list.js"></script>
+<script src="more.js"></script>
+<script src="site.js"></script>
 </body>
 </html>

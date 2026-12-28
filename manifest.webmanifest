@@ -2,12 +2,12 @@
   "id": "/",
   "name": "Menu15 Las Vegas",
   "short_name": "Menu15",
-  "description": "Real menus from the kitchens around you.",
+  "description": "The menu for your neighborhood. Eat. Shop. Hire. Meet up.",
   "start_url": "/?source=app",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#176B87",
+  "background_color": "#cde9ee",
+  "theme_color": "#cde9ee",
   "categories": ["food", "lifestyle"],
   "icons": [
     {"src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -15,7 +15,7 @@
     {"src": "/img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ],
   "shortcuts": [
-    {"name": "Make Plans", "url": "/plans"},
-    {"name": "Community", "url": "/community"}
+    {"name": "Menus", "url": "/menus"},
+    {"name": "Make Plans", "url": "/plans"}
   ]
 }

@@ -1,9 +1,11 @@
 /* Menu15 service worker: fresh pages and data first, saved copies when offline. */
-// Push alerts (OneSignal) run inside this same service worker
+// Phones that turned on alerts in the earlier site still get them through OneSignal
 try { importScripts('https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.sw.js'); } catch (err) {}
 
-const VERSION = 'menu15-v24';
-const SHELL = ['/', '/menus', '/offline.html', '/m15-shell.js', '/m15-perk.js', '/m15-street.js', '/m15-look.css', '/img/menu15-awning.svg', '/img/icon-192.png'];
+const VERSION = 'menu15-v25';
+const SHELL = ['/', '/menus', '/nearby', '/pros', '/offers', '/community', '/story', '/plans', '/tip', '/about', '/map', '/saved', '/offline',
+  '/about.js', '/app-data.js', '/app.css', '/app.js', '/cards.js', '/community.js', '/data/community.js', '/data/menus.js', '/data/places.js', '/data/pros.js', '/home.js', '/list.js', '/lp.js', '/map.js', '/more.js', '/offers.js', '/plans.js', '/pros.css', '/saved.js', '/site.js', '/small-print.js', '/story.js', '/street.js', '/tip.js', '/tools.css',
+  '/img/menu15.svg', '/img/menu15-awning.svg', '/img/icon-192.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -21,7 +23,7 @@ self.addEventListener('fetch', e => {
     e.respondWith(fetch(req).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(isCode ? url.origin + url.pathname : req, copy)); }
       return res;
-    }).catch(() => caches.match(isCode ? url.origin + url.pathname : req).then(r => r || (isPage ? caches.match('/offline.html') : undefined))));
+    }).catch(() => caches.match(isCode ? url.origin + url.pathname : req, { ignoreSearch: isPage }).then(r => r || (isPage ? caches.match('/offline') : undefined))));
     return;
   }
   if (isMedia) {
