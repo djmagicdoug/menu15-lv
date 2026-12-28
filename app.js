@@ -34,9 +34,11 @@ const icon = (n, s = 18) => `<svg aria-hidden="true" width="${s}" height="${s}" 
 // A story's picture is its author, pet or dish; initials stand in when there's no picture
 const face = b => `<span class="lg ini ${b.kind}" aria-hidden="true">${esc(b.who.split(' ').slice(0, 2).map(w => w[0]).join(''))}${b.photo ? `<img src="${esc(b.photo)}" alt="" loading="lazy">` : ''}</span>`;
 const storyRow = b => `<li><a class="item" href="story?id=${b.id}">${face(b)}<span class="bd"><span class="hd"><b>${esc(b.name)}</b></span><span class="meta">${esc(b.by)}</span><span class="st go">${esc(b.category)}</span><span class="txt two">${esc(b.desc)}</span></span></a></li>`;
+const homeRow = b => `<li><button type="button" class="item" data-id="${b.id}"><img class="lg" src="${esc(b.photo)}" alt="" width="56" height="56" loading="lazy"><span class="bd"><span class="hd"><b>${esc(b.name)}</b>${sample(b)}</span><span class="meta">${esc(b.category)}, ${esc(b.area)}${distance(b) && ', ' + distance(b)}</span><span class="txt">${esc(b.desc)}</span></span></button></li>`;
 document.addEventListener('error', e => { if (e.target.matches && e.target.matches('.ini img')) e.target.remove(); }, true);
 function row(b) {
   if (b.sec === 'community') return storyRow(b);
+  if (b.sec === 'apartments') return homeRow(b);
   const deal = b.pin || b.offer;
   const [a, z] = b.sec === 'pros' ? [`<a class="item" href="pros#${b.id}">`, '</a>'] : [`<button type="button" class="item" data-id="${b.id}">`, '</button>'];
   return `<li>${a}${S.badge(b)}<span class="bd"><span class="hd"><b>${esc(b.name)}</b>${b.isNew ? '<span class="new">New</span>' : ''}${sample(b)}</span><span class="meta">${esc(b.category)}, ${esc(b.area)}${distance(b) && ', ' + distance(b)}</span>${b.sec === 'pros' ? '<span class="st go">Comes to you</span>' : S.tag(b)}${S.dishes(b) || `<span class="txt">${esc(b.desc)}</span>`}${deal ? `<span class="pk">${kind(deal)}: ${esc(deal.title)}${deal.who ? ', new customers only' : ''}</span>` : ''}</span>${z}</li>`;
@@ -120,20 +122,21 @@ const far = b => distance(b) ? distance(b) + (distance(b) === 'Right here' ? '' 
 document.addEventListener('here', () => { const d = pop.querySelector('.dist'); if (d) d.innerHTML = far(current); });
 function open(b, from) {
   opener = from || null; current = b;
+  const home = b.sec === 'apartments', call = home ? 'Call ' + b.phone.replace(/^\+1(\d{3})(\d{3})/, '($1)\u00a0$2\u2011') : 'Call';
   const fake = b.sample ? ' data-sample' : '';
   pop.innerHTML = `<button type="button" class="x" aria-label="Close">${icon('close')}</button><div class="pfr">${S.front(b)}</div>
-<div class="pb"><div class="nm"><div><h2 id="p-name">${esc(b.name)}</h2><p class="addr">${esc(b.address)} <span class="dist" role="status">${far(b)}</span></p></div>${saveButton(b)}</div>
+<div class="pb"><div class="nm"><div><h2 id="p-name">${esc(b.name)}</h2><p class="addr">${esc(b.address)} <span class="dist" role="status">${far(b)}</span></p></div>${home ? '' : saveButton(b)}</div>
 <p class="ds">${b.sec === 'menus' ? '' : `<b>${esc(b.category)}</b> `}${esc(b.desc)} ${sample(b)}</p>
-${S.door(b)}${b.happy ? `<p><b>Happy hour:</b> ${esc(b.happy)}</p>` : ''}
+${home ? '' : S.door(b)}${b.happy ? `<p><b>Happy hour:</b> ${esc(b.happy)}</p>` : ''}
 ${prices(b)}
-<div class="b2"><a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=${b.lat},${b.lng}"${out}>Directions${newTab}</a><a class="btn" href="tel:${esc(b.phone)}"${fake} aria-label="Call ${esc(b.name)}">Call</a>${(b.buttons || []).slice(0, 2).map(x => `<a class="btn" href="${esc(x.url)}"${out}${fake}>${esc(x.label)}${b.sample ? '' : newTab}</a>`).join('')}${b.sec === 'menus' ? `<a class="btn${(b.buttons || []).length === 1 ? '' : ' all'}" href="plans?venue=${encodeURIComponent(b.name)}&amp;cross=${encodeURIComponent(b.address)}&amp;link=${encodeURIComponent(new URL('menus?open=' + b.id, location))}">Make plans here</a>` : ''}</div>
+<div class="b2"><a class="btn solid" href="https://www.google.com/maps/dir/?api=1&amp;destination=${b.lat},${b.lng}"${out}>Directions${newTab}</a><a class="btn" href="tel:${esc(b.phone)}"${fake} aria-label="${esc(call)}, ${esc(b.name)}">${esc(call)}</a>${(b.buttons || []).slice(0, 2).map(x => `<a class="btn" href="${esc(x.url)}"${out}${fake}>${esc(x.label)}${b.sample ? '' : newTab}</a>`).join('')}${b.sec === 'menus' ? `<a class="btn${(b.buttons || []).length === 1 ? '' : ' all'}" href="plans?venue=${encodeURIComponent(b.name)}&amp;cross=${encodeURIComponent(b.address)}&amp;link=${encodeURIComponent(new URL('menus?open=' + b.id, location))}">Make plans here</a>` : ''}</div>
 ${offerBox(b.pin)}${offerBox(b.offer)}
 ${b.cross ? `<section><h3>Cross streets</h3><p>${esc(b.cross)}</p></section>` : ''}
 ${b.amenities ? `<section><h3>Amenities</h3><ul class="amen">${b.amenities.map(a => `<li>${esc(a)}</li>`).join('')}</ul></section>` : ''}
 ${b.about || b.highlights ? `<section><h3>About</h3>${b.about ? `<p>${esc(b.about)}</p>` : ''}${b.highlights ? `<ul class="hl">${b.highlights.slice(0, 5).map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}</section>` : ''}
 ${b.gallery && b.gallery.length > 1 ? `<h3>Photos</h3><ul class="gal" tabindex="0" aria-label="Photos of ${esc(b.name)}">${b.gallery.slice(0, 10).map((g, i) => `<li><img src="${esc(g)}" alt="${esc(b.name)}, photo ${i + 1}" loading="lazy"></li>`).join('')}</ul>` : ''}</div>`;
   const ph = pop.querySelector('.photo');
-  if (ph) ph.addEventListener('error', () => { ph.closest('.pfr').innerHTML = S.drawn(b); });
+  if (ph) ph.addEventListener('error', () => { if (home) ph.remove(); else ph.closest('.pfr').innerHTML = S.drawn(b); });
   pop.showModal(); pop.scrollTop = 0; pop.querySelector('.x').focus();
 }
 function pickTab(k) {
@@ -144,7 +147,7 @@ pop.addEventListener('click', e => {
   if (e.target === pop || e.target.closest('.x')) return pop.close();
   const s = e.target.closest('.save');
   if (s) { const on = toggleSave(current); s.setAttribute('aria-pressed', on); s.querySelector('span').textContent = on ? 'Saved' : 'Save'; return; }
-  if (e.target.closest('[data-sample]')) { e.preventDefault(); return toast('This is a sample business, so this button doesn\u2019t go anywhere yet.'); }
+  if (e.target.closest('[data-sample]')) { e.preventDefault(); return toast(`This is a sample ${current.sec === 'apartments' ? 'community' : 'business'}, so this button doesn\u2019t go anywhere yet.`); }
   const t = e.target.closest('[data-st]'); if (t) pickTab(+t.dataset.st);
 });
 pop.addEventListener('keydown', e => {
@@ -154,7 +157,7 @@ pop.addEventListener('keydown', e => {
 });
 pop.addEventListener('close', () => { document.body.append(toastBox); pop.innerHTML = ''; if (NB.onclose) NB.onclose(current); const back = opener && (opener.isConnected ? opener : document.querySelector(`[data-id="${opener.dataset.id}"]`)); if (back) back.focus(); });
 
-window.NB = { esc, sample, row, face, saved: () => { let cards = []; try { cards = JSON.parse(localStorage.getItem('oneapp-pros')) || []; } catch {} return [...saved, ...cards].map(id => PLACES.find(b => b.id === id)).filter(Boolean); }, offerBox, Here, distance, toast, open, PLACES, setHere, get: id => PLACES.find(b => b.id === id),
+window.NB = { esc, sample, row, face, saved: () => { let cards = []; try { cards = JSON.parse(localStorage.getItem('oneapp-pros')) || []; } catch {} return [...saved, ...cards].map(id => PLACES.find(b => b.id === id)).filter(Boolean); }, offerBox, Here, distance, toast, open, PLACES, setHere, get: id => [...PLACES, ...APP_APARTMENTS].find(b => b.id === id),
   pins: () => PLACES.filter(b => b.pin).sort((a, b) => a.pin.ends < b.pin.ends ? -1 : a.pin.ends > b.pin.ends ? 1 : 0),
   offers: () => PLACES.filter(b => b.offer),
   categories: list => [...new Set(list.map(b => b.category))],
