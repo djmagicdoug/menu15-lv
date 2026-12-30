@@ -216,7 +216,7 @@ window.MENU15_RECIPES = [
       name:"Grandma's Green Chile Chicken Enchiladas",
       by:"Maria Delgado",
       cat:"Dinner",
-      photo:"https://images.sixcrd.com/images/green-chile-enchiladas.jpg",
+      photo:"img/recipes/green-chile-enchiladas.jpg",
       times:["Prep 15 min","Cook 30 min","Serves 6"],
       story:"There's nothing like a pan of these straight from the oven on a Sunday evening. Smoky, creamy, and just the right amount of heat; this one's been in the family for over thirty years.",
       ingredients:[
@@ -240,7 +240,7 @@ window.MENU15_RECIPES = [
       name:"Cottage Cheese Protein Pancakes",
       by:"Terrence Okafor",
       cat:"Breakfast",
-      photo:"https://images.sixcrd.com/images/protein-pancakes.jpg",
+      photo:"img/recipes/protein-pancakes.jpg",
       times:["Prep 10 min","Cook 15 min","Serves 2"],
       story:"Thirty grams of protein hiding inside a stack of real pancakes. No powder, no chalky aftertaste.",
       ingredients:[
@@ -266,7 +266,7 @@ window.MENU15_RECIPES = [
       name:"Crispy Chickpea Power Bowl",
       by:"Renata Alvarez",
       cat:"Lunch",
-      photo:"https://images.sixcrd.com/images/chickpea-power-bowl.jpg",
+      photo:"img/recipes/chickpea-power-bowl.jpg",
       times:["Prep 10 min","Cook 30 min","Serves 2"],
       story:"The lunch that doesn't put you to sleep by 2pm. Crispy roasted chickpeas, greens, and a lemon tahini drizzle.",
       ingredients:[
@@ -293,7 +293,7 @@ window.MENU15_RECIPES = [
       name:"Blueberry Lemon Pound Cake",
       by:"Denise Cartwright",
       cat:"Snacks & Sweets",
-      photo:"https://images.sixcrd.com/images/blueberry-lemon-pound-cake.jpg",
+      photo:"img/recipes/blueberry-lemon-pound-cake.jpg",
       times:["Prep 15 min","Bake 60 min","Makes 1 loaf"],
       story:"This cake disappears fast at every potluck I bring it to. The lemon keeps it bright, the blueberries keep it moist, and people ask about the glaze before they finish their first slice.",
       ingredients:[
