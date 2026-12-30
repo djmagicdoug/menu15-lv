@@ -23,6 +23,7 @@ window.MENU15_APARTMENTS = [
     lng: -115.2795,
     phone: "+17025550123",
     amenities: ["24-hour gym", "Swimming pool", "Private balconies", "Covered parking", "Dog park", "Package lockers"],
+    buttons: [{ label: "Visit Website", url: "https://example.com/copper-wren" }, { label: "View Units", url: "https://example.com/copper-wren/available" }],
     about: "One, two and three bedroom homes in the Southwest, close to groceries, coffee and the 215. Balconies look out over the lawn, and the gym never closes."
   },
   {
@@ -38,6 +39,7 @@ window.MENU15_APARTMENTS = [
     lng: -115.0995,
     phone: "+17025550123",
     amenities: ["Olympic-size pool", "Garden walking paths", "Gym", "Clubhouse", "Grill and picnic area", "Gated entry"],
+    buttons: [{ label: "Visit Website", url: "https://example.com/larkspur-court" }, { label: "View Units", url: "https://example.com/larkspur-court/available" }],
     about: "A quiet, green complex in Henderson. The buildings wrap around the pool and gardens, and the clubhouse is open to every resident."
   },
   {
@@ -53,6 +55,7 @@ window.MENU15_APARTMENTS = [
     lng: -115.2041,
     phone: "+17025550123",
     amenities: ["Shared work space", "Fast Wi-Fi", "Swimming pool", "Yoga studio", "Electric car charging", "Pets welcome"],
+    buttons: [{ label: "Visit Website", url: "https://example.com/marigold-flats" }, { label: "View Units", url: "https://example.com/marigold-flats/available" }],
     about: "Studios and one bedroom homes with full kitchens and big windows. Residents share a work space, a small yoga studio and a pool deck."
   },
   {
@@ -68,6 +71,7 @@ window.MENU15_APARTMENTS = [
     lng: -115.153,
     phone: "+17025550123",
     amenities: ["Rooftop deck", "Gym", "Bike storage", "Garage parking", "Laundry in every home", "Elevator"],
+    buttons: [{ label: "Visit Website", url: "https://example.com/paper-lantern-lofts" }, { label: "View Units", url: "https://example.com/paper-lantern-lofts/available" }],
     about: "High ceilings, big windows and exposed brick in the Arts District. Leave the car in the garage and walk to coffee, art and live music."
   }
 ];
