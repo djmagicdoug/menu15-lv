@@ -169,3 +169,11 @@ span.lg.ini:is(.team,.reading,.pets,.cooking){border-radius:50%;box-shadow:none;
 .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.strip li{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;height:100%}.strip img{width:100%;height:100%;object-fit:contain}
 .v-low{display:flex;align-items:center;justify-content:center;gap:16px;padding:10px 16px calc(14px + var(--foot))}.v-low p{flex:1;max-width:420px;min-height:78px;text-align:center;line-height:1.35}.v-say{display:block}.v-low a{display:inline-flex;align-items:center;min-height:40px;color:#fff;font-weight:700}
 .room-pick{padding-top:18px}@media(max-width:480px){.room-pick{gap:6px}.room-pick button{padding:0 12px}}
+
+/* About: the area map. Each area's color is set in about.html, on its shape and on its dot in the list. */
+.areas-map{margin:16px 0;border:1px solid var(--rule);border-radius:12px;background:#f6eee2;overflow:hidden}.areas-map svg{width:100%;max-width:520px;height:auto;margin:auto;font-family:var(--h);font-weight:700;text-anchor:middle}
+.tint path{transition:opacity .2s}.picked .tint path:not(.on){opacity:.25}.hit path{fill:#0000;cursor:pointer}
+.roads{fill:none;stroke:#fff;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.shields rect{fill:#fff}.shields text{font-size:10px;fill:var(--sub)}.strip-name{font-size:11px;fill:var(--sub)}
+.names{font-size:12.5px;fill:var(--navy);stroke:#ffffffb0;stroke-width:3px;stroke-linejoin:round;paint-order:stroke}
+.page #area-say{margin:0;min-height:76px;padding:12px 16px;background:#fff;border-top:1px solid var(--rule);line-height:1.45}#area-say b{display:block;font-family:var(--h)}
+.areas ul{margin-bottom:16px}.areas li button{display:flex;gap:12px;width:100%;min-height:44px;padding:8px;border-radius:8px}.areas li i{flex:none;width:20px;height:20px;margin-top:3px;border-radius:50%}.areas li b{display:block;font:700 17px/1.4 var(--h)}.areas li small{font-size:16px;color:var(--sub)}.areas li [aria-pressed=true]{background:#e9f4f7}
