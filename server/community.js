@@ -2,8 +2,9 @@
    then emailed with its photo attached. Nothing here publishes anything.
    Everything else on the site is served as plain files. Settings are in wrangler.jsonc. */
 const SECTIONS = {
-  team: { name: 'Meet the Team', need: ['type', 'business', 'listed', 'role', 'story'], needFor: { 'Someone on our team': ['person', 'job'], 'Something we do': ['title'], 'A customer': ['person', 'how'] } },
-  reading: { name: 'Reading Room', need: ['type', 'title', 'story'] },
+  team: { name: 'Meet the Team', need: ['type', 'business', 'listed', 'role', 'story'], needFor: { 'Someone on our team': ['person', 'job'], 'How we do it': ['person', 'job', 'title'], 'A favorite customer': ['person', 'how'] } },
+  reading: { name: 'Reading Room', need: ['title', 'story'], needFor: { 'A book I wrote': [], 'My short story': [], 'My poem': [], 'A book I recommend': ['author'] },
+    most: { 'A book I wrote': [150, 'words'], 'My short story': [750, 'words'], 'My poem': [40, 'lines'], 'A book I recommend': [150, 'words'] } },
   pets: { name: 'Pet Life', need: ['type', 'pet', 'animal', 'story'], photo: true },
   cooking: { name: 'Home Cookin\u2019', need: ['title', 'meal', 'story', 'ingredients', 'prep'], photo: true }
 };
@@ -45,6 +46,8 @@ async function receive(request, env) {
   const extra = section.needFor ? section.needFor[answers.type] : [];
   const missing = [...section.need, ...extra, 'name', 'email'].find(k => !answers[k]);
   if (missing) return reply(400, `Please fill in \u201c${ANSWERS[missing][0]}\u201d.`);
+  const [most, unit] = section.most?.[answers.type] || [];
+  if (most && (answers.story.match(unit === 'words' ? /\S+/g : /^.*\S.*$/gm) || []).length > most) return reply(400, `Please shorten your writing to ${most} ${unit}.`);
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(answers.email)) return reply(400, 'Please check your email address.');
   if (answers.link && !/^https?:\/\//i.test(answers.link)) return reply(400, 'The link should start with https://');
   if (!form.get('reviewed') || !form.get('mine')) return reply(400, 'Please check both boxes before you send.');

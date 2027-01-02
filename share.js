@@ -5,25 +5,27 @@ const { esc } = NB, $ = id => document.getElementById(id), KINDS = COMMUNITY_KIN
 const CLOSED = []; // Sections not taking submissions right now, for example ['reading', 'pets']
 const MAX_PHOTO = 25; // MB, before it's shrunk
 
-// Each question: [name, label, options]. Options: lines (a tall box), note, hint, max, optional
+// Each question: [name, label, options]. Options: lines (a tall box), note, hint, max, optional,
+// and words or rows: the longest it can be. Change those limits in server/community.js too
 const ABOUT_WRITER = ['about', 'A line or two about you', { lines: 2, max: 400, optional: true }];
 const READING = {
-  'Book recommendation': [
+  'A book I wrote': [['title', 'Book title', {}], ['story', 'Tell us about your book', { lines: 6, note: 'What it\u2019s about and who it\u2019s for.', words: 150, max: 1500 }], ABOUT_WRITER],
+  'My short story': [['title', 'Title', {}], ['story', 'Your story', { lines: 12, words: 750, max: 7000 }], ABOUT_WRITER],
+  'My poem': [['title', 'Title', {}], ['story', 'Your poem', { lines: 10, note: 'We\u2019ll keep your line breaks. Blank lines don\u2019t count.', rows: 40, max: 3500 }], ABOUT_WRITER],
+  'A book I recommend': [
     ['title', 'Book title', {}], ['author', 'Author', {}],
-    ['story', 'Why did you love it?', { lines: 7, note: 'No spoilers, please. A few short paragraphs is plenty.', max: 3000 }],
+    ['story', 'Why do you recommend it?', { lines: 6, note: 'No spoilers, please.', words: 150, max: 1500 }],
     ['goodfor', 'Who would enjoy it?', { optional: true, hint: 'Hikers, mystery fans, anyone new to town' }]
-  ],
-  'Short story': [['title', 'Title', {}], ['story', 'Your story', { lines: 12, note: 'Up to about 1,000 words.', max: 7000 }], ABOUT_WRITER],
-  'Poem': [['title', 'Title', {}], ['story', 'Your poem', { lines: 10, note: 'We\u2019ll keep your line breaks.', max: 3000 }], ABOUT_WRITER]
+  ]
 };
 const TEAM = {
   'Someone on our team': [['person', 'Their name', {}], ['job', 'What they do', { hint: 'Bartender' }], ['story', 'What makes them special?', { lines: 7, note: 'One real moment or habit says more than a list.', max: 3000 }]],
-  'Something we do': [['title', 'What\u2019s it about?', { hint: 'How our smoked old fashioned is made' }], ['story', 'Tell us about it', { lines: 7, note: 'How it\u2019s done, who does it, and what most people don\u2019t know.', max: 3000 }]],
-  'A customer': [['person', 'Their name', {}], ['how', 'Are they a regular or new?', { choices: ['Regular', 'New customer'] }], ['story', 'What\u2019s their story?', { lines: 7, max: 3000 }]]
+  'How we do it': [['person', 'Who\u2019s telling it?', {}], ['job', 'What they do', { hint: 'Bartender' }], ['title', 'What\u2019s it about?', { hint: 'How I make a smoked old fashioned' }], ['story', 'In their own words', { lines: 7, note: 'How it\u2019s done, and what most people don\u2019t know about it.', max: 3000 }]],
+  'A favorite customer': [['person', 'Their name', {}], ['how', 'Are they a regular or new?', { choices: ['Regular', 'New customer'] }], ['story', 'Give them a shout-out', { lines: 7, max: 3000 }]]
 };
 const FORMS = {
   team: {
-    guide: ['This section is for businesses with a paid listing in Menus, Nearby or Local Pros.', 'Introduce someone on your team, and what makes them good at what they do.', 'Or show us something interesting about your work: how a bartender builds a drink, or how a shop\u2019s buyer finds new styles.', 'Or spotlight a customer, whether they\u2019re a regular or brand new.', 'Ask them first. They should be happy to be featured.'],
+    guide: ['<b>For business owners with a paid listing</b> in Menus, Nearby or Local Pros.', '<b>Spotlight someone on your team.</b> Tell us who they are and what makes them good at what they do.', '<b>Or let them talk about their job.</b> A bartender could explain how a drink is made. A shop\u2019s buyer could share how they find new styles.', '<b>Got a favorite customer?</b> Give them a shout-out, whether they\u2019re a regular or brand new.', 'Ask them first. They should be happy to be featured.'],
     types: Object.keys(TEAM), questions: type => [
       ['business', 'Your business, as it\u2019s listed on Menu15', {}], ['listed', 'Where you\u2019re listed', { choices: ['Menus', 'Nearby', 'Local Pros'] }], ['role', 'Your role there', { hint: 'Owner, manager, stylist' }],
       ...TEAM[type]
@@ -32,9 +34,9 @@ const FORMS = {
     mine: 'Anyone named or pictured is OK with being featured, and I have permission to share the words and photo.'
   },
   reading: {
-    guide: ['Recommend a book you loved, or send a short story or poem you wrote.', 'Stories and poems need to be your own work.', 'Keep it friendly for all ages.'],
+    guide: ['<b>Writers:</b> if you\u2019ve written a book, tell us about it, in up to 150 words.', 'You can also share your own short story, up to 750 words, or poem, up to 40 lines.', '<b>Readers:</b> recommend a book you love, in up to 150 words. This is for recommendations, not reviews.', 'Keep it friendly for all ages.'],
     types: Object.keys(READING), questions: type => READING[type],
-    photo: ['A photo of you, or one that goes with it', 'Please use your own photo, not a picture from the internet.', false], link: 'Your website or Instagram, or a page about the book.',
+    photo: ['A photo of you, or one that goes with it', 'Please use your own photo, not one from the internet. If you wrote the book, its cover is fine.', false], link: 'Your website or Instagram, or where to find the book.',
     mine: 'The words and photo are mine, or I have permission to share them.'
   },
   pets: {
@@ -75,12 +77,22 @@ function question([name, label, o]) {
   const box = o.choices ? `<select id="${name}" name="${name}"${must}><option value="">Choose one</option>${o.choices.map(c => `<option${c === value ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select>`
     : o.lines ? `<textarea id="${name}" name="${name}" rows="${o.lines}" maxlength="${o.max}"${hint}${by}${must}>\n${esc(value)}</textarea>`
     : `<input id="${name}" name="${name}" maxlength="120" value="${esc(value)}"${hint}${by}${must}>`;
-  return `<div class="field"><label for="${name}">${label}${o.optional ? ' (optional)' : ''}</label>${note}${box}</div>`;
+  const size = o.words || o.rows ? `<p class="note size" id="${name}-size" data-for="${name}" data-most="${o.words || o.rows}" data-unit="${o.words ? 'words' : 'lines'}"></p>` : '';
+  return `<div class="field"><label for="${name}">${label}${o.optional ? ' (optional)' : ''}</label>${note}${box}${size}</div>`;
+}
+// "12 of 150 words" under a box with a limit. Going over stops the form from sending
+function measure() {
+  for (const p of $('fields').querySelectorAll('.size')) {
+    const box = $(p.dataset.for), most = Number(p.dataset.most), unit = p.dataset.unit, n = (box.value.match(unit === 'words' ? /\S+/g : /^.*\S.*$/gm) || []).length;
+    p.textContent = `${n} of ${most} ${unit}`; p.classList.toggle('over', n > most);
+    box.setCustomValidity(n > most ? `Please shorten this to ${most} ${unit}. It\u2019s at ${n} now.` : '');
+  }
 }
 function drawFields() {
   const f = FORMS[kind];
   const types = f.types ? `<fieldset><legend>What is it?</legend><div class="reservation-options">${f.types.map(t => `<label class="reservation-option"><input type="radio" name="type" value="${t}"${t === type ? ' checked' : ''}>${t}</label>`).join('')}</div></fieldset>` : '';
-  $('fields').innerHTML = `<h2>${{ team: 'Your story', reading: 'Your pick or your writing', pets: 'Your pet', cooking: 'Your recipe' }[kind]}</h2>${types}${f.questions(type).map(question).join('')}`;
+  $('fields').innerHTML = `<h2>${{ team: 'Your story', reading: 'Your book, story or poem', pets: 'Your pet', cooking: 'Your recipe' }[kind]}</h2>${types}${f.questions(type).map(question).join('')}`;
+  measure();
 }
 function draw() {
   $('kinds').innerHTML = Object.entries(KINDS).map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${esc(name)}</button>`).join('');
@@ -102,7 +114,7 @@ $('kinds').addEventListener('click', e => {
   history.replaceState(null, '', location.pathname + '?kind=' + kind); draw();
   $('kinds').querySelector('[aria-pressed=true]').focus({ preventScroll: true });
 });
-form.addEventListener('input', e => { if (e.target.closest('#fields') && e.target.name !== 'type') kept[e.target.name] = e.target.value; });
+form.addEventListener('input', e => { if (e.target.closest('#fields') && e.target.name !== 'type') kept[e.target.name] = e.target.value; measure(); });
 $('fields').addEventListener('change', e => {
   if (e.target.name !== 'type') return;
   type = e.target.value; drawFields(); $('fields').querySelector('[name=type]:checked').focus({ preventScroll: true });

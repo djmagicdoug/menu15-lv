@@ -6,8 +6,8 @@ const { esc } = NB, $ = id => document.getElementById(id), qs = new URLSearchPar
 const MEALS = [...new Set(APP_COMMUNITY.filter(b => b.kind === 'cooking').map(b => b.category))];
 const ASK = {
   '': 'Have a story, a pet or a recipe to share?',
-  team: 'Have a paid listing in Menus, Nearby or Local Pros? Tell us about your team, your work or a customer.',
-  reading: 'Loved a book lately, or written a short story or poem? Share it.',
+  team: 'Own a business with a paid listing? Show off your team, how you do it, or a favorite customer.',
+  reading: 'Written a book, a short story or a poem? Have a book to recommend? Share it here.',
   pets: 'Have a pet with a story? Send a photo and a few lines.',
   cooking: 'Got a dish your family asks for? Share the recipe.'
 };
