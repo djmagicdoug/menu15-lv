@@ -2,14 +2,14 @@
    then emailed with its photo attached. Nothing here publishes anything.
    Everything else on the site is served as plain files. Settings are in wrangler.jsonc. */
 const SECTIONS = {
-  team: { name: 'Meet the Team', need: ['person', 'job', 'business', 'how', 'story'] },
+  team: { name: 'Meet the Team', need: ['type', 'business', 'listed', 'role', 'story'], needFor: { 'Someone on our team': ['person', 'job'], 'Something we do': ['title'], 'A customer': ['person', 'how'] } },
   reading: { name: 'Reading Room', need: ['type', 'title', 'story'] },
   pets: { name: 'Pet Life', need: ['type', 'pet', 'animal', 'story'], photo: true },
   cooking: { name: 'Home Cookin\u2019', need: ['title', 'meal', 'story', 'ingredients', 'prep'], photo: true }
 };
 // Every question the form can ask: [label in the email, longest answer]. Keep in step with share.js
 const ANSWERS = {
-  type: ['Type', 40], title: ['Title', 120], author: ['Author', 120], person: ['Who it\u2019s about', 120], job: ['What they do', 120], business: ['Where they work', 120], how: ['How they know them', 60],
+  type: ['Type', 40], title: ['Title', 120], author: ['Author', 120], business: ['Business (check that it has a paid listing)', 120], listed: ['Listed in', 20], role: ['Sender\u2019s role there', 120], person: ['Who it\u2019s about', 120], job: ['What they do', 120], how: ['Regular or new', 20],
   pet: ['Pet\u2019s name', 120], animal: ['Kind of pet', 120], meal: ['Meal', 40], prep_time: ['Prep time', 30], cook_time: ['Cook time', 30], serves: ['Serves', 30],
   story: ['Story', 7000], goodfor: ['Who would enjoy it', 120], about: ['About the writer', 400], facts: ['Fun facts', 600],
   ingredients: ['Ingredients', 2000], prep: ['Getting it ready', 2500], cooking: ['Cooking it', 2500], tip: ['Serving tip', 400],
@@ -41,7 +41,9 @@ async function receive(request, env) {
     if (text.length > max) return reply(400, `\u201c${label}\u201d is too long. Please shorten it.`);
     answers[key] = text;
   }
-  const missing = [...section.need, 'name', 'email'].find(k => !answers[k]);
+  if (section.needFor && !Object.hasOwn(section.needFor, answers.type || '')) return reply(400, 'Please pick what it is.');
+  const extra = section.needFor ? section.needFor[answers.type] : [];
+  const missing = [...section.need, ...extra, 'name', 'email'].find(k => !answers[k]);
   if (missing) return reply(400, `Please fill in \u201c${ANSWERS[missing][0]}\u201d.`);
   if (!/^[^\s@<>,;"]+@[^\s@<>,;"]+\.[^\s@<>,;"]+$/.test(answers.email)) return reply(400, 'Please check your email address.');
   if (answers.link && !/^https?:\/\//i.test(answers.link)) return reply(400, 'The link should start with https://');

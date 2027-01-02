@@ -16,16 +16,20 @@ const READING = {
   'Short story': [['title', 'Title', {}], ['story', 'Your story', { lines: 12, note: 'Up to about 1,000 words.', max: 7000 }], ABOUT_WRITER],
   'Poem': [['title', 'Title', {}], ['story', 'Your poem', { lines: 10, note: 'We\u2019ll keep your line breaks.', max: 3000 }], ABOUT_WRITER]
 };
+const TEAM = {
+  'Someone on our team': [['person', 'Their name', {}], ['job', 'What they do', { hint: 'Bartender' }], ['story', 'What makes them special?', { lines: 7, note: 'One real moment or habit says more than a list.', max: 3000 }]],
+  'Something we do': [['title', 'What\u2019s it about?', { hint: 'How our smoked old fashioned is made' }], ['story', 'Tell us about it', { lines: 7, note: 'How it\u2019s done, who does it, and what most people don\u2019t know.', max: 3000 }]],
+  'A customer': [['person', 'Their name', {}], ['how', 'Are they a regular or new?', { choices: ['Regular', 'New customer'] }], ['story', 'What\u2019s their story?', { lines: 7, max: 3000 }]]
+};
 const FORMS = {
   team: {
-    guide: ['Tell us about someone who works at a Las Vegas business: a server, a barber, a mechanic.', 'Share one real moment or habit that makes them good at what they do.', 'Ask them first. They should be happy to be featured.'],
-    questions: () => [
-      ['person', 'Their name', {}], ['job', 'What they do', { hint: 'Bartender' }], ['business', 'Where they work', {}],
-      ['how', 'How do you know them?', { choices: ['I own or manage the place', 'We work together', 'I\u2019m a customer', 'This is me'] }],
-      ['story', 'What makes them special?', { lines: 7, max: 3000 }]
+    guide: ['This section is for businesses with a paid listing in Menus, Nearby or Local Pros.', 'Introduce someone on your team, and what makes them good at what they do.', 'Or show us something interesting about your work: how a bartender builds a drink, or how a shop\u2019s buyer finds new styles.', 'Or spotlight a customer, whether they\u2019re a regular or brand new.', 'Ask them first. They should be happy to be featured.'],
+    types: Object.keys(TEAM), questions: type => [
+      ['business', 'Your business, as it\u2019s listed on Menu15', {}], ['listed', 'Where you\u2019re listed', { choices: ['Menus', 'Nearby', 'Local Pros'] }], ['role', 'Your role there', { hint: 'Owner, manager, stylist' }],
+      ...TEAM[type]
     ],
-    photo: ['A photo of them', 'One clear photo, with their OK.', false], link: 'The business\u2019s website or Instagram.',
-    mine: 'The person I\u2019m writing about is OK with being featured, and I have permission to share the words and photo.'
+    photo: ['A photo to go with it', 'One clear photo. If someone is in it, please get their OK.', false], link: 'Your website or Instagram.',
+    mine: 'Anyone named or pictured is OK with being featured, and I have permission to share the words and photo.'
   },
   reading: {
     guide: ['Recommend a book you loved, or send a short story or poem you wrote.', 'Stories and poems need to be your own work.', 'Keep it friendly for all ages.'],
@@ -76,7 +80,7 @@ function question([name, label, o]) {
 function drawFields() {
   const f = FORMS[kind];
   const types = f.types ? `<fieldset><legend>What is it?</legend><div class="reservation-options">${f.types.map(t => `<label class="reservation-option"><input type="radio" name="type" value="${t}"${t === type ? ' checked' : ''}>${t}</label>`).join('')}</div></fieldset>` : '';
-  $('fields').innerHTML = `<h2>${{ team: 'About them', reading: 'Your pick or your writing', pets: 'Your pet', cooking: 'Your recipe' }[kind]}</h2>${types}${f.questions(type).map(question).join('')}`;
+  $('fields').innerHTML = `<h2>${{ team: 'Your story', reading: 'Your pick or your writing', pets: 'Your pet', cooking: 'Your recipe' }[kind]}</h2>${types}${f.questions(type).map(question).join('')}`;
 }
 function draw() {
   $('kinds').innerHTML = Object.entries(KINDS).map(([k, name]) => `<button type="button" data-kind="${k}" aria-pressed="${k === kind}">${esc(name)}</button>`).join('');
