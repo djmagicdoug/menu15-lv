@@ -9,7 +9,7 @@ const PAGES = [
   ['tip', 'Tip calculator', '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.500 7h7M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01M15 16h.01"/>'],
   ['saved', 'Saved', '<path d="M6 3h12v18l-6-4.500L6 21z"/>']
 ];
-const REST = [['map', 'Map'], ['about', 'About'], ['about#business', 'Get listed'], ['about#contact', 'Contact'], ['https://sixcrdpolicies.sixcrd.com/', 'Terms and Privacy']];
+const REST = [['map', 'Map'], ['about', 'About'], ['about#business', 'Get listed'], ['about#contact', 'Contact'], ['https://sixcrd.com/terms/', 'Terms and Privacy']];
 
 const page = location.pathname.split('/').pop().replace('.html', ''), here = page === 'story' || page === 'share' ? 'community' : page;
 const now = href => href === here ? ' aria-current="page"' : '';
