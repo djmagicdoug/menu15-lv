@@ -7,7 +7,7 @@ Menus, Nearby, Local Pros and Community in one app at lv.menu15.com, with Make P
 - `app-data.js` joins the listings, `app.js` holds what the pages share (including the open listing), `list.js` runs both Menus and Nearby, `lp.js`, `cards.js` and `pros.css` run Local Pros.
 - `daily.js` mixes the order of businesses once a day, at midnight Las Vegas time, on Menus, Nearby, Local Pros, Home Sweet Home, the Gallery and search. The order in the data files doesn't matter there. "Near me" sorts by distance and Specials by end date instead.
 - `more.js` builds the More menu; its order is the list at the top of that file. `small-print.js` is the wording added to specials for new customers.
-- `share.html` and `share.js` are the Community form. Each section's guidelines and questions are at the top of `share.js`; to pause a section, add it to `CLOSED` there. **The form is a draft and doesn't send anything yet.**
+- `share.html` and `share.js` are the Community form. Each section's guidelines and questions are at the top of `share.js`; to pause a section, add it to `CLOSED` there. Submissions go to `server/community.js`, which saves them in the private R2 bucket `menu15-community` and emails them; the addresses are in `wrangler.jsonc`. Any that couldn't be emailed are listed under `not-emailed/` in the bucket. A new question also needs a line in `ANSWERS` there.
 - `site.js` registers the offline copy and counts taps. After changing which files exist, update the list in `sw.js` and raise its version.
 - `_redirects` sends the earlier site's addresses (`/r/<id>`, `/perks`, `/gallery/<id>`) to their new places.
 

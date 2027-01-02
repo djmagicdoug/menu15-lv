@@ -1,9 +1,9 @@
 /* The Community form: share?kind=cooking opens it on Home Cookin'.
-   DRAFT: nothing is sent yet. send() at the bottom is the one place to connect it. */
+   It sends to server/community.js, which saves each one and emails it to us. */
 (() => {
 const { esc } = NB, $ = id => document.getElementById(id), KINDS = COMMUNITY_KINDS;
 const CLOSED = []; // Sections not taking submissions right now, for example ['reading', 'pets']
-const MAX_PHOTO = 10; // MB
+const MAX_PHOTO = 25; // MB, before it's shrunk
 
 // Each question: [name, label, options]. Options: lines (a tall box), note, hint, max, optional
 const ABOUT_WRITER = ['about', 'A line or two about you', { lines: 2, max: 400, optional: true }];
@@ -61,7 +61,7 @@ const FORMS = {
 };
 
 const asked = new URLSearchParams(location.search).get('kind');
-let kind = Object.hasOwn(FORMS, asked || '') ? asked : '', type = '', photoUrl = '';
+let kind = Object.hasOwn(FORMS, asked || '') ? asked : '', type = '', photo = null, photoUrl = '';
 const kept = {}; // what they typed, so changing sections doesn't lose it
 const form = $('form');
 
@@ -103,24 +103,42 @@ $('fields').addEventListener('change', e => {
   if (e.target.name !== 'type') return;
   type = e.target.value; drawFields(); $('fields').querySelector('[name=type]:checked').focus({ preventScroll: true });
 });
-function clearPhoto() { URL.revokeObjectURL(photoUrl); photoUrl = ''; $('photo-view').hidden = true; $('photo-view').removeAttribute('src'); }
-$('photo').addEventListener('change', () => {
-  const file = $('photo').files[0]; clearPhoto(); $('photo-error').textContent = '';
+function clearPhoto() { URL.revokeObjectURL(photoUrl); photo = null; photoUrl = ''; $('photo-view').hidden = true; $('photo-view').removeAttribute('src'); }
+// Photos are shrunk here before sending. That also drops hidden details, such as where it was taken.
+async function shrink(file) {
+  const img = await createImageBitmap(file, { imageOrientation: 'from-image' }), scale = Math.min(1, 2000 / Math.max(img.width, img.height));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(img.width * scale)); c.height = Math.max(1, Math.round(img.height * scale));
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+  const blob = await new Promise(done => c.toBlob(done, 'image/jpeg', .85));
+  if (!blob) throw new Error('No picture');
+  return blob;
+}
+let picking = 0;
+$('photo').addEventListener('change', async () => {
+  const file = $('photo').files[0], turn = ++picking; clearPhoto(); $('photo-error').textContent = '';
   if (!file) return;
-  const wrong = !file.type.startsWith('image/') ? 'That file isn\u2019t a photo. Please choose a picture.' : file.size > MAX_PHOTO * 1e6 ? `That photo is over ${MAX_PHOTO} MB. Please choose a smaller one.` : '';
+  let wrong = file.size > MAX_PHOTO * 1e6 ? `That photo is over ${MAX_PHOTO} MB. Please choose a smaller one.` : '', blob;
+  if (!wrong) { $('send').disabled = true; try { blob = await shrink(file); } catch { wrong = 'We couldn\u2019t open that as a photo. Please choose a JPG or PNG.'; } }
+  if (turn !== picking) return; // they picked another one meanwhile
+  $('send').disabled = false;
   if (wrong) { $('photo').value = ''; $('photo-error').textContent = wrong; return; }
-  photoUrl = URL.createObjectURL(file); $('photo-view').src = photoUrl; $('photo-view').hidden = false;
+  photo = blob; photoUrl = URL.createObjectURL(blob); $('photo-view').src = photoUrl; $('photo-view').hidden = false;
 });
-$('photo-view').addEventListener('error', () => { $('photo-view').hidden = true; }); // some phones' photo formats can't be shown here
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
   // A required box filled with only spaces is still empty
   const blank = [...form.querySelectorAll('input[required]:not([type=checkbox],[type=file]),textarea[required]')].find(x => !x.value.trim());
   if (blank) { blank.value = ''; blank.reportValidity(); return; }
-  await send(new FormData(form));
+  const data = new FormData(form);
+  data.delete('photo'); if (photo) data.set('photo', photo, 'photo.jpg');
+  data.set('kind', kind);
+  $('send').disabled = true; $('send').textContent = 'Sending\u2026'; $('form-error').textContent = '';
+  const wrong = await send(data);
+  $('send').disabled = false; $('send').textContent = 'Send it in';
+  if (wrong) { $('form-error').textContent = wrong; return; }
   $('start').hidden = true; $('thanks').hidden = false;
-  $('thanks').innerHTML = `<h2>Thank you for sharing</h2><p>We read everything that comes in. We\u2019ll email you only if yours is chosen or we have a question.</p><p><b>This is a draft page, so nothing was sent.</b></p><div class="actions"><button type="button" id="again">Share something else</button><button type="button" class="secondary" id="back">Back to Community</button></div>`;
+  $('thanks').innerHTML = `<h2>Thank you for sharing</h2><p>We read everything that comes in. We\u2019ll email you only if yours is chosen or we have a question.</p><div class="actions"><button type="button" id="again">Share something else</button><button type="button" class="secondary" id="back">Back to Community</button></div>`;
   $('thanks').focus({ preventScroll: true }); scrollTo(0, 0);
   $('back').addEventListener('click', () => { location.href = 'community?kind=' + kind; });
   $('again').addEventListener('click', () => {
@@ -129,6 +147,12 @@ form.addEventListener('submit', async e => {
     $('kinds').querySelector('button').focus();
   });
 });
-async function send(data) {} // Connect the form here. Until then, keep the draft notes on the page and in the thank-you.
+// Answers with nothing when it worked, or with what to tell them
+async function send(data) {
+  try {
+    const res = await fetch('/api/community', { method: 'POST', body: data }), body = await res.json();
+    return res.ok && body.ok ? '' : body.error || 'That didn\u2019t go through. Please try again.';
+  } catch { return 'That didn\u2019t go through. Check your connection and try again. What you typed is still here.'; }
+}
 draw();
 })();

@@ -30,7 +30,6 @@
 <main id="main" tabindex="-1">
 <section class="sign navy"><div class="wrap"><h1>Share with Community</h1><p>It’s free, and you don’t need an account.</p></div></section>
 <div class="wrap"><div class="tool share">
-<p class="building" id="draft"><b>Draft page.</b> This form doesn’t send anything yet.</p>
 <div id="start">
 <h2 id="pick-h">What would you like to share?</h2>
 <div class="picks" id="kinds" role="group" aria-labelledby="pick-h"></div>
@@ -49,7 +48,9 @@
 <section><h2>Before you send</h2>
 <label class="check-label"><input type="checkbox" name="reviewed" required><span>I understand every submission is reviewed and not everything gets published.</span></label>
 <label class="check-label"><input type="checkbox" name="mine" required><span id="mine"></span></label>
-<button type="submit">Send it in</button>
+<p class="sr" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+<p class="error" id="form-error" role="alert"></p>
+<button type="submit" id="send">Send it in</button>
 </section>
 </form>
 </div>
