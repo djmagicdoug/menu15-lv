@@ -18,3 +18,11 @@
 .tool .result{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 0;font-weight:700}.result strong{font:800 22px var(--h);color:var(--teal)}
 .bill-details{background:#f1f5f7;border-radius:12px;padding:16px}.breakdown-person{border-bottom:1px solid var(--rule);padding-bottom:12px;margin-bottom:12px}.breakdown-person h3{font-size:17px;margin-bottom:4px;overflow-wrap:anywhere}
 .breakdown-line,.summary .line{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.summary .line span{font-weight:400}.summary .total{border-top:1px solid var(--rule);margin-top:8px;padding-top:12px;font:800 21px var(--h);color:var(--teal)}.total span{font-weight:800!important}.bottom-note{margin-top:20px}
+
+/* The Community form */
+.share{padding-top:16px}.share .building{margin:0 0 22px}.picks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}@media(min-width:600px){.picks{grid-template-columns:repeat(4,1fr)}}
+.share .picks [aria-pressed=false]{background:#fff;color:var(--teal)}.share .start-card h2{margin-bottom:8px}.share .start-card ul{padding-left:20px;list-style:disc}.share .start-card li+li{margin-top:5px}
+.share form>section{padding:26px 0;border-bottom:1px solid var(--rule)}.share form>section:last-child{border:0}.share button{text-align:center}.share .note{margin:-4px 0 6px}.share .check-label{align-items:start;padding:8px 0}.share .reservation-options{flex-wrap:wrap}.share [type=submit]{width:100%;margin-top:16px}
+.tool select{display:block;width:100%;height:50px;border:1px solid #7d8d97;border-radius:8px;background:#fff;padding:0 10px}.times{display:grid;grid-template-columns:repeat(3,1fr);gap:0 10px;align-items:end}
+.share input[type=file]{padding:8px}.share ::file-selector-button{min-height:36px;margin-right:12px;padding:0 14px;border:1.5px solid var(--teal);border-radius:8px;background:#fff;color:var(--teal);font:700 15px var(--h)}
+#photo-view{width:100%;max-width:340px;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:12px}#thanks:focus{outline:0}

@@ -24,7 +24,9 @@ function render() {
   const word = kind === 'cooking' ? 'recipe' : 'story', many = kind === 'cooking' ? 'recipes' : kind ? 'stories' : 'stories and recipes';
   $('count').textContent = (list.length ? list.length + ' ' + (list.length === 1 ? word : many) : 'Nothing here yet') + (q ? ` for \u201c${q}\u201d` : '');
   $('clear').hidden = !q;
-  $('ask').innerHTML = `${ASK[kind]} <a href="mailto:support@sixcrd.com?subject=${encodeURIComponent('Menu15 Community' + (kind ? ': ' + KINDS[kind] : ''))}">Email us</a>. It\u2019s free.`;
+  const to = 'share' + (kind ? '?kind=' + kind : '');
+  $('share').href = to;
+  $('ask').innerHTML = `${ASK[kind]} <a href="${to}">Share yours</a>. It\u2019s free.`;
 }
 const address = () => history.replaceState(null, '', location.pathname + (state.kind ? '?kind=' + state.kind : ''));
 function pick(row, change) {
