@@ -11,7 +11,7 @@ const PAGES = [
 ];
 const REST = [['map', 'Map'], ['about', 'About'], ['about#business', 'Get listed'], ['about#contact', 'Contact'], ['https://sixcrdpolicies.sixcrd.com/', 'Terms and Privacy']];
 
-const page = location.pathname.split('/').pop().replace('.html', ''), here = page === 'story' ? 'community' : page;
+const page = location.pathname.split('/').pop().replace('.html', ''), here = page === 'story' || page === 'share' ? 'community' : page;
 const now = href => href === here ? ' aria-current="page"' : '';
 const icon = (paths, size = 24) => `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 

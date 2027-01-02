@@ -6,8 +6,8 @@ const { esc } = NB, $ = id => document.getElementById(id), qs = new URLSearchPar
 const MEALS = [...new Set(APP_COMMUNITY.filter(b => b.kind === 'cooking').map(b => b.category))];
 const ASK = {
   '': 'Have a story, a pet or a recipe to share?',
-  team: 'Know someone who makes your visit? Owners and regulars can tell us about them.',
-  reading: 'Loved a book lately, or written a short story or poem? Share it.',
+  team: 'Own a business with a paid listing? Show off your team, how you do it, or a favorite customer.',
+  reading: 'Written a book, a short story or a poem? Have a book to recommend? Share it here.',
   pets: 'Have a pet with a story? Send a photo and a few lines.',
   cooking: 'Got a dish your family asks for? Share the recipe.'
 };
@@ -24,7 +24,9 @@ function render() {
   const word = kind === 'cooking' ? 'recipe' : 'story', many = kind === 'cooking' ? 'recipes' : kind ? 'stories' : 'stories and recipes';
   $('count').textContent = (list.length ? list.length + ' ' + (list.length === 1 ? word : many) : 'Nothing here yet') + (q ? ` for \u201c${q}\u201d` : '');
   $('clear').hidden = !q;
-  $('ask').innerHTML = `${ASK[kind]} <a href="mailto:support@sixcrd.com?subject=${encodeURIComponent('Menu15 Community' + (kind ? ': ' + KINDS[kind] : ''))}">Email us</a>. It\u2019s free.`;
+  const to = 'share' + (kind ? '?kind=' + kind : '');
+  $('share').href = to;
+  $('ask').innerHTML = `${ASK[kind]} <a href="${to}">Share yours</a>. It\u2019s free.`;
 }
 const address = () => history.replaceState(null, '', location.pathname + (state.kind ? '?kind=' + state.kind : ''));
 function pick(row, change) {

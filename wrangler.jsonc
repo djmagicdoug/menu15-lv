@@ -3,10 +3,24 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": true,
-  "previews": {},
+  "main": "server/community.js",
   "assets": {
     "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
+  },
+  // The Community form: where submissions are kept, who is told, and how many one person can send
+  "vars": { "NOTIFY_TO": "support@sixcrd.com", "NOTIFY_FROM": "community@mail.menu15.com" },
+  "r2_buckets": [{ "binding": "SUBMISSIONS", "bucket_name": "menu15-community" }],
+  "send_email": [{ "name": "EMAIL" }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "1501", "simple": { "limit": 5, "period": 60 } }],
+  // Previews of a change use their own storage, and their emails start with [Test]
+  "previews": {
+    "vars": { "NOTIFY_TO": "support@sixcrd.com", "NOTIFY_FROM": "community@mail.menu15.com", "TEST": "1" },
+    "r2_buckets": [{ "binding": "SUBMISSIONS", "bucket_name": "menu15-community-test" }],
+    "send_email": [{ "name": "EMAIL" }],
+    "ratelimits": [{ "name": "LIMIT", "namespace_id": "1502", "simple": { "limit": 5, "period": 60 } }]
   }
 }
